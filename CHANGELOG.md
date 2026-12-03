@@ -27,6 +27,10 @@ All notable changes to this website are documented here. The format follows
 - ws 8.23.0 in the development toolchain and the browser-audit
   toolchain (`tools/a11y`), with an override floor of `>=8.23.0 <9`
   for GHSA-37g9-w4hg-h9qr.
+- cross-spawn 7.1.x for eslint, with an override floor of
+  `>=7.1.0 <8` for GHSA-ghv9-86vm-4v8m. Every patched release is
+  younger than the seven-day npm release-age cooldown, which this
+  one install bypasses after a read of the release diffs.
 
 ### Fixed
 
