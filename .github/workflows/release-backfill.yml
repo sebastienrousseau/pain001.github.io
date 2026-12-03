@@ -65,7 +65,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view "$TAG" --json assets -q '.assets[].name' 2>/dev/null | grep -qx SHA256SUMS; then
+          # Captured first: under pipefail, grep -q exiting early can fail
+          # the pipeline (shellcheck SC2337). No release means no assets.
+          assets=$(gh release view "$TAG" --json assets -q '.assets[].name' 2>/dev/null || true)
+          if grep -qx SHA256SUMS <<<"$assets"; then
             gh release download "$TAG" --dir dist
             (cd dist && sha256sum --check SHA256SUMS)
             echo "assets=true" >> "$GITHUB_OUTPUT"

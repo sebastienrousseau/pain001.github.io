@@ -34,6 +34,10 @@ All notable changes to this website are documented here. The format follows
 
 ### Fixed
 
+- The DCO and release-backfill workflows capture command output before
+  `grep -q` instead of piping into it. Under `pipefail`, grep exiting on
+  its first match can fail the pipeline; the runner's newer shellcheck
+  reports this as SC2337 and failed actionlint on every workflow run.
 - The not-found page (`/404.html`) carries one robots tag, `noindex`.
   It also kept the site-wide `max-snippet` robots tag, so it had two;
   every utility page now has its other robots tags removed.
