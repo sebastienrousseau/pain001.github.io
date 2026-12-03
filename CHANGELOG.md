@@ -13,6 +13,10 @@ All notable changes to this website are documented here. The format follows
   docs/ARCHITECTURE.md, docs/packaging.md and every page's `generator`
   metadata had stayed at 0.0.75 through the 0.0.76 move; they now name
   0.0.77 too.
+- CI: github/codeql-action 4.39.5 (init, analyze, upload-sarif), and
+  Suite Consistency pins the core's ecosystem check at `83de54e`, the
+  pain001 0.0.91 release, in place of Dependabot #112. The Scorecard
+  workflow's upload-sarif comment named v3 for a v4 SHA; it says v4.
 
 ### Fixed
 
