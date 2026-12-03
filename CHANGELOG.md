@@ -18,6 +18,16 @@ All notable changes to this website are documented here. The format follows
   pain001 0.0.91 release, in place of Dependabot #112. The Scorecard
   workflow's upload-sarif comment named v3 for a v4 SHA; it says v4.
 
+### Security
+
+- minimatch 11.0.9, in place of Dependabot #113: the override floor
+  moves from `^11.0.1` to `>=11.0.8 <12`, so no release affected by
+  GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4 or GHSA-hqmv-qgp3-jx75 can
+  resolve.
+- ws 8.23.0 in the development toolchain and the browser-audit
+  toolchain (`tools/a11y`), with an override floor of `>=8.23.0 <9`
+  for GHSA-37g9-w4hg-h9qr.
+
 ### Fixed
 
 - The not-found page (`/404.html`) carries one robots tag, `noindex`.

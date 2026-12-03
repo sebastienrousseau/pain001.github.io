@@ -6,5 +6,9 @@
   "dependencies": {
     "@axe-core/puppeteer": "4.13.0",
     "puppeteer-core": "25.16.0"
+  },
+  "//overrides": "Advisory floor: GHSA-37g9-w4hg-h9qr affects ws before 8.23.0, which puppeteer-core pulls in.",
+  "overrides": {
+    "ws": ">=8.23.0 <9"
   }
 }
