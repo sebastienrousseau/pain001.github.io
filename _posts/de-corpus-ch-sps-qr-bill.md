@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/de/corpus-ch-sps-qr-bill/"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "Swiss domestic credit transfer settling a QR-bill (QRR reference). Validierte pain.001-Beispieldatei (Schweiz, Schiene domestic-credit-transfer)."
 item_guid: "https://pain001.com/de/corpus-ch-sps-qr-bill/"
 item_link: "https://pain001.com/de/corpus-ch-sps-qr-bill/"

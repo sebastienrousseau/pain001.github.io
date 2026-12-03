@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/nl/corpus-us-rtp-single/"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "RTP real-time payment, single. Gevalideerd pain.001-voorbeeld (Verenigde Staten, rail instant-payment), met zijn ISO 20022 JSON-tweeling en herkomstrecord."
 item_guid: "https://pain001.com/nl/corpus-us-rtp-single/"
 item_link: "https://pain001.com/nl/corpus-us-rtp-single/"

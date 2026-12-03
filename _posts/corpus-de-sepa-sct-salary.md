@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/corpus-de-sepa-sct-salary/"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "SEPA SCT salary batch with structured and unstructured remittance. Validated pain.001 sample for Germany (sepa-credit-transfer)."
 item_guid: "https://pain001.com/corpus-de-sepa-sct-salary/"
 item_link: "https://pain001.com/corpus-de-sepa-sct-salary/"

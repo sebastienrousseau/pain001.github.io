@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/es/corpus-de-ccu-urgent/"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "Urgent euro payment (TARGET) from a German account, DK order type CCU. Muestra pain.001 validada (Alemania, raíl urgent-euro)."
 item_guid: "https://pain001.com/es/corpus-de-ccu-urgent/"
 item_link: "https://pain001.com/es/corpus-de-ccu-urgent/"

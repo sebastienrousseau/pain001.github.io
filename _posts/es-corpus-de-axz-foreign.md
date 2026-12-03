@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/es/corpus-de-axz-foreign/"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "Foreign payment in USD from a German account, DK order type AXZ. Muestra pain.001 validada (Alemania, raíl cross-border)."
 item_guid: "https://pain001.com/es/corpus-de-axz-foreign/"
 item_link: "https://pain001.com/es/corpus-de-axz-foreign/"

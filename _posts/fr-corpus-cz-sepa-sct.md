@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/fr/corpus-cz-sepa-sct/"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "SEPA credit transfer from a Czech EUR account to a German supplier. Exemple pain.001 validé (Tchéquie, rail sepa-credit-transfer)."
 item_guid: "https://pain001.com/fr/corpus-cz-sepa-sct/"
 item_link: "https://pain001.com/fr/corpus-cz-sepa-sct/"

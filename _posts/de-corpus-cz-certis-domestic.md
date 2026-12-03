@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/de/corpus-cz-certis-domestic/"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "Czech domestic CZK transfer through CERTIS with VS/KS/SS payment symbols. Validierte pain.001-Beispieldatei (Tschechien, Schiene domestic-credit-transfer)."
 item_guid: "https://pain001.com/de/corpus-cz-certis-domestic/"
 item_link: "https://pain001.com/de/corpus-cz-certis-domestic/"

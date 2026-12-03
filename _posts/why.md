@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/why/rss.xml"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "What a rejected payment file costs, why structured data still matters after Swift's deferral, what Pain001 does, what it costs (nothing) and whether it is safe."
 item_guid: "https://pain001.com/why/rss.xml"
 item_link: "https://pain001.com/why/rss.xml"

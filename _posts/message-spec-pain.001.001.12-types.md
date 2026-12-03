@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/message-spec-pain.001.001.12-types/"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "Complex types AccountIdentification4Choice – DocumentLineInformation2 in ISO 20022 pain.001.001.12: elements, cardinality and constraints from the official XSD."
 item_guid: "https://pain001.com/message-spec-pain.001.001.12-types/"
 item_link: "https://pain001.com/message-spec-pain.001.001.12-types/"

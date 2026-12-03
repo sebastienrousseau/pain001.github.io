@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/corpus-es-sepa-sct-single/"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "SEPA credit transfer, single, initiating party identified by NIF. Validated pain.001 sample for Spain (sepa-credit-transfer)."
 item_guid: "https://pain001.com/corpus-es-sepa-sct-single/"
 item_link: "https://pain001.com/corpus-es-sepa-sct-single/"

@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/fr/corpus-us-ach-ppd-payroll/"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "ACH PPD payroll run, two employees. Exemple pain.001 validé (États-Unis, rail ach-credit), avec son jumeau JSON ISO 20022 et sa fiche de provenance."
 item_guid: "https://pain001.com/fr/corpus-us-ach-ppd-payroll/"
 item_link: "https://pain001.com/fr/corpus-us-ach-ppd-payroll/"

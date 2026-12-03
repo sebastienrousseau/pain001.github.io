@@ -6,6 +6,14 @@ All notable changes to this website are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Build with ssg 0.0.77, the latest release, in CI, regeneration and
+  both release workflows. The devcontainer, README, DEVELOPMENT.md,
+  docs/ARCHITECTURE.md, docs/packaging.md and every page's `generator`
+  metadata had stayed at 0.0.75 through the 0.0.76 move; they now name
+  0.0.77 too.
+
 ### Fixed
 
 - The not-found page (`/404.html`) carries one robots tag, `noindex`.

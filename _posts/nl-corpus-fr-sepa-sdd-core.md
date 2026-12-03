@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/nl/corpus-fr-sepa-sdd-core/"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "SEPA Core direct debit, recurring collection on an amended mandate. Gevalideerd pain.008-voorbeeld (Frankrijk, rail sepa-direct-debit), met zijn herkomstrecord."
 item_guid: "https://pain001.com/nl/corpus-fr-sepa-sdd-core/"
 item_link: "https://pain001.com/nl/corpus-fr-sepa-sdd-core/"

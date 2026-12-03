@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/de/corpus-nl-sepa-sct-supplier/"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "SEPA credit transfer with a Dutch payment reference (CUR). Validierte pain.001-Beispieldatei (Niederlande, Schiene sepa-credit-transfer)."
 item_guid: "https://pain001.com/de/corpus-nl-sepa-sct-supplier/"
 item_link: "https://pain001.com/de/corpus-nl-sepa-sct-supplier/"

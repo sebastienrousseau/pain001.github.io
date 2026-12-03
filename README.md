@@ -18,7 +18,7 @@
   <a href="https://pain001.com/documentation/"><img src="https://img.shields.io/badge/docs-pain001.com-07172b?style=for-the-badge&labelColor=555555&logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/pain001.github.io"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/pain001.github.io?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
-  <a href="DEVELOPMENT.md"><img src="https://img.shields.io/badge/ssg-0.0.75-93450a.svg?style=for-the-badge&logo=rust" alt="Toolchain: ssg 0.0.75" height="28" /></a>
+  <a href="DEVELOPMENT.md"><img src="https://img.shields.io/badge/ssg-0.0.77-93450a.svg?style=for-the-badge&logo=rust" alt="Toolchain: ssg 0.0.77" height="28" /></a>
 </p>
 
 <picture>
@@ -37,7 +37,7 @@ and the MT101 / Excel loaders. Its job is to convert a treasury engineer, an
 integrator or an AI agent into an installed user, and to hand a regulated
 buyer the evidence they need.
 
-Built with the latest [Static Site Generator (ssg)][00] release, **0.0.75**,
+Built with the latest [Static Site Generator (ssg)][00] release, **0.0.77**,
 and deployed to GitHub Pages by `ci.yml` from the same run that passed every
 gate; the built tree is never committed. Cloudflare fronts the domain.
 
@@ -95,7 +95,7 @@ site, clone it and pin the generator:
 ```shell
 git clone https://github.com/sebastienrousseau/pain001.github.io.git
 cd pain001.github.io
-cargo install ssg --locked --version 0.0.75
+cargo install ssg --locked --version 0.0.77
 npm ci
 ```
 
@@ -109,7 +109,7 @@ for review or static hosting.
 
 | Component | Floor | Enforced by |
 | :--- | :--- | :--- |
-| Static Site Generator (ssg) | 0.0.75, the latest release | `SSG_VERSION` in `ci.yml`; the pin is the cache key |
+| Static Site Generator (ssg) | 0.0.77, the latest release | `SSG_VERSION` in `ci.yml`; the pin is the cache key |
 | Node.js | 22 (24 also tested) | `engines` in `package.json`; the `node-matrix` job runs the unit tests on both |
 | Python | 3.12 | `python-version` in `ci.yml`; generators, post-build passes and validators |
 | Chrome or Chromium | any current | layout, print, accessibility and Lighthouse gates |
@@ -276,7 +276,7 @@ release model.
 
 ### Build
 
-Prerequisites: the Rust toolchain with `cargo install ssg --locked --version 0.0.75`,
+Prerequisites: the Rust toolchain with `cargo install ssg --locked --version 0.0.77`,
 Node 22+, Python 3.12 with the `pain001` library installed for the generators
 and the snippet gate, and Chrome for the browser gates.
 

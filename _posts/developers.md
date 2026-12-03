@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/developers/rss.xml"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "Everything a developer needs to run pain001: install from PyPI, use it as a library, CLI, REST API, MCP or language server, and check payment files in CI."
 item_guid: "https://pain001.com/developers/rss.xml"
 item_link: "https://pain001.com/developers/rss.xml"

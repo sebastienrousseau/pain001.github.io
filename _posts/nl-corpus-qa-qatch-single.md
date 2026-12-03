@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/nl/corpus-qa-qatch-single/"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "Qatar QATCH credit in QAR with the QCB purpose of payment. Gevalideerd pain.001-voorbeeld (Qatar, rail domestic-credit-transfer)."
 item_guid: "https://pain001.com/nl/corpus-qa-qatch-single/"
 item_link: "https://pain001.com/nl/corpus-qa-qatch-single/"

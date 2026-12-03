@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/nl/corpus-us-ach-ccd-supplier/"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "ACH CCD credit to a supplier with an addenda remittance line. Gevalideerd pain.001-voorbeeld (Verenigde Staten, rail ach-credit)."
 item_guid: "https://pain001.com/nl/corpus-us-ach-ccd-supplier/"
 item_link: "https://pain001.com/nl/corpus-us-ach-ccd-supplier/"

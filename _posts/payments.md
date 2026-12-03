@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/payments/rss.xml"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "From ERP export to pain.002 acknowledgement to camt.053 reconciliation: batch, streaming and API payment pipelines built around validation gates."
 item_guid: "https://pain001.com/payments/rss.xml"
 item_link: "https://pain001.com/payments/rss.xml"

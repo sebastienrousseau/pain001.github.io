@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/it/corpus-se-rix-urgent/"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "Swedish domestic high-value SEK payment through RIX, urgent, intra-group. Campione pain.001 validato (Svezia, circuito priority-payment)."
 item_guid: "https://pain001.com/it/corpus-se-rix-urgent/"
 item_link: "https://pain001.com/it/corpus-se-rix-urgent/"

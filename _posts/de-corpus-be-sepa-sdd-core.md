@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/de/corpus-be-sepa-sdd-core/"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "SEPA Core direct debit, recurring, Belgian creditor identifier. Validierte pain.008-Beispieldatei (Belgien, Schiene sepa-direct-debit), mit Provenienzdatensatz."
 item_guid: "https://pain001.com/de/corpus-be-sepa-sdd-core/"
 item_link: "https://pain001.com/de/corpus-be-sepa-sdd-core/"

@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/nl/corpus-us-ach-debit/"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "ACH debit collection (CCD) with routing numbers. Gevalideerd pain.008-voorbeeld (Verenigde Staten, rail ach-debit), met zijn herkomstrecord."
 item_guid: "https://pain001.com/nl/corpus-us-ach-debit/"
 item_link: "https://pain001.com/nl/corpus-us-ach-debit/"
