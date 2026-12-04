@@ -57,13 +57,13 @@ _CONTAINERS = [
 
 # Byte-identical to the policy ssg emits after extracting inline assets
 # (it drops 'unsafe-inline'), so the CSP-DRIFT audit sees one policy.
+# Formspree and the reCAPTCHA v2 paths are the contact form's (ADR 0003).
 CSP_META = (
-    "<meta content=\"default-src 'self'; base-uri 'self'; "
-    "object-src 'none'; img-src 'self' data:; "
+    "<meta content=\"default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; "
     "style-src 'self'  'unsafe-hashes' 'sha256-+naa4DVyLB6dFJG6pe9ePhWQvc+IemcuXsxc1C9yQdg='; "
-    "script-src 'self' 'sha256-%s' 'wasm-unsafe-eval'; "
-    "connect-src 'self' https://cloudflareinsights.com; font-src 'self'; "
-    "form-action 'self'\" "
+    "script-src 'self' 'sha256-%s' 'wasm-unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; "
+    "frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; "
+    "connect-src 'self' https://cloudflareinsights.com; font-src 'self'; form-action 'self' https://formspree.io\" "
     "http-equiv=Content-Security-Policy>"
 )
 # The theme script must run before first paint, and as a separate file it
