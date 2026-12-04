@@ -17,7 +17,9 @@ at `pain001.com/e`: it receives first-party, cookie-free event counts
 from the site's pages and writes them to Workers Analytics Engine
 (section 4). One page, `/try/`, runs the pain001 library in the
 visitor's browser (Pyodide, WebAssembly) to validate payment data the
-visitor pastes or uploads.
+visitor pastes or uploads. One page, `/contact/`, has a contact form
+that posts to Formspree, with a Google reCAPTCHA v2 spam check (ADR
+0003).
 
 ## 2. Security requirements
 
@@ -25,7 +27,7 @@ visitor pastes or uploads.
 | --- | --- |
 | R1 | Payment data a visitor gives the demo never leaves the visitor's browser. |
 | R2 | A visitor receives exactly the pages, scripts and runtime this repository defines; nothing can be injected into them. |
-| R3 | The site cannot be framed or used to run a third party's script. |
+| R3 | The site cannot be framed or used to run a third party's script, except Google reCAPTCHA on `/contact/`, loaded only once the visitor starts filling in the form. |
 | R4 | A release archive is the site as built from its tagged commit, and anyone can verify that. |
 | R5 | Only the maintainer can change what is deployed, and CI cannot be used to escalate privileges. |
 
@@ -38,7 +40,12 @@ particular bank; the demo's own page states its layers and limits.
 Visitor's browser ── HTTPS ──> Cloudflare ──> GitHub Pages (static files)
    │  demo: CSV/XML stays in the tab; Pyodide runs locally
    ├── RUM beacon ──> cloudflareinsights.com (page views, no content)
-   └── event beacon ──> pain001.com/e (Worker) ──> Workers Analytics Engine
+   ├── event beacon ──> pain001.com/e (Worker) ──> Workers Analytics Engine
+   └── /contact/ only:
+         contact form ── POST ──> formspree.io/f/meqwylbe (name, email,
+                                  subject, message) ──> maintainer's inbox
+         reCAPTCHA v2 ──> www.google.com, www.gstatic.com (script and
+                          frame, after the visitor engages the form)
 
 Maintainer ── signed commits / PRs ──> GitHub ──> Actions ──> Pages deploy
                                                    ├──> signed release + attestations
@@ -51,9 +58,12 @@ the Pyodide CDN (SHA-256 per file)
 Everything left of the arrows in the first block is the visitor's; the
 site's code runs there but sends nothing back except the page-view beacon
 and the event beacons, which carry an event name, a page path and an
-optional short label. The site has no form: the enterprise enquiry form
-was retired on 2026-11-10, and `scripts/validate_no_commercial.py` fails
-the build if one returns.
+optional short label. The one place visitor data leaves by design is the
+contact form on `/contact/`: what the visitor types into it goes to
+Formspree when they press Send, and Google reCAPTCHA receives the spam
+check. `scripts/validate_no_commercial.py` fails the build on any other
+form or Formspree endpoint (the enterprise enquiry form retired on
+2026-11-10 stays retired).
 
 ## 4. Secure design principles applied
 
@@ -83,7 +93,10 @@ the build if one returns.
 - **Fail-safe defaults:** a restrictive Content-Security-Policy on every
   page: `default-src 'self'`, no inline script except by hash,
   `object-src 'none'`, `base-uri 'self'`, connections only to the site and
-  the Cloudflare beacon. Framing is refused by header (`X-Frame-Options:
+  the Cloudflare beacon. The only other origins it names are the contact
+  form's: `form-action https://formspree.io`, and reCAPTCHA v2's script
+  and frame paths under `www.google.com/recaptcha/`,
+  `www.gstatic.com/recaptcha/` and `recaptcha.google.com/recaptcha/`. Framing is refused by header (`X-Frame-Options:
   DENY`, `frame-ancestors 'none'`).
 - **Least privilege:** every workflow token is read-only by default; write
   scopes (`contents`, `pages`, `id-token`, `attestations`) are granted per
@@ -110,7 +123,7 @@ the build if one returns.
 | CWE-601 open redirect | Legacy-URL redirect script | Destinations come from a build-time map of same-origin paths, never from the page or URL. |
 | CWE-1021 clickjacking | Any page | `X-Frame-Options: DENY` and `frame-ancestors 'none'` headers. |
 | CWE-494 download without integrity check | Demo runtime, dependencies | SHA-256 per runtime file, hash-pinned pip installs, npm lockfile, SHA-pinned actions. |
-| CWE-829 untrusted functionality | Third-party scripts | Only the vendored Cloudflare beacon, loaded from this origin and only on the deployed host. |
+| CWE-829 untrusted functionality | Third-party scripts | The vendored Cloudflare beacon, loaded from this origin and only on the deployed host; and Google reCAPTCHA on `/contact/` only, injected by `static/js/contact-form.js` after the visitor engages the form, from the paths the CSP allows. It runs in Google's own frame, and the page passes it nothing but the site key. |
 | CWE-400 resource exhaustion | Demo input | Input files over 2 MB are refused before parsing. |
 | CWE-400 resource exhaustion | Event endpoint `/e` | Bodies over 1,024 bytes are refused before parsing; the stream is abandoned at the cap rather than buffered. |
 | CWE-20 improper input validation | Event endpoint `/e` | Allow-listed event names and keys, character-class and length checks on path and label; anything else is refused with `400` and not written. |
@@ -142,6 +155,11 @@ the build if one returns.
 - **Hosting and CDN.** GitHub Pages and Cloudflare are trusted to serve the
   built files unmodified.
 - **Third parties.** Cloudflare Web Analytics receives page-view metadata.
+  Formspree receives what a visitor submits through the contact form, and
+  Google receives the reCAPTCHA check and may set cookies, on `/contact/`
+  only. reCAPTCHA's script cannot carry an SRI hash (Google does not
+  publish a stable one), so on that page the site trusts Google to serve
+  it unmodified.
 - **Worker deployment.** The events Worker is deployed by the maintainer
   with `wrangler`, never from CI, so the running copy is the maintainer's
   deploy rather than a CI artefact. The maintainer handover note records
