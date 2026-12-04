@@ -6,6 +6,16 @@ All notable changes to this website are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- `.github/allowed_signers`, which the Release workflow checks tags
+  against, trusts the maintainer signing key
+  `SHA256:YW6A305mrqvkDIkp1SY4E3K3kUlgnQx3vm3pSoYfu/0` (ECDSA P-256,
+  held in Secretive on rousseau-mb-neo). It signed the v0.0.92 tag
+  but was not in that file at the tag's commit, so the v0.0.92
+  Release run stopped at `git verify-tag` and 0.0.92 has no GitHub
+  release; the site itself deployed from `main` as usual.
+
 ## [0.0.92] - 2026-12-03
 
 ### Changed
