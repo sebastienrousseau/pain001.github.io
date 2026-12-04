@@ -122,12 +122,12 @@ Figures refreshed at each site build, and at least weekly, from public sources (
 
 | Measure | Value | Source |
 | :--- | ---: | :--- |
-| pain001 downloads, last 30 days | 9,981 | PyPI |
-| pain001 downloads, last 7 days | 938 | PyPI |
-| GitHub stars | 50 | GitHub |
+| pain001 downloads, last 30 days | 10,399 | PyPI |
+| pain001 downloads, last 7 days | 1,171 | PyPI |
+| GitHub stars | 49 | GitHub |
 | GitHub forks | 16 | GitHub |
 
-Refreshed 2026-12-03. Page views are counted by Cloudflare Web Analytics, cookieless and without identifiers, and a few anonymous events by the site's own Worker ([privacy](/privacy/)).
+Refreshed 2026-12-04. Page views are counted by Cloudflare Web Analytics, cookieless and without identifiers, and a few anonymous events by the site's own Worker ([privacy](/privacy/)).
 <!-- traction:end -->
 
 ## Trademark
