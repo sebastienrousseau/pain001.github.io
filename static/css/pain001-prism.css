@@ -765,3 +765,21 @@ html.no-js .motion-toggle { display: none; }
 @media (max-width: 30rem) {
   .btn { white-space: normal; text-align: center; line-height: 1.25; padding-block: 0.5rem; max-width: 100%; }
 }
+
+/* The contact form (_layouts/contact.html): the design system's .field
+   rows, stacked. The reCAPTCHA box keeps the widget's 78px height before
+   Google's script renders it, so the button does not move. */
+.contact-form-section { margin-block-start: 2.5rem; }
+.contact-form fieldset { display: grid; gap: 1.25rem; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.contact-form .g-recaptcha { min-height: 78px; }
+/* Grid items keep their content's minimum width: an input's default
+   size, or a select's longest option, held each row at 258px and
+   overflowed a 320px screen with wider fonts. */
+.contact-form .field { min-inline-size: 0; }
+.contact-form .field :is(input, select, textarea) { inline-size: 100%; min-inline-size: 0; box-sizing: border-box; }
+/* Google's widget is a fixed 304px; scale it down on screens too narrow
+   to hold it, rather than letting it overflow the page. */
+@media (max-width: 22rem) {
+  .contact-form .g-recaptcha { transform: scale(0.88); transform-origin: 0 0; }
+}
+.contact-form-note { margin-block-start: 1.25rem; color: var(--ink-muted); font-size: var(--step--1); }

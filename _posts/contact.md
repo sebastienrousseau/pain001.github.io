@@ -82,7 +82,7 @@ site_standards: "ISO 20022, WCAG 2.2 AAA, SWIFT CBPR+, W3C HTML5, CSS3, RSS, Ato
 site_components: "Pain001 Core, pain001-mcp, pain001-lsp, loader-mt101, loader-xlsx"
 site_software: "Static Site Generator (SSG), Python 3.12, Rust, FastMCP, PyGLS"
 eyebrow: "Contact"
-excerpt: "How to reach the Pain001 project: GitHub issues for bugs and features with the details that get them fixed fastest, private vulnerability reporting for security disclosures with coordinated credit, and direct email for everything else. An open-source project triaged in public, where well-written reports win."
+excerpt: "How to reach the Pain001 project: GitHub issues for bugs and features with the details that get them fixed fastest, private vulnerability reporting for security disclosures with coordinated credit, and the contact form or direct email for everything else. An open-source project triaged in public, where well-written reports win."
 last_reviewed: "2026-07-26"
 
 ---
@@ -91,6 +91,6 @@ last_reviewed: "2026-07-26"
 
 **Security disclosures.** Please use [GitHub's private vulnerability reporting](https://github.com/sebastienrousseau/pain001/security) rather than a public issue. Coordinated disclosure is welcomed and credited. A machine-readable policy is published at [/security.txt](/security.txt).
 
-**Everything else.** Email [contact@pain001.com](mailto:contact@pain001.com), or find the maintainer at [sebastienrousseau.com](https://sebastienrousseau.com).
+**Everything else.** Use the form below, email [contact@pain001.com](mailto:contact@pain001.com), or find the maintainer at [sebastienrousseau.com](https://sebastienrousseau.com).
 
 This is an open-source project, not a vendor helpdesk: issues are triaged in public, and well-written reports with reproductions get fixed fastest.

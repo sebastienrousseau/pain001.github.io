@@ -39,7 +39,10 @@ fetched at build time and verified against the SHA-256 pins in
 Every page, `/try/` included, loads the Cloudflare Web Analytics page-view
 beacon and `static/js/pain001-events.js`; neither sends anything typed or
 loaded into the demo. The content security policy blocks arbitrary
-third-party code.
+third-party code. The one exception is `/contact/`: its form posts to
+Formspree (`https://formspree.io/f/meqwylbe`), and
+`static/js/contact-form.js` loads Google reCAPTCHA v2 once the visitor
+first focuses or presses inside the form (ADR 0003).
 
 ## Events Worker
 

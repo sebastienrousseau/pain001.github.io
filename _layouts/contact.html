@@ -18,6 +18,45 @@
     <article class="narrow prose content-body">
       {{!content}}
     </article>
+    <section class="narrow contact-form-section" aria-labelledby="contact-form-title">
+      <h2 id="contact-form-title">Send a message</h2>
+      <p>For questions about the project, integration, feedback, press or anything else. Please do not report a vulnerability here: use <a href="https://github.com/sebastienrousseau/pain001/security">private vulnerability reporting</a> or the routes in <a href="/security.txt">security.txt</a>.</p>
+      <form class="contact-form" action="https://formspree.io/f/meqwylbe" method="POST">
+        <input type="hidden" name="_subject" value="pain001.com contact" />
+        <fieldset>
+          <legend class="visually-hidden">Send a message</legend>
+          <div class="field">
+            <label for="sender">Name</label>
+            <input type="text" id="sender" name="name" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject" required>
+              <option value="">Choose a subject</option>
+              <option value="project">Question about the project</option>
+              <option value="integration">Integration question</option>
+              <option value="feedback">Feedback</option>
+              <option value="press">Press or speaking</option>
+              <option value="general">Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+          <div class="g-recaptcha" data-sitekey="6Lfk1VApAAAAAL1cFJvQpNg4ZFb34z-gWgJ0KRz8"></div>
+          <div>
+            <button type="submit" class="btn btn-primary">Send message</button>
+          </div>
+        </fieldset>
+      </form>
+      <p class="contact-form-note">Your name, email address and message are used only to reply to you. <a href="https://formspree.io/legal/privacy-policy/">Formspree</a> delivers the message, and Google reCAPTCHA checks that it is not spam; Google's script loads only once you start filling in the form, and it needs JavaScript. Without it, email <a href="mailto:contact@pain001.com">contact@pain001.com</a>. The <a href="/privacy/">privacy page</a> has the details.</p>
+    </section>
   </div>
 </section>
+<script src="/js/contact-form.js" defer></script>
 {{/block}}

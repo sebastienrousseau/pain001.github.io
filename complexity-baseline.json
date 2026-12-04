@@ -157,9 +157,6 @@
     "cognitive": 32,
     "cyclomatic": 18
   },
-  "scripts/validate_no_commercial.py::main": {
-    "cyclomatic": 11
-  },
   "scripts/validate_readme.py::validate": {
     "cognitive": 21,
     "cyclomatic": 14

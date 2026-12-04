@@ -10,6 +10,7 @@ authored, taxonomy and redirect pages.
 """
 
 import json
+import re
 import sys
 import types
 
@@ -187,3 +188,17 @@ def test_normalise_site_shell_without_shared_chrome(tmp_path):
     pb.normalise_site_shell(tmp_path)
     old = read(tmp_path / "old" / "index.html")
     assert "<header" not in old and "<footer>f" + pb._FOOTER_CREDIT + "</footer>" in old
+
+
+def test_csp_allows_only_the_contact_form_third_parties():
+    """The one site-wide policy names the contact form's Formspree action
+    and exactly the reCAPTCHA v2 paths, and no wider Google origin."""
+    content = re.search(r'content="([^"]*)"', pb.CSP_META).group(1)
+    directives = {d.split()[0]: d.split()[1:] for d in content.split("; ")}
+    assert directives["form-action"] == ["'self'", "https://formspree.io"]
+    assert directives["frame-src"] == [
+        "https://www.google.com/recaptcha/", "https://recaptcha.google.com/recaptcha/"]
+    assert directives["script-src"][-2:] == [
+        "https://www.google.com/recaptcha/", "https://www.gstatic.com/recaptcha/"]
+    assert directives["connect-src"] == ["'self'", "https://cloudflareinsights.com"]
+    assert "https://www.google.com " not in content and "https://www.gstatic.com " not in content

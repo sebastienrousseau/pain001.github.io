@@ -6,6 +6,46 @@ All notable changes to this website are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.0.94] - Unreleased
+
+### Added
+
+- A contact form on `/contact/`, at the maintainer's instruction of
+  4 December 2026 ([ADR 0003](docs/adr/0003-contact-form.md)). It is built
+  like sebastienrousseau.com's (the same field names and the same Google
+  reCAPTCHA v2 key) and posts to pain001.com's own Formspree form,
+  `https://formspree.io/f/meqwylbe`, with a hidden `_subject` of
+  "pain001.com contact". The subjects fit an open-source project, with no
+  paid option, and vulnerabilities are sent to private reporting instead.
+  `static/js/contact-form.js` loads reCAPTCHA only when the visitor first
+  focuses or presses inside the form. ssg's Quality Gate now scores 10/10;
+  it scored 9/10 because the contact page had no form (pillar 8).
+
+### Changed
+
+- `scripts/validate_no_commercial.py` no longer rejects the word
+  Formspree. It rejects any `<form>` element or Formspree endpoint other
+  than the contact form on `contact/index.html`. The rest of the
+  10 November 2026 decision stands: no paid support, services or briefings,
+  and no `/enterprise/` or `/thanks/` pages.
+- The site-wide Content-Security-Policy allows `form-action
+  https://formspree.io` and reCAPTCHA v2's script and frame paths
+  (`www.google.com/recaptcha/`, `www.gstatic.com/recaptcha/`,
+  `recaptcha.google.com/recaptcha/`), and nothing wider.
+- The privacy page, the assurance case and `docs/ARCHITECTURE.md` name
+  Formspree and Google reCAPTCHA as the contact form's processors and say
+  what each receives. The privacy page no longer says the site makes no
+  third-party request besides Cloudflare's.
+
+### Fixed
+
+- The ssg 0.0.77 build reported 7 accessibility issues on the home page.
+  Its six decorative photos keep `alt=""` and now also carry
+  `aria-hidden="true"`, the decorative marker ssg's WCAG 1.1.1 check
+  looks for, and the attestations link in the project facts strip has
+  text in the layout before the claims register fills it, so ssg no
+  longer reads it as a link without discernible text (WCAG 2.4.4).
+
 ## [0.0.93] - 2026-12-04
 
 ### Changed
