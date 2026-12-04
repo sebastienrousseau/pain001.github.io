@@ -38,8 +38,7 @@ particular bank; the demo's own page states its layers and limits.
 Visitor's browser ── HTTPS ──> Cloudflare ──> GitHub Pages (static files)
    │  demo: CSV/XML stays in the tab; Pyodide runs locally
    ├── RUM beacon ──> cloudflareinsights.com (page views, no content)
-   ├── event beacon ──> pain001.com/e (Worker) ──> Workers Analytics Engine
-   └── enterprise form ──> formspree.io (only what the visitor submits)
+   └── event beacon ──> pain001.com/e (Worker) ──> Workers Analytics Engine
 
 Maintainer ── signed commits / PRs ──> GitHub ──> Actions ──> Pages deploy
                                                    ├──> signed release + attestations
@@ -52,9 +51,9 @@ the Pyodide CDN (SHA-256 per file)
 Everything left of the arrows in the first block is the visitor's; the
 site's code runs there but sends nothing back except the page-view beacon
 and the event beacons, which carry an event name, a page path and an
-optional short label.
-The enterprise contact form is the one place data leaves by design, and
-only when the visitor submits it.
+optional short label. The site has no form: the enterprise enquiry form
+was retired on 2026-11-10, and `scripts/validate_no_commercial.py` fails
+the build if one returns.
 
 ## 4. Secure design principles applied
 
@@ -142,8 +141,7 @@ only when the visitor submits it.
   this risk; see `GOVERNANCE.md`.
 - **Hosting and CDN.** GitHub Pages and Cloudflare are trusted to serve the
   built files unmodified.
-- **Third parties.** Cloudflare Web Analytics receives page-view metadata;
-  Formspree receives what a visitor submits through the enterprise form.
+- **Third parties.** Cloudflare Web Analytics receives page-view metadata.
 - **Worker deployment.** The events Worker is deployed by the maintainer
   with `wrangler`, never from CI, so the running copy is the maintainer's
   deploy rather than a CI artefact. The maintainer handover note records
