@@ -2,8 +2,8 @@
 
 ## Prerequisites
 
-- Rust and the latest `ssg` (0.0.75; check it against crates.io before a
-  release): `cargo install ssg --locked --version 0.0.75`
+- Rust and the latest `ssg` (0.0.77; check it against crates.io before a
+  release): `cargo install ssg --locked --version 0.0.77`
 - Node.js 22 or later, then `npm ci`
 - Python 3.12 (CI's version; 3.10 or later works locally)
 - Chrome or Chromium for the browser, accessibility and performance gates

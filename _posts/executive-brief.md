@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/executive-brief/rss.xml"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "One page for decision-makers: the rejected-file problem, the structured-address rule and its timing, what Pain001 does and costs, and the safety evidence."
 item_guid: "https://pain001.com/executive-brief/rss.xml"
 item_link: "https://pain001.com/executive-brief/rss.xml"

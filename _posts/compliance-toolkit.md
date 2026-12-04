@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/compliance-toolkit/rss.xml"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "A practical ISO 20022 compliance hub with current standards sources, regional guidance, validation examples, checklists, migration paths, and audit evidence."
 item_guid: "https://pain001.com/compliance-toolkit/rss.xml"
 item_link: "https://pain001.com/compliance-toolkit/rss.xml"
@@ -110,7 +110,7 @@ Use the [browser validator and message builder](/try/) for a same-origin,
 local demonstration, or install the CLI for repeatable pipeline gates:
 
 ```sh
-pip install pain001==0.0.91
+pip install pain001==0.0.92
 pain001 -t pain.001.001.09 -d payments.csv --scheme sepa-sct --dry-run
 ```
 
@@ -168,7 +168,7 @@ For each controlled run, retain a manifest similar to this:
 ```json
 {
   "tool": "pain001",
-  "tool_version": "0.0.91",
+  "tool_version": "0.0.92",
   "message": "pain.001.001.09",
   "scheme": "sepa-sct",
   "input_sha256": "<sha256>",

@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/pain001-mcp/rss.xml"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "Model Context Protocol tools for AI agents: validate IBANs, migrate pain.001 versions, convert MT101 and generate XSD-validated payment XML on your own machine."
 item_guid: "https://pain001.com/pain001-mcp/rss.xml"
 item_link: "https://pain001.com/pain001-mcp/rss.xml"
@@ -87,7 +87,7 @@ last_reviewed: "2026-11-07"
 
 ---
 
-**`pain001-mcp` v0.0.91** exposes the Pain001 suite to AI agents as **Model Context Protocol tools**. Claude Desktop, Claude Code, Cursor, and any MCP-compatible orchestrator can validate IBANs, migrate message versions, convert SWIFT MT101, and generate schema-validated `pain.001` XML inside a conversation, on your own machine.
+**`pain001-mcp` v0.0.92** exposes the Pain001 suite to AI agents as **Model Context Protocol tools**. Claude Desktop, Claude Code, Cursor, and any MCP-compatible orchestrator can validate IBANs, migrate message versions, convert SWIFT MT101, and generate schema-validated `pain.001` XML inside a conversation, on your own machine.
 
 Card networks and PSPs have built agentic *checkout* rails. The corporate payment-file layer, where credit transfers are actually initiated, had no agent interface. This server fills that gap. Payment data stays on your machine: the default transport is stdio, and the tools that only read or compute are annotated read-only and idempotent, so an agent can explore without side effects.
 

@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/mt101-migration/"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "SWIFT ended MT and MX coexistence in November 2025. Keep your MT101 output, parse it with pain001-loader-mt101 and submit pain.001 XML proven clean."
 item_guid: "https://pain001.com/mt101-migration/"
 item_link: "https://pain001.com/mt101-migration/"

@@ -9,7 +9,7 @@ changefreq: "monthly"
 charset: utf-8
 cname: pain001.com
 copyright: "© 2023 - 2026 Sebastien Rousseau. Dual Apache-2.0 / MIT."
-date: "2026-11-26T08:00:00+00:00"
+date: "2026-12-03T08:00:00+00:00"
 description: "Swiss domestic credit transfer with an ISO 11649 creditor reference (SCOR). Exemple pain.001 validé (Suisse, rail domestic-credit-transfer)."
 download: "https://pypi.org/project/pain001/"
 format-detection: telephone=no
@@ -45,15 +45,15 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/fr/corpus-ch-sps-scor/"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "Swiss domestic credit transfer with an ISO 11649 creditor reference (SCOR). Exemple pain.001 validé (Suisse, rail domestic-credit-transfer)."
 item_guid: "https://pain001.com/fr/corpus-ch-sps-scor/"
 item_link: "https://pain001.com/fr/corpus-ch-sps-scor/"
-item_pub_date: "Thu, 26 Nov 2026 08:00:00 +0000"
+item_pub_date: "Thu, 03 Dec 2026 08:00:00 +0000"
 item_title: "Exemple pain.001 : ch.sps.scor (Suisse)"
-last_build_date: "Thu, 26 Nov 2026 08:00:00 +0000"
+last_build_date: "Thu, 03 Dec 2026 08:00:00 +0000"
 managing_editor: "contact@pain001.com (Sebastien Rousseau)"
-pub_date: "Thu, 26 Nov 2026 08:00:00 +0000"
+pub_date: "Thu, 03 Dec 2026 08:00:00 +0000"
 ttl: 60
 type: website
 webmaster: contact@pain001.com
@@ -92,7 +92,7 @@ Description du scénario, citée depuis la fiche de provenance (texte original e
 
 > Swiss domestic credit transfer with an ISO 11649 creditor reference (SCOR).
 
-Un fichier d'initiation de paiement (**Suisse**, rail **domestic-credit-transfer**), livré en `pain.001.001.03`, `pain.001.001.09`, généré et vérifié par pain001 0.0.91. C'est un exemple synthétique construit à partir des règles publiques des schémas de paiement : aucune partie réelle, aucun compte réel, aucune directive bancaire derrière lui.
+Un fichier d'initiation de paiement (**Suisse**, rail **domestic-credit-transfer**), livré en `pain.001.001.03`, `pain.001.001.09`, généré et vérifié par pain001 0.0.92. C'est un exemple synthétique construit à partir des règles publiques des schémas de paiement : aucune partie réelle, aucun compte réel, aucune directive bancaire derrière lui.
 
 ## Fichiers
 

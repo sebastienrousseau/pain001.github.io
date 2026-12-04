@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/compatibility/rss.xml"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "What Pain001 supports: every message definition with generate, validate and migrate coverage, input formats, rulebooks, address models and known limits."
 item_guid: "https://pain001.com/compatibility/rss.xml"
 item_link: "https://pain001.com/compatibility/rss.xml"
@@ -88,7 +88,7 @@ last_reviewed: "2026-11-07"
 
 ---
 
-Everything on this page is verified against the shipped code of **pain001 v0.0.91** and its companions, held to the same discipline as the [technical reference](/documentation/). If a cell says no, that is a statement, not an omission.
+Everything on this page is verified against the shipped code of **pain001 v0.0.92** and its companions, held to the same discipline as the [technical reference](/documentation/). If a cell says no, that is a statement, not an omission.
 
 ## 01. Message definitions
 

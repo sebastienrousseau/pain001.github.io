@@ -1,6 +1,6 @@
 {
   "name": "pain001-website",
-  "version": "0.0.91",
+  "version": "0.0.92",
   "private": true,
   "description": "Build and quality gates for pain001.com, the website of the Pain001 ISO 20022 payment initiation suite.",
   "license": "Apache-2.0 OR MIT",
@@ -26,9 +26,11 @@
     "markdownlint-cli2": "0.23.3",
     "pyodide": "0.27.2"
   },
-  "//overrides": "Advisory floors prevent affected minimatch, markdown-it, smol-toml, katex and js-yaml releases from resolving in the development toolchain. See the locked dependency audit.",
+  "//overrides": "Advisory floors prevent affected minimatch, ws, cross-spawn, markdown-it, smol-toml, katex and js-yaml releases from resolving in the development toolchain. See the locked dependency audit.",
   "overrides": {
-    "minimatch": "^11.0.1",
+    "minimatch": ">=11.0.8 <12",
+    "ws": ">=8.23.0 <9",
+    "cross-spawn": ">=7.1.0 <8",
     "markdown-it": ">=14.3.3 <15",
     "smol-toml": ">=1.9.1 <2",
     "katex": ">=0.18.2 <0.19",

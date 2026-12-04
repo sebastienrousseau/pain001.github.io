@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/developers/ci/rss.xml"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "Run pain001 check on every pull request: the GitHub Action validates pain.001 and pain.008 files against ISO 20022 rules and reports to code scanning."
 item_guid: "https://pain001.com/developers/ci/rss.xml"
 item_link: "https://pain001.com/developers/ci/rss.xml"
@@ -98,7 +98,7 @@ permissions:
   security-events: write   # for the SARIF upload
 steps:
   - uses: actions/checkout@<sha>
-  - uses: sebastienrousseau/pain001@v0.0.91
+  - uses: sebastienrousseau/pain001@v0.0.92
     with:
       files: "payments/**/*.xml"
       scheme: sepa-sct

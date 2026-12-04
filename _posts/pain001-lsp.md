@@ -45,7 +45,7 @@ viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 atom_link: "https://pain001.com/pain001-lsp/rss.xml"
 category: Technology
 docs: "https://validator.w3.org/feed/docs/rss2.html"
-generator: "Static Site Generator (SSG) (version 0.0.75)"
+generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "Language server for payment JSON: live schema validation, IBAN and BIC diagnostics, completion, hover docs and quick fixes in VS Code, Neovim, Helix and Emacs."
 item_guid: "https://pain001.com/pain001-lsp/rss.xml"
 item_link: "https://pain001.com/pain001-lsp/rss.xml"
@@ -87,7 +87,7 @@ last_reviewed: "2026-11-07"
 
 ---
 
-**`pain001-lsp` v0.0.91** is a Language Server Protocol implementation for payment-data authoring. It validates payment JSON against ISO 20022 message schemas as you type in VS Code, Neovim, Helix, Emacs, or any LSP-compliant editor.
+**`pain001-lsp` v0.0.92** is a Language Server Protocol implementation for payment-data authoring. It validates payment JSON against ISO 20022 message schemas as you type in VS Code, Neovim, Helix, Emacs, or any LSP-compliant editor.
 
 A malformed batch discovered at the bank gateway costs a repair cycle, a cut-off time, and sometimes a settlement day. The same error discovered as a red squiggle while typing costs nothing. That is the entire premise.
 
