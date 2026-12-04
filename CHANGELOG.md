@@ -8,6 +8,15 @@ All notable changes to this website are documented here. The format follows
 
 ## [0.0.94] - Unreleased
 
+### Fixed
+
+- The ssg 0.0.77 build reported 7 accessibility issues on the home page.
+  Its six decorative photos keep `alt=""` and now also carry
+  `aria-hidden="true"`, the decorative marker ssg's WCAG 1.1.1 check
+  looks for, and the attestations link in the project facts strip has
+  text in the layout before the claims register fills it, so ssg no
+  longer reads it as a link without discernible text (WCAG 2.4.4).
+
 ## [0.0.93] - 2026-12-04
 
 ### Changed
