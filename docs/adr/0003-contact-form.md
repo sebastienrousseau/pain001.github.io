@@ -45,7 +45,8 @@ sebastienrousseau.com".
 - Two new processors: Formspree receives what a visitor submits, and Google receives the reCAPTCHA
   check and may set its cookies, on the contact page only, after the visitor starts filling in the
   form. The privacy page, `docs/ARCHITECTURE.md` and the assurance case say so.
-- Outside the repository: the reCAPTCHA key lists pain001.com among its domains (the maintainer added
-  it on 4 December 2026), the Formspree form `meqwylbe` must accept submissions from pain001.com and
-  hold the reCAPTCHA secret, and the edge's report-only policy should allow
-  `form-action https://formspree.io`, or every submission is reported as a violation.
+- Outside the repository, all set on 4 December 2026: the reCAPTCHA key lists pain001.com among its
+  domains; the Formspree form `meqwylbe` has no domain restriction and verifies reCAPTCHA with that
+  key's secret ("Custom reCAPTCHA"); and the Cloudflare "Security Headers" transform rule's
+  `Content-Security-Policy-Report-Only` allows `form-action 'self' https://formspree.io`, so a
+  submission is not reported as a violation.
