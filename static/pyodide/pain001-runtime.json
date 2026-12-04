@@ -1,6 +1,6 @@
 {
- "pain001": "0.0.92",
- "pain001_source": "pypi:pain001==0.0.92 (sha256 verified against PyPI at vendoring)",
+ "pain001": "0.0.93",
+ "pain001_source": "pypi:pain001==0.0.93 (sha256 verified against PyPI at vendoring)",
  "pyodide": "0.27.2",
  "runtime": [
   {
@@ -120,10 +120,10 @@
    "url": "https://files.pythonhosted.org/packages/py3/x/xmlschema/xmlschema-4.3.2-py3-none-any.whl"
   },
   {
-   "file": "pain001-0.0.92-py3-none-any.whl",
+   "file": "pain001-0.0.93-py3-none-any.whl",
    "bytes": 1335954,
-   "sha256": "1778356046eac633aca1618c1538f66a444edddb4bfa9e5e7088f53379672a62",
-   "url": "https://files.pythonhosted.org/packages/py3/p/pain001/pain001-0.0.92-py3-none-any.whl"
+   "sha256": "edc9b93c81c9e688469c7b70af7bfa622c40a370f6aa7a4388e2a14fc0235733",
+   "url": "https://files.pythonhosted.org/packages/py3/p/pain001/pain001-0.0.93-py3-none-any.whl"
   }
  ],
  "total_bytes": 18664485
