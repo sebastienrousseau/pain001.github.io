@@ -9,7 +9,7 @@ changefreq: "monthly"
 charset: utf-8
 cname: pain001.com
 copyright: "© 2023 - 2026 Sebastien Rousseau. Dual Apache-2.0 / MIT."
-date: "2026-12-04T08:00:00+00:00"
+date: "2026-12-05T08:00:00+00:00"
 description: "Bacs Direct Credit supplier run, two payments, SUN in the debtor id. Muestra pain.001 validada (Reino Unido, raíl bacs-direct-credit)."
 download: "https://pypi.org/project/pain001/"
 format-detection: telephone=no
@@ -49,11 +49,11 @@ generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "Bacs Direct Credit supplier run, two payments, SUN in the debtor id. Muestra pain.001 validada (Reino Unido, raíl bacs-direct-credit)."
 item_guid: "https://pain001.com/es/corpus-gb-bacs-supplier-run/"
 item_link: "https://pain001.com/es/corpus-gb-bacs-supplier-run/"
-item_pub_date: "Fri, 04 Dec 2026 08:00:00 +0000"
+item_pub_date: "Sat, 05 Dec 2026 08:00:00 +0000"
 item_title: "Ejemplo pain.001: gb.bacs.supplier-run (Reino Unido)"
-last_build_date: "Fri, 04 Dec 2026 08:00:00 +0000"
+last_build_date: "Sat, 05 Dec 2026 08:00:00 +0000"
 managing_editor: "contact@pain001.com (Sebastien Rousseau)"
-pub_date: "Fri, 04 Dec 2026 08:00:00 +0000"
+pub_date: "Sat, 05 Dec 2026 08:00:00 +0000"
 ttl: 60
 type: website
 webmaster: contact@pain001.com
@@ -92,7 +92,7 @@ Descripción del escenario, citada del registro de procedencia (texto original e
 
 > Bacs Direct Credit supplier run, two payments, SUN in the debtor id.
 
-Un archivo de iniciación de pagos (**Reino Unido**, raíl **bacs-direct-credit**), entregado en `pain.001.001.03`, `pain.001.001.09`, generado y comprobado por pain001 0.0.93. Es un ejemplo sintético construido a partir de los reglamentos públicos de los esquemas de pago: no hay detrás ninguna parte real, ninguna cuenta real ni ninguna guía bancaria.
+Un archivo de iniciación de pagos (**Reino Unido**, raíl **bacs-direct-credit**), entregado en `pain.001.001.03`, `pain.001.001.09`, generado y comprobado por pain001 0.0.94. Es un ejemplo sintético construido a partir de los reglamentos públicos de los esquemas de pago: no hay detrás ninguna parte real, ninguna cuenta real ni ninguna guía bancaria.
 
 ## Archivos
 

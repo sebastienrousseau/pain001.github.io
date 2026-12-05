@@ -6,20 +6,8 @@ All notable changes to this website are documented here. The format follows
 
 ## [Unreleased]
 
-## [0.0.94] - Unreleased
-
 ### Added
 
-- A contact form on `/contact/`, at the maintainer's instruction of
-  4 December 2026 ([ADR 0003](docs/adr/0003-contact-form.md)). It is built
-  like sebastienrousseau.com's (the same field names and the same Google
-  reCAPTCHA v2 key) and posts to pain001.com's own Formspree form,
-  `https://formspree.io/f/meqwylbe`, with a hidden `_subject` of
-  "pain001.com contact". The subjects fit an open-source project, with no
-  paid option, and vulnerabilities are sent to private reporting instead.
-  `static/js/contact-form.js` loads reCAPTCHA only when the visitor first
-  focuses or presses inside the form. ssg's Quality Gate now scores 10/10;
-  it scored 9/10 because the contact page had no form (pillar 8).
 - A not-found layout, `_layouts/404.html`: the page layout without the
   review date and the "Save page" button, which mean nothing on an
   address that does not exist. `_posts/404.md` uses it.
@@ -34,19 +22,6 @@ All notable changes to this website are documented here. The format follows
 
 ### Changed
 
-- `scripts/validate_no_commercial.py` no longer rejects the word
-  Formspree. It rejects any `<form>` element or Formspree endpoint other
-  than the contact form on `contact/index.html`. The rest of the
-  10 November 2026 decision stands: no paid support, services or briefings,
-  and no `/enterprise/` or `/thanks/` pages.
-- The site-wide Content-Security-Policy allows `form-action
-  https://formspree.io` and reCAPTCHA v2's script and frame paths
-  (`www.google.com/recaptcha/`, `www.gstatic.com/recaptcha/`,
-  `recaptcha.google.com/recaptcha/`), and nothing wider.
-- The privacy page, the assurance case and `docs/ARCHITECTURE.md` name
-  Formspree and Google reCAPTCHA as the contact form's processors and say
-  what each receives. The privacy page no longer says the site makes no
-  third-party request besides Cloudflare's.
 - PRISM's stylesheet and scripts, and the site's additions to them, live
   in `_layouts/` (`styles.css`, `main.js`, `theme-init.js`,
   `pain001-prism.css`, `pain001-prism.js`) instead of `static/`, so ssg
@@ -62,12 +37,6 @@ All notable changes to this website are documented here. The format follows
 
 ### Fixed
 
-- The ssg 0.0.77 build reported 7 accessibility issues on the home page.
-  Its six decorative photos keep `alt=""` and now also carry
-  `aria-hidden="true"`, the decorative marker ssg's WCAG 1.1.1 check
-  looks for, and the attestations link in the project facts strip has
-  text in the layout before the claims register fills it, so ssg no
-  longer reads it as a link without discernible text (WCAG 2.4.4).
 - Standalone links were 16 to 25px tall: the breadcrumb, the project
   facts strip, the vendor names on the comparison page, the evidence
   links and review-table links on `/for-banks/`, and a link alone in a
@@ -121,6 +90,58 @@ All notable changes to this website are documented here. The format follows
 - Until they rise into place, the home page's figures sat 24px low, past
   the bottom of their grid, where axe could not measure their labels.
   The grid keeps that room.
+
+## [0.0.94] - 2026-12-05
+
+### Added
+
+- A contact form on `/contact/`, at the maintainer's instruction of
+  4 December 2026 ([ADR 0003](docs/adr/0003-contact-form.md)). It is built
+  like sebastienrousseau.com's (the same field names and the same Google
+  reCAPTCHA v2 key) and posts to pain001.com's own Formspree form,
+  `https://formspree.io/f/meqwylbe`, with a hidden `_subject` of
+  "pain001.com contact". The subjects fit an open-source project, with no
+  paid option, and vulnerabilities are sent to private reporting instead.
+  `static/js/contact-form.js` loads reCAPTCHA only when the visitor first
+  focuses or presses inside the form. ssg's Quality Gate now scores 10/10;
+  it scored 9/10 because the contact page had no form (pillar 8).
+  After a successful submission, Formspree returns the visitor to the
+  site's home page instead of its own confirmation page; the setting
+  lives in the Formspree form and is recorded in the ADR.
+
+### Changed
+
+- Release 0.0.94 in lockstep with the pain001 suite. Pin the browser runtime and the documentation snippet environment to the published core 0.0.94 wheel, and regenerate the corpus pages, versioned downloads, demo samples and translations from the `v0.0.94` tag. Core 0.0.94 changes nothing beyond its version: no dependency and no generated XML.
+- Suite Consistency pins the core's ecosystem check at `ab0d84c`, the
+  pain001 0.0.94 release; the action's files are unchanged.
+- `scripts/validate_no_commercial.py` no longer rejects the word
+  Formspree. It rejects any `<form>` element or Formspree endpoint other
+  than the contact form on `contact/index.html`. The rest of the
+  10 November 2026 decision stands: no paid support, services or briefings,
+  and no `/enterprise/` or `/thanks/` pages.
+- The site-wide Content-Security-Policy allows `form-action
+  https://formspree.io` and reCAPTCHA v2's script and frame paths
+  (`www.google.com/recaptcha/`, `www.gstatic.com/recaptcha/`,
+  `recaptcha.google.com/recaptcha/`), and nothing wider.
+- The privacy page, the assurance case and `docs/ARCHITECTURE.md` name
+  Formspree and Google reCAPTCHA as the contact form's processors and say
+  what each receives. The privacy page no longer says the site makes no
+  third-party request besides Cloudflare's.
+
+### Fixed
+
+- The ssg 0.0.77 build reported 7 accessibility issues on the home page.
+  Its six decorative photos keep `alt=""` and now also carry
+  `aria-hidden="true"`, the decorative marker ssg's WCAG 1.1.1 check
+  looks for, and the attestations link in the project facts strip has
+  text in the layout before the claims register fills it, so ssg no
+  longer reads it as a link without discernible text (WCAG 2.4.4).
+- The `/try/` page said the site has no CSP report endpoint. The edge
+  sends `Content-Security-Policy-Report-Only` with a `report-uri` on
+  every page and the events Worker records those reports, so the page
+  now says that the browser tells the site when it blocks something, and
+  that the site keeps only the rule, the blocked origin, the page path
+  and the country, in English and the 34 translations.
 
 ## [0.0.93] - 2026-12-04
 
@@ -1230,7 +1251,8 @@ All notable changes to this website are documented here. The format follows
 - Initial public Pain001 documentation website, generated by SSG and deployed
   through GitHub Pages.
 
-[Unreleased]: https://github.com/sebastienrousseau/pain001.github.io/compare/v0.0.93...HEAD
+[Unreleased]: https://github.com/sebastienrousseau/pain001.github.io/compare/v0.0.94...HEAD
+[0.0.94]: https://github.com/sebastienrousseau/pain001.github.io/compare/v0.0.93...v0.0.94
 [0.0.93]: https://github.com/sebastienrousseau/pain001.github.io/compare/v0.0.92...v0.0.93
 [0.0.92]: https://github.com/sebastienrousseau/pain001.github.io/compare/v0.0.91...v0.0.92
 [0.0.91]: https://github.com/sebastienrousseau/pain001.github.io/compare/v0.0.90...v0.0.91
