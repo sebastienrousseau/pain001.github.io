@@ -50,3 +50,7 @@ sebastienrousseau.com".
   key's secret ("Custom reCAPTCHA"); and the Cloudflare "Security Headers" transform rule's
   `Content-Security-Policy-Report-Only` allows `form-action 'self' https://formspree.io`, so a
   submission is not reported as a violation.
+- On 5 December 2026, at the maintainer's request, the Formspree form `meqwylbe` was set to redirect
+  to the home page, `https://pain001.com/`, after a successful submission, instead of showing
+  Formspree's own confirmation page. The redirect lands on the site's own origin, which the policy's
+  `form-action 'self'` already covers.
