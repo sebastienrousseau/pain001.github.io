@@ -112,6 +112,9 @@ All notable changes to this website are documented here. The format follows
 - The pass and yes ticks on the home, comparison, bank and demo pages
   were a "✓" character, which axe reads as an icon whose contrast it
   cannot measure. They are a drawn tick in the same colour.
+- The glow under the home page's run panel reached over the first line
+  of the notes below it, so axe could not compute their contrast. It
+  stops 1.5rem below the panel.
 
 ## [0.0.93] - 2026-12-04
 

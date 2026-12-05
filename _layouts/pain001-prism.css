@@ -535,6 +535,11 @@ pre.highlight {
 .matrix .is-primary { background: var(--surface-soft); color: var(--ink); border-inline: 1px solid var(--line-soft); }
 .matrix thead .is-primary { border-block-start: 1px solid var(--line-soft); border-start-start-radius: 14px; border-start-end-radius: 14px; }
 .matrix tbody tr:last-child .is-primary { border-end-start-radius: 14px; border-end-end-radius: 14px; }
+/* PRISM's glow under the home page's run panel blooms 12% below it and
+   reached over the first line of the notes 2rem under it, whose contrast
+   axe then could not compute. Below the panel it stops at 1.5rem. */
+.stage-glow { inset-block-end: calc(-1 * var(--space-6)); }
+
 /* Pass and yes marks are a drawn tick in the text colour, not a "✓"
    character: axe reads a lone symbol character as an icon whose contrast
    it cannot measure, and the stroke follows the colour tokens. */
