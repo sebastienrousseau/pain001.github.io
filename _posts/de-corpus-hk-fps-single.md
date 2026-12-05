@@ -9,7 +9,7 @@ changefreq: "monthly"
 charset: utf-8
 cname: pain001.com
 copyright: "© 2023 - 2026 Sebastien Rousseau. Dual Apache-2.0 / MIT."
-date: "2026-12-04T08:00:00+00:00"
+date: "2026-12-05T08:00:00+00:00"
 description: "Hong Kong FPS credit in HKD, clearing codes and account numbers. Validierte pain.001-Beispieldatei (Hongkong, Schiene instant-payment)."
 download: "https://pypi.org/project/pain001/"
 format-detection: telephone=no
@@ -49,11 +49,11 @@ generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "Hong Kong FPS credit in HKD, clearing codes and account numbers. Validierte pain.001-Beispieldatei (Hongkong, Schiene instant-payment)."
 item_guid: "https://pain001.com/de/corpus-hk-fps-single/"
 item_link: "https://pain001.com/de/corpus-hk-fps-single/"
-item_pub_date: "Fri, 04 Dec 2026 08:00:00 +0000"
+item_pub_date: "Sat, 05 Dec 2026 08:00:00 +0000"
 item_title: "pain.001-Beispiel: hk.fps.single (Hongkong)"
-last_build_date: "Fri, 04 Dec 2026 08:00:00 +0000"
+last_build_date: "Sat, 05 Dec 2026 08:00:00 +0000"
 managing_editor: "contact@pain001.com (Sebastien Rousseau)"
-pub_date: "Fri, 04 Dec 2026 08:00:00 +0000"
+pub_date: "Sat, 05 Dec 2026 08:00:00 +0000"
 ttl: 60
 type: website
 webmaster: contact@pain001.com
@@ -92,7 +92,7 @@ Szenariobeschreibung, zitiert aus dem Provenienzdatensatz (englischer Originalte
 
 > Hong Kong FPS credit in HKD, clearing codes and account numbers.
 
-Eine Zahlungsinitiierungsdatei (**Hongkong**, Schiene **instant-payment**), ausgeliefert in `pain.001.001.03`, `pain.001.001.09`, erzeugt und geprüft von pain001 0.0.93. Es handelt sich um ein synthetisches Beispiel aus den öffentlichen Regelwerken der Zahlungssysteme: keine reale Partei, kein reales Konto und keine Bankrichtlinie dahinter.
+Eine Zahlungsinitiierungsdatei (**Hongkong**, Schiene **instant-payment**), ausgeliefert in `pain.001.001.03`, `pain.001.001.09`, erzeugt und geprüft von pain001 0.0.94. Es handelt sich um ein synthetisches Beispiel aus den öffentlichen Regelwerken der Zahlungssysteme: keine reale Partei, kein reales Konto und keine Bankrichtlinie dahinter.
 
 ## Dateien
 
