@@ -595,7 +595,7 @@
     padding-inline: 0;
   }
 
-  .section {
+  .section:where(:not(pre *)) {
     padding-block: var(--section-y);
   }
 
