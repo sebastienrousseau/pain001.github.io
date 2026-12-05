@@ -118,6 +118,9 @@ All notable changes to this website are documented here. The format follows
 - The `/try/` selects drew their chevron with two gradients, over which
   axe could not measure their labels. The chevron is a bordered box on a
   wrapper.
+- Until they rise into place, the home page's figures sat 24px low, past
+  the bottom of their grid, where axe could not measure their labels.
+  The grid keeps that room.
 
 ## [0.0.93] - 2026-12-04
 

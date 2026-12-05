@@ -540,6 +540,12 @@ pre.highlight {
    axe then could not compute. Below the panel it stops at 1.5rem. */
 .stage-glow { inset-block-end: calc(-1 * var(--space-6)); }
 
+/* The figures rise 24px into place as they scroll in (data-reveal).
+   Until then the last line of each label sat below the grid's box, so
+   axe found two different stacks under one label and left its contrast
+   unmeasured. The grid keeps that 24px inside it. */
+.proof-grid { padding-block-end: 24px; }
+
 /* Pass and yes marks are a drawn tick in the text colour, not a "✓"
    character: axe reads a lone symbol character as an icon whose contrast
    it cannot measure, and the stroke follows the colour tokens. */
