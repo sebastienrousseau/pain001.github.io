@@ -115,6 +115,9 @@ All notable changes to this website are documented here. The format follows
 - The glow under the home page's run panel reached over the first line
   of the notes below it, so axe could not compute their contrast. It
   stops 1.5rem below the panel.
+- The `/try/` selects drew their chevron with two gradients, over which
+  axe could not measure their labels. The chevron is a bordered box on a
+  wrapper.
 
 ## [0.0.93] - 2026-12-04
 

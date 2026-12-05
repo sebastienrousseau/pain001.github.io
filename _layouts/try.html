@@ -179,11 +179,16 @@
         font-size: 0.95rem; font-weight: 600; font-family: inherit;
         cursor: pointer;
         appearance: none; -webkit-appearance: none;
-        background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
-                          linear-gradient(135deg, currentColor 50%, transparent 50%);
-        background-position: calc(100% - 1.35rem) 55%, calc(100% - 1rem) 55%;
-        background-size: 0.35rem 0.35rem;
-        background-repeat: no-repeat;
+      }
+      /* The chevron is a bordered box on the wrapper, not two gradients
+         on the select: axe cannot compute text contrast over a gradient
+         background, so it left each select's label unmeasured. */
+      .select-wrap { position: relative; display: inline-flex; max-width: 100%; color: var(--ink); }
+      .select-wrap::after {
+        content: ""; position: absolute; inset-inline-end: 1.1rem; inset-block-start: 50%;
+        inline-size: 0.4rem; block-size: 0.4rem; margin-block-start: -0.3rem;
+        border: solid currentColor; border-width: 0 2px 2px 0;
+        transform: rotate(45deg); pointer-events: none;
       }
       .pill-select:hover { border-color: var(--ink); }
       .dialect-note { color: var(--ink-mute); font-size: 0.85rem; margin: 0; }
@@ -331,17 +336,23 @@
             <input type="file" id="file-input" hidden accept=".csv,text/csv,text/plain" aria-label="Choose a CSV file of payment records" tabindex="-1" />
             <div class="demo-actions">
               <label class="visually-hidden" for="sample-select">Load a sample batch</label>
-              <select id="sample-select" class="pill-select">
-                <option value="">Load a sample&hellip;</option>
-              </select>
+              <span class="select-wrap">
+                <select id="sample-select" class="pill-select">
+                  <option value="">Load a sample&hellip;</option>
+                </select>
+              </span>
               <label class="visually-hidden" for="scenario-select">Introduce an error scenario</label>
-              <select id="scenario-select" class="pill-select">
-                <option value="">Introduce an error&hellip;</option>
-              </select>
+              <span class="select-wrap">
+                <select id="scenario-select" class="pill-select">
+                  <option value="">Introduce an error&hellip;</option>
+                </select>
+              </span>
               <label class="visually-hidden" for="scheme-select">Scheme rulebook to apply</label>
-              <select id="scheme-select" class="pill-select">
-                <option value="">Scheme rulebook: none</option>
-              </select>
+              <span class="select-wrap">
+                <select id="scheme-select" class="pill-select">
+                  <option value="">Scheme rulebook: none</option>
+                </select>
+              </span>
               <button type="button" id="paste-btn" class="pill pill-ghost">Paste records</button>
             </div>
             <p class="dialect-note">
