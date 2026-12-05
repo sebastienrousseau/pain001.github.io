@@ -788,6 +788,10 @@ a:where(.vendor-name, .evidence-link) {
   min-block-size: 44px;
   min-inline-size: 44px;
 }
+/* A command's comment line keeps clear of its Copy button, as the
+   command below it does, so a long comment cannot run under it. */
+.cmd-block .cmd-label { max-inline-size: calc(100% - 5.5rem); }
+
 /* The run panel settles from scale(0.96) as it scrolls into view, so its
    tabs are 46px tall, which is still 44px before it has settled. */
 .segmented .run-tab { min-height: 46px; }
