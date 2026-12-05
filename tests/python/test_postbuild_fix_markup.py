@@ -9,6 +9,8 @@ table wrapping and labelling, code-block unwrapping, align stripping and
 stylesheet relocation. Each must leave unaffected markup byte-identical.
 """
 
+from pathlib import Path
+
 import postbuild_fix as pb
 
 
@@ -87,6 +89,16 @@ def test_article_furniture_short_page_has_no_toc():
     assert "article-toc" not in out
     assert "<span>1 min read</span>" in out
     assert pb.add_article_furniture("<p>no article</p>") == "<p>no article</p>"
+
+
+def test_article_furniture_matches_the_shared_fixture():
+    # _layouts/pain001-prism.js builds the same furniture where this pass
+    # did not run (the theme gallery's copy of the layouts); both are held
+    # to tests/fixtures/article-furniture/, so they cannot drift apart.
+    fixtures = Path(__file__).resolve().parents[1] / "fixtures" / "article-furniture"
+    src = (fixtures / "input.html").read_text(encoding="utf-8")
+    want = (fixtures / "expected.html").read_text(encoding="utf-8")
+    assert pb.add_article_furniture(src) == want
 
 
 def test_wrap_tables_wraps_bare_tables_inside_main(capsys):

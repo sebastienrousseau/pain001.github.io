@@ -27,6 +27,10 @@ All notable changes to this website are documented here. The format follows
   is now also `themes/pain001` in ssg-themes.github.io, the site theme
   the gallery publishes; the job checks the theme out at `THEME_SHA` and
   fails when the two differ.
+- Where the post-build has not run (the theme gallery's copy of the
+  layouts), `pain001-prism.js` adds the heading anchors and the Contents
+  rail that `scripts/postbuild_fix.py` adds, in the same markup. A test
+  on each side holds both to one fixture.
 
 ### Changed
 

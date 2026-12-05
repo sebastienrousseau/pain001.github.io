@@ -382,3 +382,40 @@ test("pain001-prism: a page without the optional controls", () => {
   runScript(dom, "pain001-prism.js");
   assert.equal(dom.window.document.querySelector(".nav-link").hasAttribute("aria-current"), false);
 });
+
+test("pain001-prism: article furniture where the post-build did not run", () => {
+  /* The site's post-build adds heading anchors and the Contents rail
+     (scripts/postbuild_fix.py); the theme gallery serves these layouts
+     without it. The script builds the same markup there, held to the
+     fixture the Python test reads. */
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const dir = path.resolve(__dirname, "fixtures/article-furniture");
+  const read = (name) => fs.readFileSync(path.join(dir, name), "utf8");
+  const built = makeDom(read("input.html"));
+  runScript(built, "pain001-prism.js");
+  const want = makeDom(read("expected.html"));
+  const article = (dom) => dom.window.document.querySelector("article").outerHTML;
+  assert.equal(article(built), article(want));
+
+  const done = makeDom(read("expected.html"));
+  runScript(done, "pain001-prism.js");
+  assert.equal(article(done), article(want), "post-built pages are left as they are");
+
+  const short = makeDom('<article class="content-body"><h2>Only</h2></article><h2>Outside</h2>');
+  runScript(short, "pain001-prism.js");
+  const doc = short.window.document;
+  assert.equal(doc.querySelector(".article-toc"), null, "one section earns no rail");
+  assert.equal(doc.querySelector("article h2").id, "only");
+  assert.equal(doc.querySelectorAll(".heading-anchor").length, 1, "headings outside the article are left alone");
+
+  const named = makeDom('<article class="content-body"><h2 id="given">\nGiven </h2><h2>Given</h2></article>');
+  runScript(named, "pain001-prism.js");
+  assert.deepEqual([...named.window.document.querySelectorAll("article > h2")].map((h) => h.id), ["given", "given-2"],
+    "an id the generator gave is kept");
+  assert.equal(named.window.document.querySelector(".toc-inner a").textContent, "Given");
+
+  const bare = makeDom('<article class="content-body"><h2>!!</h2><h2>??</h2></article>');
+  runScript(bare, "pain001-prism.js");
+  assert.deepEqual([...bare.window.document.querySelectorAll("article > h2")].map((h) => h.id), ["section", "section-2"]);
+});
