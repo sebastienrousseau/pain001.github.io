@@ -91,6 +91,13 @@ All notable changes to this website are documented here. The format follows
   the bottom of their grid, where axe could not measure their labels.
   The grid keeps that room.
 
+### Security
+
+- minimatch moves 11.0.9 to 11.0.10 in `package-lock.json` (a dev
+  dependency of eslint), fixing GHSA-3924-r96c-gp9w (low), and the
+  `overrides` entry now requires `>=11.0.10 <12`, so no affected
+  version can resolve.
+
 ## [0.0.94] - 2026-12-05
 
 ### Added

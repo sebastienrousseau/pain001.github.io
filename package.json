@@ -28,7 +28,7 @@
   },
   "//overrides": "Advisory floors prevent affected minimatch, ws, cross-spawn, markdown-it, smol-toml, katex and js-yaml releases from resolving in the development toolchain. See the locked dependency audit.",
   "overrides": {
-    "minimatch": ">=11.0.8 <12",
+    "minimatch": ">=11.0.10 <12",
     "ws": ">=8.23.0 <9",
     "cross-spawn": ">=7.1.0 <8",
     "markdown-it": ">=14.3.3 <15",
