@@ -20,6 +20,13 @@ All notable changes to this website are documented here. The format follows
   `static/js/contact-form.js` loads reCAPTCHA only when the visitor first
   focuses or presses inside the form. ssg's Quality Gate now scores 10/10;
   it scored 9/10 because the contact page had no form (pillar 8).
+- A not-found layout, `_layouts/404.html`: the page layout without the
+  review date and the "Save page" button, which mean nothing on an
+  address that does not exist. `_posts/404.md` uses it.
+- `make theme-sync` and a "Layouts match the theme" CI job. `_layouts/`
+  is now also `themes/pain001` in ssg-themes.github.io, the site theme
+  the gallery publishes; the job checks the theme out at `THEME_SHA` and
+  fails when the two differ.
 
 ### Changed
 
@@ -36,6 +43,18 @@ All notable changes to this website are documented here. The format follows
   Formspree and Google reCAPTCHA as the contact form's processors and say
   what each receives. The privacy page no longer says the site makes no
   third-party request besides Cloudflare's.
+- PRISM's stylesheet and scripts, and the site's additions to them, live
+  in `_layouts/` (`styles.css`, `main.js`, `theme-init.js`,
+  `pain001-prism.css`, `pain001-prism.js`) instead of `static/`, so ssg
+  fingerprints them and adds integrity hashes, as it does for the
+  crypto-service.co copy of PRISM. Their `@font-face` URLs are relative
+  to the stylesheet, and the post-build bundler resolves them against
+  each source file. The built pages and stylesheet bundles are unchanged
+  apart from the asset names.
+- The analytics beacon and the event counts load and send on
+  pain001.com only, instead of on every host but localhost, so a copy
+  of the layouts served elsewhere (the theme gallery) sends nothing under
+  this site's token.
 
 ### Fixed
 
@@ -45,6 +64,47 @@ All notable changes to this website are documented here. The format follows
   looks for, and the attestations link in the project facts strip has
   text in the layout before the claims register fills it, so ssg no
   longer reads it as a link without discernible text (WCAG 2.4.4).
+- Standalone links were 16 to 25px tall: the breadcrumb, the project
+  facts strip, the vendor names on the comparison page, the evidence
+  links and review-table links on `/for-banks/`, and a link alone in a
+  comparison cell. They are 44px targets (WCAG 2.5.5). The home page's
+  run tabs are 46px, so they stay 44px while their panel settles from
+  96% scale.
+- Code blocks let the spaces at the end of a wrapped line hang past the
+  block, so the diagram on `/architecture-and-patents/` and a command on
+  `/installation/` widened the page on a phone (WCAG 1.4.10). They wrap
+  with `white-space: break-spaces`.
+- The `.section` rule reached inside code blocks, where the highlighter
+  names brackets `punctuation section`, and gave each bracket the
+  section's vertical padding. It is now `.section:where(:not(pre *))`.
+- On `/try/`, the "Verify it yourself" steps put every inline element on
+  a line of its own, because PRISM's bank-page `.verify-steps` grid
+  applied to them; they are a numbered list again. The scroll region ssg
+  wraps around the hidden layer summary was an empty tab stop until a
+  run, and the hidden file input was a 1px target; both are now out of
+  the page until used.
+- The sticky masthead wraps to two or three rows on a narrow phone or in
+  a longer language (up to 155px), past the 72px of scroll padding PRISM
+  reserves, so it covered a link the keyboard moved to (WCAG 2.4.12).
+  `pain001-prism.js` sets the scroll padding from the masthead's height.
+- The comment line above each command on the home page ran under its
+  Copy button's box; it now keeps clear of the button, as the command
+  does.
+- In forced colours (Windows High Contrast) the home page's run tabs and
+  the step dots of its gallery vanished, as they were drawn with
+  backgrounds alone. They carry a transparent border, which forced
+  colours paint, and the dots use system colours there.
+- Each language on `/languages/` is a list item holding one link, and
+  those links were 20px tall and touching (WCAG 2.5.8). They are 44px
+  targets, as the breadcrumb links are.
+- The sticky section menu on `/competitors-comparison/` is static in
+  print, so it no longer repeats at the top of every printed page.
+- On `/try/`, the output box the XML and JSON tabs control was a plain
+  `div` carrying `aria-label`, which ARIA does not allow on a generic
+  element, and the tabs pointed at no tab panel. It is a `tabpanel`.
+- The tag pages listed the home page as `/index.html`; they link to `/`.
+- `_layouts/try.html` renders its notes with `{{!content}}`, the
+  unescaped content slot every other layout uses.
 
 ## [0.0.93] - 2026-12-04
 
