@@ -68,6 +68,15 @@ def test_taxonomy_same_language_links_untagged(tmp_path, capsys):
     assert not (tmp_path / "tags" / "index.html").exists()
 
 
+def test_taxonomy_links_home_by_its_canonical_url(tmp_path):
+    """ssg lists the home page as /index.html; the canonical URL is /."""
+    put(tmp_path / "index.html", '<html lang="en-GB">')
+    put(tmp_path / "tags" / "x" / "index.html", tag_page(["/index.html"]))
+    pb.taxonomy_language_and_index(tmp_path)
+    page = read(tmp_path / "tags" / "x" / "index.html")
+    assert '<a href="/">' in page and "/index.html" not in page
+
+
 REGION = '<div role="region" aria-label="Table, scrollable horizontally" tabindex="0">'
 
 

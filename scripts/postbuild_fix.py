@@ -1924,7 +1924,7 @@ def taxonomy_language_and_index(site: Path) -> None:
             attrs = f' lang="{t[0]}"' + (f' dir="{t[1]}"' if t[1] == "rtl" else "")
             return f'<a href="{m.group(1)}"{attrs}>'
 
-        body = _TAXO_LINK_RE.sub(mark, html[start:end])
+        body = _TAXO_LINK_RE.sub(mark, html[start:end].replace('href="/index.html"', 'href="/"'))  # home: canonical
         html = html[:start] + body + html[end:]
         page.write_text(html, encoding="utf-8")
         name = re.search(r'<span class="tag-name">([^<]+)</span>', html)
