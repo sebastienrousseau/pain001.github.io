@@ -795,6 +795,17 @@ a:where(.vendor-name, .evidence-link) {
 /* The run panel settles from scale(0.96) as it scrolls into view, so its
    tabs are 46px tall, which is still 44px before it has settled. */
 .segmented .run-tab { min-height: 46px; }
+
+/* In forced colours (Windows High Contrast) the browser drops
+   backgrounds, so the run tabs and the gallery's step dots, drawn with
+   backgrounds alone, vanished. A transparent border is forced to the
+   system text colour there and stays invisible everywhere else. */
+.segmented .run-tab,
+.gallery-dots button { border: 1px solid transparent; }
+@media (forced-colors: active) {
+  .gallery-dots button::after { forced-color-adjust: none; background: ButtonText; }
+  .gallery-dots button[aria-current="true"]::after { background: Highlight; }
+}
 .section-tight { padding-block: 1.5rem; }
 .section-tight .spec-line { text-align: center; }
 
