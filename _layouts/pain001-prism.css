@@ -806,6 +806,11 @@ a:where(.vendor-name, .evidence-link) {
   .gallery-dots button::after { forced-color-adjust: none; background: ButtonText; }
   .gallery-dots button[aria-current="true"]::after { background: Highlight; }
 }
+
+/* A language link that is a list item of its own gets a 44px target
+   (WCAG 2.5.5), as the breadcrumb does: in the dense lists on /languages/
+   the links were 20px tall and touching. */
+.content-body li > a[hreflang]:only-child { display: inline-flex; align-items: center; min-block-size: 44px; min-inline-size: 44px; }
 .section-tight { padding-block: 1.5rem; }
 .section-tight .spec-line { text-align: center; }
 
