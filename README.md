@@ -268,7 +268,15 @@ make build     # build the site into site/
 make test      # Python and JavaScript tests with their 100% coverage floors, then the validators
 make lint      # README, release notes, ruff, ESLint, markdownlint, codespell, REUSE
 make verify    # lint, test and the ssg audit: the local gate
+make theme-sync THEME_DIR=<checkout>/themes/pain001  # copy _layouts/ from the theme
 ```
+
+`_layouts/` is a copy of `themes/pain001` in
+[ssg-themes.github.io](https://github.com/sebastienrousseau/ssg-themes.github.io),
+which publishes it as a site theme in the gallery. Change a layout there
+first, then run `make theme-sync` here and bump `THEME_SHA` in
+`.github/workflows/ci.yml` in the same pull request; CI fails when the
+two differ.
 
 [DEVELOPMENT.md](DEVELOPMENT.md) is the single developer entry point:
 toolchain setup, every CI gate reproduced locally, test layout and the
