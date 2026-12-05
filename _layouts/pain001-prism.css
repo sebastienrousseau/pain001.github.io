@@ -753,9 +753,34 @@ html.no-js .motion-toggle { display: none; }
   padding: 0;
   list-style: none;
 }
-/* Each figure's link is a 24px-tall target (WCAG 2.5.8), so Lighthouse's
-   target-size audit passes when the strip sits on one line at 4K and 8K. */
-.proof-strip a { display: inline-flex; align-items: center; min-height: 1.5rem; }
+/* Each figure's link is a 44px-tall target (WCAG 2.5.5, AAA); the strip
+   wraps, so the taller line costs nothing at 4K and 8K. */
+.proof-strip a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* A link that stands alone rather than sitting in a sentence gets a 44px
+   target (WCAG 2.5.5): the breadcrumb, a vendor's name, an evidence link,
+   and the one link in a table cell (after its tick mark, in the
+   comparison matrix). A table cell keeps its row's height
+   through negative block margins, as the row is taller than the link's
+   one line; the others can wrap, so they grow to 44px instead and
+   nothing covers them. */
+:where(.review-table, .matrix) td > a:only-child,
+.matrix td > .mark + a:last-child {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  margin-block: calc((1lh - 44px) / 2);
+}
+:where(.breadcrumb li) > a:only-child,
+a:where(.vendor-name, .evidence-link) {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+}
+/* The run panel settles from scale(0.96) as it scrolls into view, so its
+   tabs are 46px tall, which is still 44px before it has settled. */
+.segmented .run-tab { min-height: 46px; }
 .section-tight { padding-block: 1.5rem; }
 .section-tight .spec-line { text-align: center; }
 
