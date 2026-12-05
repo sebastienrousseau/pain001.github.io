@@ -194,6 +194,12 @@
       .verify-steps { margin: 0 0 0.8rem 1.3rem; display: flex; flex-direction: column; gap: 0.7rem; color: var(--ink-soft); line-height: 1.55; }
       .verify-steps li::marker { color: var(--ink-mute); font-weight: 600; }
       .verify-steps a { color: var(--link); }
+      /* PRISM's .verify-steps (the bank page's command list) lays each
+         step out as a grid, which put every inline element of a sentence
+         here on a line of its own. These steps are numbered prose. */
+      .guide-block .verify-steps { margin: 0 0 0.8rem 1.3rem; padding: 0; list-style: decimal; }
+      .guide-block .verify-steps li { display: list-item; padding: 0; }
+      .guide-block .verify-steps li + li { border-block-start: 0; }
 
       .error-table-wrap { overflow-x: auto; }
       .error-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
