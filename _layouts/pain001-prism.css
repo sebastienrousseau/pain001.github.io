@@ -742,6 +742,10 @@ html.no-js .motion-toggle { display: none; }
 /* ssg's named, focusable table region is the element that should scroll;
    left visible, an unnamed wrapper around it did the scrolling instead. */
 .content-body .ssg-table-scroll { overflow-x: auto; max-inline-size: 100%; }
+/* The region is focusable, so a table the page shows only after a run
+   (the /try/ layer summary) must take its region with it while hidden,
+   or the region is an empty stop in the tab order. */
+.ssg-table-scroll:has(> table[hidden]) { display: none; }
 
 /* The homepage proof strip (decision D5): figures from data/claims.yml,
    one line that wraps, centred, without list bullets. */
