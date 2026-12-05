@@ -535,6 +535,10 @@ pre.highlight {
 .matrix .is-primary { background: var(--surface-soft); color: var(--ink); border-inline: 1px solid var(--line-soft); }
 .matrix thead .is-primary { border-block-start: 1px solid var(--line-soft); border-start-start-radius: 14px; border-start-end-radius: 14px; }
 .matrix tbody tr:last-child .is-primary { border-end-start-radius: 14px; border-end-end-radius: 14px; }
+/* Pass and yes marks are a drawn tick in the text colour, not a "✓"
+   character: axe reads a lone symbol character as an icon whose contrast
+   it cannot measure, and the stroke follows the colour tokens. */
+.glyph-check { display: inline-block; inline-size: 1em; block-size: 1em; vertical-align: -0.125em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .mark { display: inline-block; inline-size: 1.25em; font-weight: 600; }
 .mark-yes { color: var(--green-text); }
 .mark-no { color: var(--ink-muted); }

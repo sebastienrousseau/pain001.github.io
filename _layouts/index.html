@@ -46,8 +46,8 @@
       <div class="run-view" role="tabpanel" id="run-clean" aria-labelledby="run-tab-clean">
         <p class="run-cmd"><code>--scheme sepa-sct · 5 payments</code><span class="run-exit is-pass">exit 0</span></p>
         <ol class="run-layers">
-          <li><span class="layer"><span class="layer-num">01</span> ISO 20022 schema</span><span class="run-state is-pass"><span aria-hidden="true">✓</span> Passed</span></li>
-          <li><span class="layer"><span class="layer-num">02</span> Scheme rulebook</span><span class="run-state is-pass"><span aria-hidden="true">✓</span> Passed</span></li>
+          <li><span class="layer"><span class="layer-num">01</span> ISO 20022 schema</span><span class="run-state is-pass"><span aria-hidden="true"><svg class="glyph-check" viewBox="0 0 16 16" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg></span> Passed</span></li>
+          <li><span class="layer"><span class="layer-num">02</span> Scheme rulebook</span><span class="run-state is-pass"><span aria-hidden="true"><svg class="glyph-check" viewBox="0 0 16 16" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg></span> Passed</span></li>
           <li><span class="layer"><span class="layer-num">03</span> Bank profile</span><span class="run-state">Your bank&rsquo;s guide</span></li>
           <li><span class="layer"><span class="layer-num">04</span> Channel</span><span class="run-state">Your bank&rsquo;s channel</span></li>
         </ol>
@@ -56,7 +56,7 @@
       <div class="run-view" role="tabpanel" id="run-iban" aria-labelledby="run-tab-iban" hidden>
         <p class="run-cmd"><code>--scheme sepa-sct · 5 payments</code><span class="run-exit is-fail">exit 1</span></p>
         <ol class="run-layers">
-          <li><span class="layer"><span class="layer-num">01</span> ISO 20022 schema</span><span class="run-state is-pass"><span aria-hidden="true">✓</span> Passed</span></li>
+          <li><span class="layer"><span class="layer-num">01</span> ISO 20022 schema</span><span class="run-state is-pass"><span aria-hidden="true"><svg class="glyph-check" viewBox="0 0 16 16" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg></span> Passed</span></li>
           <li><span class="layer"><span class="layer-num">02</span> Scheme rulebook</span><span class="run-state is-fail"><span aria-hidden="true">✗</span> 1 finding</span>
             <p class="run-finding"><code>row 1 · SEPA-CDTR-IBAN</code>creditor_account_IBAN must be a valid IBAN (ISO 13616 / mod-97)</p></li>
           <li><span class="layer"><span class="layer-num">03</span> Bank profile</span><span class="run-state">Your bank&rsquo;s guide</span></li>
@@ -67,7 +67,7 @@
       <div class="run-view" role="tabpanel" id="run-cbpr" aria-labelledby="run-tab-cbpr" hidden>
         <p class="run-cmd"><code>--scheme cbpr-cross-border · 1 payment</code><span class="run-exit is-fail">exit 1</span></p>
         <ol class="run-layers">
-          <li><span class="layer"><span class="layer-num">01</span> ISO 20022 schema</span><span class="run-state is-pass"><span aria-hidden="true">✓</span> Passed</span></li>
+          <li><span class="layer"><span class="layer-num">01</span> ISO 20022 schema</span><span class="run-state is-pass"><span aria-hidden="true"><svg class="glyph-check" viewBox="0 0 16 16" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg></span> Passed</span></li>
           <li><span class="layer"><span class="layer-num">02</span> Scheme rulebook</span><span class="run-state is-fail"><span aria-hidden="true">✗</span> 3 findings</span>
             <p class="run-finding"><code>row 0 · CBPR-ADDR</code>Swift CBPR+ cross-border requires the debtor address with town and country (structured or hybrid)</p>
             <p class="run-finding"><code>row 0 · CBPR-ADDR</code>Swift CBPR+ cross-border requires the creditor address with town and country (structured or hybrid)</p>
@@ -199,7 +199,7 @@
         </li>
         <li class="gallery-slide">
           <figure class="specimen">
-        <figcaption class="specimen-bar"><span class="specimen-cmd">pain.001.001.09.xml</span><span class="specimen-state"><span aria-hidden="true">✓</span> XSD valid</span></figcaption>
+        <figcaption class="specimen-bar"><span class="specimen-cmd">pain.001.001.09.xml</span><span class="specimen-state"><span aria-hidden="true"><svg class="glyph-check" viewBox="0 0 16 16" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg></span> XSD valid</span></figcaption>
         <pre><code><span class="sp-tag">&lt;CdtTrfTxInf&gt;</span>
   <span class="sp-tag">&lt;PmtId&gt;&lt;EndToEndId&gt;</span>PaymentID6789<span class="sp-tag">&lt;/EndToEndId&gt;&lt;/PmtId&gt;</span>
   <span class="sp-tag">&lt;Amt&gt;&lt;InstdAmt Ccy="EUR"&gt;</span>150.00<span class="sp-tag">&lt;/InstdAmt&gt;&lt;/Amt&gt;</span>

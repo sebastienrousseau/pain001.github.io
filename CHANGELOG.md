@@ -109,6 +109,9 @@ All notable changes to this website are documented here. The format follows
 - The tag pages listed the home page as `/index.html`; they link to `/`.
 - `_layouts/try.html` renders its notes with `{{!content}}`, the
   unescaped content slot every other layout uses.
+- The pass and yes ticks on the home, comparison, bank and demo pages
+  were a "✓" character, which axe reads as an icon whose contrast it
+  cannot measure. They are a drawn tick in the same colour.
 
 ## [0.0.93] - 2026-12-04
 
