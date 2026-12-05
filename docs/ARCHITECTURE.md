@@ -50,7 +50,7 @@ first focuses or presses inside the form (ADR 0003).
 Cloudflare Worker with no runtime dependencies, routed at `pain001.com/e`
 by `workers/events/wrangler.jsonc`, with `workers.dev` and preview URLs
 off. `static/js/pain001-events.js` posts to it with
-`navigator.sendBeacon`, except from a local preview, under Do Not Track
+`navigator.sendBeacon`, except from any host but pain001.com, under Do Not Track
 or Global Privacy Control, or when `sendBeacon` is missing.
 
 - **Receives:** `POST /e` with a JSON body of at most 1,024 bytes,

@@ -87,8 +87,9 @@ test("events: opening the bank-profile guide counts a view", async () => {
   assert.deepEqual(await payloads(sent), [{ endpoint: "/e", event: "profile_guide_view", page: "/docs/bank-profiles/" }]);
 });
 
-test("events: nothing is sent from a local preview", () => {
-  for (const url of ["http://localhost:8099/", "http://127.0.0.1:8099/docs/bank-profiles/"]) {
+test("events: nothing is sent from a local preview or another host", () => {
+  for (const url of ["http://localhost:8099/", "http://127.0.0.1:8099/docs/bank-profiles/",
+    "https://themes.static-site-generator.com/pain001/"]) {
     const { doc, sent } = page('<a id="cta" data-event="hero_cta_click">Go</a>', { url });
     click(doc, "#cta");
     assert.equal(sent.length, 0, url);

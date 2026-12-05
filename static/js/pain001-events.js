@@ -8,7 +8,8 @@
  * a Cloudflare Worker that writes it to Workers Analytics Engine. The
  * payload is the event name, the page path and an optional short label:
  * no identifier, no cookie, nothing typed or loaded into the demo. Only
- * the names below are sent. Nothing is sent from a local preview, when
+ * the names below are sent. Nothing is sent from any host but pain001.com
+ * (a local preview, or a copy of the layouts served elsewhere), when
  * the browser asks not to be tracked (Do Not Track or Global Privacy
  * Control), or when sendBeacon is missing; a failed send is ignored.
  *
@@ -22,10 +23,9 @@
     "xml_download", "install_copy", "outbound_github", "outbound_pypi",
     "evidence_pack_download", "profile_guide_view", "adoption_form_submit",
   ]);
-  const LOCAL = new Set(["localhost", "127.0.0.1", "[::1]"]);
   const nav = window.navigator;
   const optedOut = nav.doNotTrack === "1" || window.doNotTrack === "1" || nav.globalPrivacyControl === true;
-  const quiet = LOCAL.has(window.location.hostname) || optedOut || typeof nav.sendBeacon !== "function";
+  const quiet = window.location.hostname !== "pain001.com" || optedOut || typeof nav.sendBeacon !== "function";
 
   function send(event, label) {
     if (quiet || !EVENTS.has(event)) return false;

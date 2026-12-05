@@ -27,7 +27,7 @@ Decision D1 (10 November 2026), final:
 ## Consequences
 
 - `static/js/pain001-events.js` sends only those names, with the page path and at most a short
-  label. It sends nothing from localhost, under Do Not Track or Global Privacy Control, or without
+  label. It sends nothing from any host but pain001.com, under Do Not Track or Global Privacy Control, or without
   `sendBeacon`.
 - The privacy page, the demo's "Verify it yourself" panel and `METRICS.md` describe both kinds of
   count. The demo previously said it ran no analytics script while the layout already loaded the

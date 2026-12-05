@@ -71,10 +71,11 @@ test("analytics: the beacon loads on the deployed host with its token", () => {
   assert.deepEqual(JSON.parse(beacon.dataset.cfBeacon), { token: "abc123" });
 });
 
-test("analytics: no beacon without a token or on a local preview", () => {
+test("analytics: no beacon without a token or on any other host", () => {
   assert.equal(analyticsPage("https://pain001.com/", ""), null);
   assert.equal(analyticsPage("http://localhost:8099/", "abc123"), null);
   assert.equal(analyticsPage("http://127.0.0.1:8099/", "abc123"), null);
+  assert.equal(analyticsPage("https://themes.static-site-generator.com/pain001/", "abc123"), null);
 });
 
 test("redirect: a page that is not a legacy stub stays where it is", () => {
