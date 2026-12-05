@@ -182,6 +182,12 @@
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
+/* pre-wrap lets the spaces at the end of a wrapped line hang past the
+   block, so an aligned diagram (/architecture-and-patents/) or a long
+   command (/installation/) pushed its line box up to 145px past a phone
+   screen (WCAG 1.4.10). break-spaces wraps those spaces too. */
+.content-body pre.highlight,
+.content-body pre.highlight code { white-space: break-spaces; }
 
 /* ssg 0.0.73 gave its highlight.css token colours (a light palette, and a
    dark one under prefers-color-scheme only) at up to nine classes of
