@@ -811,6 +811,10 @@ a:where(.vendor-name, .evidence-link) {
    (WCAG 2.5.5), as the breadcrumb does: in the dense lists on /languages/
    the links were 20px tall and touching. */
 .content-body li > a[hreflang]:only-child { display: inline-flex; align-items: center; min-block-size: 44px; min-inline-size: 44px; }
+
+/* The section menu is sticky on screen; printed, it would repeat at the
+   top of every page. */
+@media print { .local-nav { position: static; } }
 .section-tight { padding-block: 1.5rem; }
 .section-tight .spec-line { text-align: center; }
 
