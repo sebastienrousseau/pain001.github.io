@@ -294,6 +294,30 @@ test("pain001-prism: current page, locale label and scrollable tables", () => {
   assert.equal(doc.querySelector('[data-local-nav] a[href="#one"]').getAttribute("aria-current"), "location");
 });
 
+test("pain001-prism: scroll padding follows the masthead's height (WCAG 2.4.12)", () => {
+  let observed, notify;
+  const page = (resizeObserver) => {
+    const dom = makeDom('<header class="site-header"></header>');
+    const header = dom.window.document.querySelector(".site-header");
+    let height = 53;
+    header.getBoundingClientRect = () => ({ height });
+    if (resizeObserver) {
+      dom.window.ResizeObserver = class {
+        constructor(fn) { notify = () => { fn(); }; }
+        observe(el) { observed = el; notify(); }
+      };
+    }
+    runScript(dom, "pain001-prism.js");
+    return { root: dom.window.document.documentElement, header, grow: (h) => { height = h; notify(); } };
+  };
+  const { root, header, grow } = page(true);
+  assert.equal(observed, header);
+  assert.equal(root.style.scrollPaddingBlockStart, "73px");
+  grow(154.5);
+  assert.equal(root.style.scrollPaddingBlockStart, "175px", "a wrapped masthead pushes focus further down");
+  assert.equal(page(false).root.style.scrollPaddingBlockStart, "", "without ResizeObserver the stylesheet's value stands");
+});
+
 test("pain001-prism: the home link and an untitled table", () => {
   const { doc, $ } = layer({
     url: "https://pain001.com/", lang: "",

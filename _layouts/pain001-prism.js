@@ -50,6 +50,17 @@
 
     var root = document.documentElement;
 
+    /* WCAG 2.4.11/2.4.12: the masthead is sticky, and on a narrow phone or
+       in a longer language it wraps to two or three rows (53 to 155px), so
+       PRISM's fixed scroll padding let it cover a focused link. The
+       padding follows the masthead's height instead. */
+    var masthead = document.querySelector(".site-header");
+    if (masthead && "ResizeObserver" in window) {
+      new ResizeObserver(function () {
+        root.style.scrollPaddingBlockStart = Math.ceil(masthead.getBoundingClientRect().height) + 20 + "px";
+      }).observe(masthead);
+    }
+
     /* Motion toggle in the footer (WCAG 2.3.3): stored on this device only. */
     var motion = document.getElementById("motion-toggle");
     if (motion) {
