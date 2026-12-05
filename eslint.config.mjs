@@ -23,7 +23,7 @@ export default [
   },
   {
     // Classic scripts the pages load directly, and the service worker.
-    files: ["static/js/*.js", "static/sw.js"],
+    files: ["static/js/*.js", "_layouts/*.js", "static/sw.js"],
     ignores: ["static/js/try-*.js"],
     languageOptions: { sourceType: "script", globals: { ...globals.browser, ...globals.serviceworker } },
   },

@@ -84,7 +84,8 @@ jobs:
       - name: Audit gates (fail on warnings)
         run: ssg audit -f ssg.toml -o site --severity warn --fail-on warn
 
-      # Every script the site ships (static/js, less the vendored beacon):
+      # Every script the site ships (static/js and _layouts, less the vendored
+      # beacon):
       # unit, property and jsdom tests, gated at 100% of lines, branches and
       # functions.
       - name: Unit tests and coverage gate (shipped JavaScript)

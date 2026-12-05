@@ -89,10 +89,13 @@ steps.
 
 ## Theme
 
-PRISM supplies the visual language and interaction contract. Skeletonic CSS
-v3.0.0 supplies the CSS foundation. Upstream files are vendored unmodified;
-`static/css/pain001-prism.css` adapts the established Pain001 semantic markup.
-This separation makes future upstream comparison auditable.
+PRISM supplies the visual language and interaction contract (Skeletonic CSS
+was retired in v0.0.6). Its stylesheet and scripts live in `_layouts/`
+(`styles.css`, `main.js`, `theme-init.js`), where ssg fingerprints them and
+adds integrity hashes; they are unmodified apart from the stylesheet's
+relative font URLs. `_layouts/pain001-prism.css` and `pain001-prism.js` adapt
+the established Pain001 semantic markup. This separation makes future
+upstream comparison auditable.
 
 ## Deployment and rollback
 

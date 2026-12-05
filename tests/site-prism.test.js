@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2023-2026 Sebastien Rousseau
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 /* The site chrome: navigation disclosure, mega-menu panels and the theme
- * control (prism.js), and the Pain001 layer on top of it
+ * control (main.js), and the Pain001 layer on top of it
  * (pain001-prism.js): current-page marking, contents rails, the motion
  * toggle, scrollable tables and bookmarks. */
 "use strict";
@@ -41,7 +41,7 @@ const CHROME = `
 
 function chrome(opts) {
   const dom = makeDom(CHROME, opts);
-  runScript(dom, "prism.js");
+  runScript(dom, "main.js");
   const $ = (id) => dom.window.document.getElementById(id);
   const click = (el) => el.dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
   return { dom, $, click, doc: dom.window.document };
@@ -166,7 +166,7 @@ test("prism: the theme control works with blocked storage and default labels", (
   dom.window.document.documentElement.setAttribute("data-theme", "dark");
   blockStorage(dom);
   stillLoading(dom);
-  runScript(dom, "prism.js");
+  runScript(dom, "main.js");
   dom.window.document.dispatchEvent(new dom.window.Event("DOMContentLoaded"));
   const btn = dom.window.document.getElementById("mode-toggle");
   const label = dom.window.document.getElementById("mode-state");
@@ -180,13 +180,13 @@ test("prism: the theme control works with blocked storage and default labels", (
 test("prism: a page without the chrome does nothing and clicks are harmless", () => {
   const dom = makeDom(`<p id="p">x</p>`);
   dom.window.matchMedia = (q) => ({ media: q, matches: false });
-  runScript(dom, "prism.js");
+  runScript(dom, "main.js");
   dom.window.document.getElementById("p").click();
 });
 
 test("prism: setNav defensive guard returns early when navigation toggle or menu is missing", () => {
   const domNoToggle = makeDom(`<nav id="navMenu"><ul><li>Link</li></ul></nav>`);
-  runScript(domNoToggle, "prism.js");
+  runScript(domNoToggle, "main.js");
   const menu = domNoToggle.window.document.getElementById("navMenu");
   assert.equal(menu.hasAttribute("data-open"), false);
   assert.doesNotThrow(() => {
@@ -195,7 +195,7 @@ test("prism: setNav defensive guard returns early when navigation toggle or menu
   assert.equal(menu.hasAttribute("data-open"), false);
 
   const domNoMenu = makeDom(`<button id="navToggle" aria-expanded="false">Menu</button>`);
-  runScript(domNoMenu, "prism.js");
+  runScript(domNoMenu, "main.js");
   const toggle = domNoMenu.window.document.getElementById("navToggle");
   assert.equal(toggle.getAttribute("aria-expanded"), "false");
   assert.doesNotThrow(() => {

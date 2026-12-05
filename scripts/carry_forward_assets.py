@@ -4,7 +4,8 @@
 """Keep the previous deploy's fingerprinted assets alongside the new ones.
 
 Browsers and the CDN cache HTML for up to ten minutes. If a deploy
-dropped the old ``/_csp/<hash>.css`` and ``.js`` files, every cached page
+dropped the old ``/_csp/<hash>.css`` and ``.js`` files, or the PRISM scripts
+ssg fingerprints from _layouts/ (``/main.<hash>.js``), every cached page
 404'd its stylesheet and scripts during that window. The built tree used
 to be committed, so the old files were simply copied forward; now the
 site is deployed from the workflow, so the old hashes are read from the
@@ -32,7 +33,7 @@ import urllib.request
 from pathlib import Path
 
 PAGES = ("/", "/try/", "/documentation/", "/example-corpus/")
-ASSET = re.compile(r"/_csp/[0-9a-f]{8,}\.(?:css|js)")
+ASSET = re.compile(r"/(?:_csp/[0-9a-f]{8,}|[a-z0-9-]+\.[0-9a-f]{8})\.(?:css|js)")
 EXPECTED_TYPES = {
     ".css": {"text/css"},
     ".js": {"application/javascript", "text/javascript"},

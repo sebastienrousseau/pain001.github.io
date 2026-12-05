@@ -207,7 +207,7 @@ samples noisy; a real regression fails both.
 | Path | Purpose |
 | :--- | :--- |
 | `_posts/` | Page content (Markdown + front matter), the source of truth. Corpus scenario pages (`corpus-*.md`, `<locale>-corpus-*.md`) and message-spec pages are **generated**; edit the generator, not the page |
-| `_layouts/` | HTML templates. `base` holds the head: the CSP meta, the security metas and the JSON-LD graph are declared once there and inherited by `index`, `page`, `contact` and `try` |
+| `_layouts/` | HTML templates and the PRISM design they load (`styles.css`, `main.js`, `theme-init.js` and Pain001's `pain001-prism.css` and `.js`), which ssg fingerprints with integrity hashes. `base` holds the head: the CSP meta, the security metas and the JSON-LD graph are declared once there and inherited by `index`, `page`, `contact` and `try` |
 | `static/` | Copied verbatim into the output: the demo's ES modules (`js/`), the Pyodide runtime manifest (`pyodide/pain001-runtime.json`; the runtime and wheels it pins are fetched and hash-verified by `scripts/fetch_runtime.py` at build time, never committed), corpus files, schemas and samples (`corpus/`), the service worker, the vendored analytics beacon |
 | `scripts/` | Generators, the post-build passes, translation tables and the validators CI runs |
 | `tests/` | Node tests: demo input handling and the browser engine integration run against the fetched runtime |

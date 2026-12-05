@@ -16,13 +16,13 @@ import validate_css_content as gate
 
 @pytest.fixture
 def css_dir(tmp_path, monkeypatch):
-    monkeypatch.setattr(gate, "CSS_DIR", tmp_path)
+    monkeypatch.setattr(gate, "CSS_DIRS", (tmp_path,))
     return tmp_path
 
 
 def test_missing_directory_is_an_error(tmp_path, monkeypatch, capsys):
     missing = tmp_path / "css"
-    monkeypatch.setattr(gate, "CSS_DIR", missing)
+    monkeypatch.setattr(gate, "CSS_DIRS", (tmp_path, missing))
     assert gate.main() == 1
     assert f"{missing} not found" in capsys.readouterr().err
 
@@ -48,3 +48,15 @@ def test_emoji_in_content_fails_with_location(css_dir, capsys):
     assert "theme.css:2  content: '☀️'" in out
     assert "theme.css:3  content: '\U0001F319'" in out
     assert "result: CLEAN" not in out
+
+
+def test_every_source_directory_is_scanned(tmp_path, monkeypatch, capsys):
+    static, layouts = tmp_path / "css", tmp_path / "_layouts"
+    static.mkdir()
+    layouts.mkdir()
+    (static / "a.css").write_text(".a {}\n", encoding="utf-8")
+    (layouts / "styles.css").write_text('.t::before { content: "☀️"; }\n', encoding="utf-8")
+    monkeypatch.setattr(gate, "CSS_DIRS", (static, layouts))
+    assert gate.main() == 1
+    out = capsys.readouterr().out
+    assert "scanned 2 stylesheet(s)" in out and "styles.css:1" in out

@@ -1,7 +1,8 @@
 // SPDX-FileCopyrightText: 2023-2026 Sebastien Rousseau
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 /* Node's coverage report only lists files a test loaded, so a new script
- * in static/js/ with no test would sit outside the coverage gate unseen.
+ * in static/js/ or _layouts/ with no test would sit outside the coverage
+ * gate unseen.
  * Every shipped script except the vendored beacon must be loaded by a
  * test file. */
 "use strict";
@@ -12,9 +13,10 @@ const path = require("node:path");
 
 const VENDORED = new Set(["cf-beacon.min.js"]);
 
-test("every shipped script in static/js is exercised by a test", () => {
-  const jsDir = path.resolve(__dirname, "../static/js");
-  const scripts = fs.readdirSync(jsDir).filter((f) => f.endsWith(".js") && !VENDORED.has(f));
+test("every shipped script in static/js and _layouts is exercised by a test", () => {
+  const scripts = ["../static/js", "../_layouts"]
+    .flatMap((dir) => fs.readdirSync(path.resolve(__dirname, dir)))
+    .filter((f) => f.endsWith(".js") && !VENDORED.has(f));
   const tests = fs.readdirSync(__dirname)
     .filter((f) => /\.test\.m?js$/.test(f))
     .map((f) => fs.readFileSync(path.join(__dirname, f), "utf8"))

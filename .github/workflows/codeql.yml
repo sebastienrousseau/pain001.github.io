@@ -35,6 +35,7 @@ jobs:
           - language: javascript-typescript
             paths: |
                 - static/js
+                - _layouts
                 - static/sw.js
                 - scripts
                 - tests

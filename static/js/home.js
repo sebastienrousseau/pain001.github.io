@@ -49,7 +49,7 @@
 
     var hasIO = "IntersectionObserver" in window;
 
-    /* Scroll reveals (transform only; see prism.css). Everything is
+    /* Scroll reveals (transform only; see _layouts/styles.css). Everything is
        marked visible at once when motion is off or unsupported. */
     var revealables = document.querySelectorAll("[data-reveal], [data-settle]");
     if (!root.classList.contains("js-motion") || !hasIO) {

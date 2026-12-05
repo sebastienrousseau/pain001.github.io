@@ -117,21 +117,27 @@ def test_gen_legacy_redirects(tmp_path, capsys):
 
 HEADER = '<header class="site-header"><nav>Site nav</nav></header>'
 FOOTER = '<footer class="site-footer"><p class="footer-credit">Credit</p></footer>'
+# The PRISM assets as ssg fingerprints them from _layouts/.
+CSS = ('<link rel="stylesheet" href="/styles.1a2b.css" integrity="sha384-s" crossorigin="anonymous" />'
+       '<link rel="stylesheet" href="/pain001-prism.3c4d.css" integrity="sha384-p" crossorigin="anonymous" />')
+JS = ('<script src="/main.5e6f.js" defer integrity="sha384-m" crossorigin="anonymous"></script>'
+      '<script src="/pain001-prism.7a8b.js" defer integrity="sha384-q" crossorigin="anonymous"></script>')
+INIT = '<script src="/theme-init.9c0d.js" integrity="sha384-t" crossorigin="anonymous"></script>'
 
 
 def shell_site(site):
-    put(site / "index.html", "<html><head>" + pb.CSP_META + pb._THEME_INIT_TAG + "</head><body>"
-        + HEADER + FOOTER + "</body></html>")
+    put(site / "index.html", "<html><head>" + pb.CSP_META + CSS + pb._THEME_INIT_TAG + "</head><body>"
+        + HEADER + FOOTER + JS + "</body></html>")
     put(site / "page" / "index.html", '<html><head><meta http-equiv="content-security-policy" content="old">'
-        + pb._THEME_INIT_LINK + "</head><body><footer><p>x</p></footer></body></html>")
+        + INIT + "</head><body><footer><p>x</p></footer></body></html>")
     put(site / "bare" / "index.html", "<html><head></head><body><p>x</p></body></html>")
     put(site / "frag.html", "<p>fragment</p>")
     put(site / "tags" / "a" / "index.html",
         '<html lang="en"><head><style>a{}</style></head><body><header role="banner"><a href="/">Home</a>'
         "</header><ul></ul><footer><p>tag</p></footer></body></html>")
     put(site / "tags" / "b" / "index.html",
-        '<html class="no-js"><head><link rel="stylesheet" href="/css/prism.css" />' + pb._THEME_INIT_TAG
-        + '</head><body><script src="/js/prism.js" defer></script></body></html>')
+        '<html class="no-js"><head>' + CSS + pb._THEME_INIT_TAG
+        + "</head><body>" + JS + "</body></html>")
     put(site / "old" / "index.html", '<html><head><script src="/js/redirect.js"></script></head>'
         "<body><main>moved</main></body></html>")
     put(site / "old2" / "index.html", '<html><head><script src="/js/redirect.js"></script></head>'
@@ -151,7 +157,7 @@ def test_normalise_site_shell(tmp_path, capsys):
     pb.normalise_site_shell(tmp_path)
     page = read(tmp_path / "page" / "index.html")
     assert pb.CSP_META in page and 'content="old"' not in page
-    assert pb._THEME_INIT_TAG in page and pb._THEME_INIT_LINK not in page
+    assert pb._THEME_INIT_TAG in page and "theme-init.9c0d.js" not in page
     assert "<footer><p>x</p>" + pb._FOOTER_CREDIT + "</footer>" in page
     bare = read(tmp_path / "bare" / "index.html")
     assert bare == ("<html><head>" + pb.CSP_META + "</head><body><p>x</p>"
@@ -164,20 +170,19 @@ def test_normalise_site_shell(tmp_path, capsys):
 def test_normalise_site_shell_rebuilds_a_taxonomy_page(tmp_path):
     tag = read(normalised(tmp_path) / "tags" / "a" / "index.html")
     assert tag.startswith('<html class="no-js" lang="en"><head>')
-    assert "<style>" not in tag and pb._PRISM_LINKS in tag and pb._THEME_INIT_TAG in tag
+    assert "<style>" not in tag and CSS + pb._FONT_PRELOAD in tag and pb._THEME_INIT_TAG in tag
     assert '<body class="prism-theme">' + HEADER in tag and FOOTER in tag and 'role="banner"' not in tag
-    assert tag.endswith('<script src="/js/prism.js" defer></script>'
-                        '<script src="/js/pain001-prism.js" defer></script></body></html>')
+    assert tag.endswith(JS + "</body></html>")
 
 
 def test_normalise_site_shell_dedupes_prism_and_wraps_redirect_pages(tmp_path):
     normalised(tmp_path)
     b = read(tmp_path / "tags" / "b" / "index.html")
-    assert b.count("prism.css") == 1 and b.count("prism.js") == 1 and b.count(pb._THEME_INIT_TAG) == 1
+    assert b.count("styles.1a2b.css") == 1 and b.count("main.5e6f.js") == 1 and b.count(pb._THEME_INIT_TAG) == 1
     assert b.startswith('<html class="no-js"><head>') and HEADER not in b and "site-footer" not in b
     old = read(tmp_path / "old" / "index.html")
     assert '<body class="prism-theme">' + HEADER + "<main>" in old
-    assert FOOTER + '<script src="/js/prism.js" defer>' in old
+    assert FOOTER + JS in old
     assert '<body class="prism-theme">' + HEADER + "<main>" in read(tmp_path / "old2" / "index.html")
 
 

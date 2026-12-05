@@ -31,7 +31,7 @@ make deps      # npm advisories against .npm-audit-exceptions.json (network)
 
 | Suite | Location | Runner | Coverage floor |
 | --- | --- | --- | --- |
-| Shipped JavaScript (`static/js/`, less the vendored beacon, and `static/sw.js`) | `tests/*.test.js`, `tests/*.test.mjs`, helpers in `tests/helpers/` | `npm run coverage` (Node's test runner, jsdom, fast-check) | 100% of lines, branches and functions |
+| Shipped JavaScript (`static/js/`, less the vendored beacon, `_layouts/*.js` and `static/sw.js`) | `tests/*.test.js`, `tests/*.test.mjs`, helpers in `tests/helpers/` | `npm run coverage` (Node's test runner, jsdom, fast-check) | 100% of lines, branches and functions |
 | Browser engine against the fetched runtime | `tests/engine.integration.mjs` | `node tests/engine.integration.mjs` | not measured: an integration check |
 | Build, validation and release scripts (`scripts/*.py`) | `tests/python/` | `make pytest` (pytest and pytest-cov in `.venv-test/`, from the hash-pinned `requirements/test.txt`) | 100% of lines and branches, set in `.coveragerc` |
 | Events Worker | `workers/events/test/` | `npm run coverage` in `workers/events` | 100% of lines, branches and functions |
@@ -49,7 +49,7 @@ layout, print, measure and axe audits and the audit server) are not under
 a coverage floor. They drive a real Chrome against the built site and are
 themselves the gates; CI runs every one of them on every push.
 
-A new script in `static/js/` must be loaded by a test, or
+A new script in `static/js/` or `_layouts/` must be loaded by a test, or
 `tests/coverage-scope.test.js` fails, because Node's coverage report only
 lists files a test loaded.
 

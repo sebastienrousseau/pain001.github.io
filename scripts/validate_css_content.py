@@ -20,7 +20,7 @@ An inline SVG that inherits `currentColor` does all three correctly.
 This gate is deliberately narrow: emoji in page content is fine, and so
 is an emoji in a comment. Only `content:` in a stylesheet is rejected.
 
-Run against the stylesheet sources in static/css.
+Run against the stylesheet sources: static/css, and PRISM's in _layouts.
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS_DIR = ROOT / "static" / "css"
+CSS_DIRS = (ROOT / "static" / "css", ROOT / "_layouts")
 
 CONTENT_RE = re.compile(r"content\s*:\s*(['\"])(.*?)\1", re.S)
 
@@ -47,12 +47,13 @@ EMOJI_RE = re.compile(
 
 
 def main() -> int:
-    if not CSS_DIR.is_dir():
-        print(f"{CSS_DIR} not found", file=sys.stderr)
-        return 1
+    for css_dir in CSS_DIRS:
+        if not css_dir.is_dir():
+            print(f"{css_dir} not found", file=sys.stderr)
+            return 1
 
     hits: list[tuple[str, int, str]] = []
-    files = sorted(CSS_DIR.glob("*.css"))
+    files = sorted(f for css_dir in CSS_DIRS for f in css_dir.glob("*.css"))
     for css in files:
         body = css.read_text(encoding="utf-8", errors="replace")
         for match in CONTENT_RE.finditer(body):

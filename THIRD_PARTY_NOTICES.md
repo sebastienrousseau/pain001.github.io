@@ -9,8 +9,11 @@ BSD, PSF, and other permissive grants.
 `static/js/cf-beacon.min.js` is Cloudflare's Web Analytics beacon. It is not
 loaded on the payment-data demo page.
 
-`static/css/prism.css`, `static/js/prism*.js`, and the PRISM visual design are
-MIT-licensed.
+`_layouts/styles.css` (PRISM's `prism.css`), `_layouts/main.js` (`prism.js`),
+`_layouts/theme-init.js` (`prism-theme-init.js`) and the PRISM visual design
+are MIT-licensed. The only change to them is that the `@font-face` URLs in
+`styles.css` are relative to the stylesheet. Pain001's own additions live in
+`_layouts/pain001-prism.css` and `_layouts/pain001-prism.js`.
 
 `static/fonts/inter-var-*.woff2` are subsets of Inter 4.1 (The Inter Project
 Authors) and `static/fonts/jetbrains-mono-var-*.woff2` are subsets of
