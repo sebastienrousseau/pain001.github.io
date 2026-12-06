@@ -768,6 +768,16 @@
     gap: 0.4rem;
   }
 
+  /* Search and the call to action share one row of their own, so they
+     stay centred on each other when the menu wraps below them. */
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    max-width: 100%;
+  }
+
   .nav-menu {
     display: flex;
     align-items: center;
@@ -2439,6 +2449,19 @@
       display: flex;
       position: static;
       box-shadow: none;
+    }
+
+    /* Without JavaScript the expanded menu wraps under the actions and
+       makes the header several rows tall. Centring would then put the
+       brand halfway down that block, away from the actions it belongs
+       beside, so every item keeps to the first row instead. */
+    html.no-js .header-inner {
+      align-items: flex-start;
+    }
+
+    html.no-js .site-nav {
+      flex: 1 1 auto;
+      justify-content: flex-end;
     }
 
     .nav-toggle {

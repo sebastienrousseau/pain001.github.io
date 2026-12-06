@@ -13,6 +13,17 @@ All notable changes to this website are documented here. The format follows
   a signing key. It signed 26 commits on main, which a local
   `git log --show-signature` against this file reported as unverified.
 
+### Fixed
+
+- Without JavaScript, below 64rem, the brand sits on the first header
+  row beside the search button and "Try it free". The open menu made the
+  header 294px tall and the brand was centred on all of it, 125px below
+  the two actions (seen on an article page at 768 to 820px, and on every
+  page from 320px up). The actions now share a `.nav-actions` row, the
+  no-script header aligns to its first row, and
+  `scripts/masthead_audit.cjs` checks the header with JavaScript on and
+  off in CI. `THEME_SHA` moves to the theme commit with the same change.
+
 ## [0.0.95] - 2026-12-06
 
 ### Added
