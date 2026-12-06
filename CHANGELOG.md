@@ -31,6 +31,13 @@ All notable changes to this website are documented here. The format follows
   1280px). `scripts/narrow_axe.mjs` runs axe at phone widths and fails
   on partly obscured items as well as violations. `THEME_SHA` moves to
   the theme commit with the same change.
+- The theme gallery's focus suite runs to completion across every page
+  again: 717 pages at 7 widths, 137,809 focus stops, 0 failures. Its
+  Tab press, frame wait and probe had no time limit, so a page that
+  stopped painting held the gate for good, and 0.0.95's check fell back
+  to 68 pages. Each step now fails by name after 20 s and the batch is
+  retried in a fresh browser. `THEME_SHA` moves to that theme commit;
+  `_layouts/` is unchanged.
 
 ## [0.0.95] - 2026-12-06
 
