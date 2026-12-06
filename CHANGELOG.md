@@ -23,6 +23,14 @@ All notable changes to this website are documented here. The format follows
   no-script header aligns to its first row, and
   `scripts/masthead_audit.cjs` checks the header with JavaScript on and
   off in CI. `THEME_SHA` moves to the theme commit with the same change.
+- On `/competitors-comparison/` below 48rem, the matrix is one card per
+  question, each value under its column's name, and the section menu
+  wraps in the page flow. Both scrolled sideways, and at 390px axe could
+  not check the contrast of the two matrix columns and two menu links
+  left half off screen (42 partly obscured items, now 0 from 320 to
+  1280px). `scripts/narrow_axe.mjs` runs axe at phone widths and fails
+  on partly obscured items as well as violations. `THEME_SHA` moves to
+  the theme commit with the same change.
 
 ## [0.0.95] - 2026-12-06
 
