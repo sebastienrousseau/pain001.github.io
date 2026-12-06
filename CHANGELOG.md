@@ -6,6 +6,39 @@ All notable changes to this website are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- `.github/allowed_signers` trusts the maintainer's second Secretive
+  key on rousseau-mbp-m1 (SHA256:E8VFg7zU...), registered on GitHub as
+  a signing key. It signed 26 commits on main, which a local
+  `git log --show-signature` against this file reported as unverified.
+
+### Fixed
+
+- Without JavaScript, below 64rem, the brand sits on the first header
+  row beside the search button and "Try it free". The open menu made the
+  header 294px tall and the brand was centred on all of it, 125px below
+  the two actions (seen on an article page at 768 to 820px, and on every
+  page from 320px up). The actions now share a `.nav-actions` row, the
+  no-script header aligns to its first row, and
+  `scripts/masthead_audit.cjs` checks the header with JavaScript on and
+  off in CI. `THEME_SHA` moves to the theme commit with the same change.
+- On `/competitors-comparison/` below 48rem, the matrix is one card per
+  question, each value under its column's name, and the section menu
+  wraps in the page flow. Both scrolled sideways, and at 390px axe could
+  not check the contrast of the two matrix columns and two menu links
+  left half off screen (42 partly obscured items, now 0 from 320 to
+  1280px). `scripts/narrow_axe.mjs` runs axe at phone widths and fails
+  on partly obscured items as well as violations. `THEME_SHA` moves to
+  the theme commit with the same change.
+- The theme gallery's focus suite runs to completion across every page
+  again: 717 pages at 7 widths, 137,809 focus stops, 0 failures. Its
+  Tab press, frame wait and probe had no time limit, so a page that
+  stopped painting held the gate for good, and 0.0.95's check fell back
+  to 68 pages. Each step now fails by name after 20 s and the batch is
+  retried in a fresh browser. `THEME_SHA` moves to that theme commit;
+  `_layouts/` is unchanged.
+
 ## [0.0.95] - 2026-12-06
 
 ### Added
