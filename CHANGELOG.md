@@ -6,6 +6,13 @@ All notable changes to this website are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- `.github/allowed_signers` trusts the maintainer's second Secretive
+  key on rousseau-mbp-m1 (SHA256:E8VFg7zU...), registered on GitHub as
+  a signing key. It signed 26 commits on main, which a local
+  `git log --show-signature` against this file reported as unverified.
+
 ## [0.0.95] - 2026-12-06
 
 ### Added
