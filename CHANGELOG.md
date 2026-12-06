@@ -38,6 +38,11 @@ All notable changes to this website are documented here. The format follows
   to 68 pages. Each step now fails by name after 20 s and the batch is
   retried in a fresh browser. `THEME_SHA` moves to that theme commit;
   `_layouts/` is unchanged.
+- On phones (up to 30rem) the home hero card overlaps the photo by its
+  own 1.5rem padding instead of 3rem. At 320px the photo's lower edge
+  ran through the wrapped eyebrow, and axe reported the text as partly
+  obscured although it sat on the solid card. `THEME_SHA` moves to the
+  theme commit with the same change.
 
 ## [0.0.95] - 2026-12-06
 
