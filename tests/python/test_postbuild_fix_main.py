@@ -89,12 +89,12 @@ def test_main_optimise_assets(isolated, monkeypatch, capsys):
     site = isolated / "out"
     put(site / "css" / "a.css", "a { color: red; }\n")
     put(site / "p.html", '<head><link rel="stylesheet" href="/css/a.css" /></head><p>&lt;meta x&gt;</p>')
-    put(site / "js" / "prism.js", "/* licence banner */\nvar a = 1;\n")
+    put(site / "js" / "home.js", "/* licence banner */\nvar a = 1;\n")
     monkeypatch.setattr(sys, "argv", ["postbuild_fix.py", "--optimise-assets", str(site)])
     pb.main()
     assert "CSS bundle(s) linked from 1 page(s)" in capsys.readouterr().out
-    assert "licence banner" not in read(site / "js" / "prism.js")
-    assert "var a = 1;" in read(site / "js" / "prism.js")
+    assert "licence banner" not in read(site / "js" / "home.js")
+    assert "var a = 1;" in read(site / "js" / "home.js")
     assert "/css/site-" in read(site / "p.html")
     assert not (site / "sitemap.xml").exists()
 

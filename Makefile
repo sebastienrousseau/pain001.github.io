@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2023-2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-.PHONY: all build test pytest complexity audit lint deps verify check serve clean
+.PHONY: all build test pytest complexity audit lint deps verify check serve theme-sync clean
 
 all: verify
 
@@ -73,6 +73,15 @@ check: verify
 
 serve: build
 	cd site && python3 -m http.server 8099 --bind 127.0.0.1
+
+# The layouts come from themes/pain001 in ssg-themes.github.io. Copy them
+# over _layouts/ and show what changed; CI runs the same target against
+# the commit pinned in ci.yml (THEME_SHA).
+theme-sync:
+	@test -d "$(THEME_DIR)/_layouts" || { echo "theme not found at $(THEME_DIR) (set THEME_DIR)"; exit 1; }
+	rm -rf _layouts
+	cp -R "$(THEME_DIR)/_layouts" _layouts
+	@git --no-pager diff --stat -- _layouts
 
 clean:
 	rm -rf output Pain001 site

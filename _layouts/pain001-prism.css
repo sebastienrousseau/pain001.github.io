@@ -182,6 +182,12 @@
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
+/* pre-wrap lets the spaces at the end of a wrapped line hang past the
+   block, so an aligned diagram (/architecture-and-patents/) or a long
+   command (/installation/) pushed its line box up to 145px past a phone
+   screen (WCAG 1.4.10). break-spaces wraps those spaces too. */
+.content-body pre.highlight,
+.content-body pre.highlight code { white-space: break-spaces; }
 
 /* ssg 0.0.73 gave its highlight.css token colours (a light palette, and a
    dark one under prefers-color-scheme only) at up to nine classes of
@@ -529,6 +535,21 @@ pre.highlight {
 .matrix .is-primary { background: var(--surface-soft); color: var(--ink); border-inline: 1px solid var(--line-soft); }
 .matrix thead .is-primary { border-block-start: 1px solid var(--line-soft); border-start-start-radius: 14px; border-start-end-radius: 14px; }
 .matrix tbody tr:last-child .is-primary { border-end-start-radius: 14px; border-end-end-radius: 14px; }
+/* PRISM's glow under the home page's run panel blooms 12% below it and
+   reached over the first line of the notes 2rem under it, whose contrast
+   axe then could not compute. Below the panel it stops at 1.5rem. */
+.stage-glow { inset-block-end: calc(-1 * var(--space-6)); }
+
+/* The figures rise 24px into place as they scroll in (data-reveal).
+   Until then the last line of each label sat below the grid's box, so
+   axe found two different stacks under one label and left its contrast
+   unmeasured. The grid keeps that 24px inside it. */
+.proof-grid { padding-block-end: 24px; }
+
+/* Pass and yes marks are a drawn tick in the text colour, not a "✓"
+   character: axe reads a lone symbol character as an icon whose contrast
+   it cannot measure, and the stroke follows the colour tokens. */
+.glyph-check { display: inline-block; inline-size: 1em; block-size: 1em; vertical-align: -0.125em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .mark { display: inline-block; inline-size: 1.25em; font-weight: 600; }
 .mark-yes { color: var(--green-text); }
 .mark-no { color: var(--ink-muted); }
@@ -742,6 +763,10 @@ html.no-js .motion-toggle { display: none; }
 /* ssg's named, focusable table region is the element that should scroll;
    left visible, an unnamed wrapper around it did the scrolling instead. */
 .content-body .ssg-table-scroll { overflow-x: auto; max-inline-size: 100%; }
+/* The region is focusable, so a table the page shows only after a run
+   (the /try/ layer summary) must take its region with it while hidden,
+   or the region is an empty stop in the tab order. */
+.ssg-table-scroll:has(> table[hidden]) { display: none; }
 
 /* The homepage proof strip (decision D5): figures from data/claims.yml,
    one line that wraps, centred, without list bullets. */
@@ -753,9 +778,58 @@ html.no-js .motion-toggle { display: none; }
   padding: 0;
   list-style: none;
 }
-/* Each figure's link is a 24px-tall target (WCAG 2.5.8), so Lighthouse's
-   target-size audit passes when the strip sits on one line at 4K and 8K. */
-.proof-strip a { display: inline-flex; align-items: center; min-height: 1.5rem; }
+/* Each figure's link is a 44px-tall target (WCAG 2.5.5, AAA); the strip
+   wraps, so the taller line costs nothing at 4K and 8K. */
+.proof-strip a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* A link that stands alone rather than sitting in a sentence gets a 44px
+   target (WCAG 2.5.5): the breadcrumb, a vendor's name, an evidence link,
+   and the one link in a table cell (after its tick mark, in the
+   comparison matrix). A table cell keeps its row's height
+   through negative block margins, as the row is taller than the link's
+   one line; the others can wrap, so they grow to 44px instead and
+   nothing covers them. */
+:where(.review-table, .matrix) td > a:only-child,
+.matrix td > .mark + a:last-child {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  margin-block: calc((1lh - 44px) / 2);
+}
+:where(.breadcrumb li) > a:only-child,
+a:where(.vendor-name, .evidence-link) {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+}
+/* A command's comment line keeps clear of its Copy button, as the
+   command below it does, so a long comment cannot run under it. */
+.cmd-block .cmd-label { max-inline-size: calc(100% - 5.5rem); }
+
+/* The run panel settles from scale(0.96) as it scrolls into view, so its
+   tabs are 46px tall, which is still 44px before it has settled. */
+.segmented .run-tab { min-height: 46px; }
+
+/* In forced colours (Windows High Contrast) the browser drops
+   backgrounds, so the run tabs and the gallery's step dots, drawn with
+   backgrounds alone, vanished. A transparent border is forced to the
+   system text colour there and stays invisible everywhere else. */
+.segmented .run-tab,
+.gallery-dots button { border: 1px solid transparent; }
+@media (forced-colors: active) {
+  .gallery-dots button::after { forced-color-adjust: none; background: ButtonText; }
+  .gallery-dots button[aria-current="true"]::after { background: Highlight; }
+}
+
+/* A language link that is a list item of its own gets a 44px target
+   (WCAG 2.5.5), as the breadcrumb does: in the dense lists on /languages/
+   the links were 20px tall and touching. */
+.content-body li > a[hreflang]:only-child { display: inline-flex; align-items: center; min-block-size: 44px; min-inline-size: 44px; }
+
+/* The section menu is sticky on screen; printed, it would repeat at the
+   top of every page. */
+@media print { .local-nav { position: static; } }
 .section-tight { padding-block: 1.5rem; }
 .section-tight .spec-line { text-align: center; }
 

@@ -72,7 +72,7 @@
     "cyclomatic": 18
   },
   "scripts/postbuild_fix.py": {
-    "file_lines": 2573
+    "file_lines": 2572
   },
   "scripts/postbuild_fix.py::_gen_localized_pages": {
     "cognitive": 44,
@@ -84,7 +84,7 @@
   },
   "scripts/postbuild_fix.py::bundle_stylesheets": {
     "cognitive": 26,
-    "cyclomatic": 17
+    "cyclomatic": 16
   },
   "scripts/postbuild_fix.py::fix_tag_pages": {
     "cognitive": 16

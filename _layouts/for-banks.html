@@ -25,9 +25,9 @@
     <ol class="verify-steps">
       <li><p class="verify-label">Fetch the release and its checksums</p><pre><code>gh release download -p '*' \
   -R sebastienrousseau/pain001.github.io</code></pre></li>
-      <li><p class="verify-label">Check every file against SHA256SUMS</p><pre><code>shasum -a 256 -c SHA256SUMS</code></pre><p class="run-state is-pass"><span aria-hidden="true">✓</span> OK for every file</p></li>
+      <li><p class="verify-label">Check every file against SHA256SUMS</p><pre><code>shasum -a 256 -c SHA256SUMS</code></pre><p class="run-state is-pass"><span aria-hidden="true"><svg class="glyph-check" viewBox="0 0 16 16" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg></span> OK for every file</p></li>
       <li><p class="verify-label">Verify the build provenance (Sigstore)</p><pre><code>gh attestation verify pain001-site-*.tar.gz \
-  -R sebastienrousseau/pain001.github.io</code></pre><p class="run-state is-pass"><span aria-hidden="true">✓</span> Exit 0</p></li>
+  -R sebastienrousseau/pain001.github.io</code></pre><p class="run-state is-pass"><span aria-hidden="true"><svg class="glyph-check" viewBox="0 0 16 16" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg></span> Exit 0</p></li>
     </ol>
     <p class="run-foot">Commands and results checked against the published release. The CycloneDX SBOM is also served at <a href="/sbom.cdx.json">/sbom.cdx.json</a>.</p>
   </figure>

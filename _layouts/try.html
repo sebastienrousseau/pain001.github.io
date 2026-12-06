@@ -179,11 +179,16 @@
         font-size: 0.95rem; font-weight: 600; font-family: inherit;
         cursor: pointer;
         appearance: none; -webkit-appearance: none;
-        background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
-                          linear-gradient(135deg, currentColor 50%, transparent 50%);
-        background-position: calc(100% - 1.35rem) 55%, calc(100% - 1rem) 55%;
-        background-size: 0.35rem 0.35rem;
-        background-repeat: no-repeat;
+      }
+      /* The chevron is a bordered box on the wrapper, not two gradients
+         on the select: axe cannot compute text contrast over a gradient
+         background, so it left each select's label unmeasured. */
+      .select-wrap { position: relative; display: inline-flex; max-width: 100%; color: var(--ink); }
+      .select-wrap::after {
+        content: ""; position: absolute; inset-inline-end: 1.1rem; inset-block-start: 50%;
+        inline-size: 0.4rem; block-size: 0.4rem; margin-block-start: -0.3rem;
+        border: solid currentColor; border-width: 0 2px 2px 0;
+        transform: rotate(45deg); pointer-events: none;
       }
       .pill-select:hover { border-color: var(--ink); }
       .dialect-note { color: var(--ink-mute); font-size: 0.85rem; margin: 0; }
@@ -194,6 +199,12 @@
       .verify-steps { margin: 0 0 0.8rem 1.3rem; display: flex; flex-direction: column; gap: 0.7rem; color: var(--ink-soft); line-height: 1.55; }
       .verify-steps li::marker { color: var(--ink-mute); font-weight: 600; }
       .verify-steps a { color: var(--link); }
+      /* PRISM's .verify-steps (the bank page's command list) lays each
+         step out as a grid, which put every inline element of a sentence
+         here on a line of its own. These steps are numbered prose. */
+      .guide-block .verify-steps { margin: 0 0 0.8rem 1.3rem; padding: 0; list-style: decimal; }
+      .guide-block .verify-steps li { display: list-item; padding: 0; }
+      .guide-block .verify-steps li + li { border-block-start: 0; }
 
       .error-table-wrap { overflow-x: auto; }
       .error-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
@@ -289,9 +300,9 @@
           <div class="guide-block">
             <h2>How this validator helps you</h2>
             <ul class="check-list">
-              <li><span class="tick" aria-hidden="true">✓</span><span>Test payment data against the checks banks apply: required fields, IBAN checksums, BIC structure, control totals</span></li>
-              <li><span class="tick" aria-hidden="true">✓</span><span>Generate a working <code>pain.001.001.09</code> credit-transfer file you can inspect, copy, or download</span></li>
-              <li><span class="tick" aria-hidden="true">✓</span><span>Prove the result against the official ISO 20022 schema, using the genuine XSD in your browser</span></li>
+              <li><span class="tick" aria-hidden="true"><svg class="glyph-check" viewBox="0 0 16 16" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>Test payment data against the checks banks apply: required fields, IBAN checksums, BIC structure, control totals</span></li>
+              <li><span class="tick" aria-hidden="true"><svg class="glyph-check" viewBox="0 0 16 16" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>Generate a working <code>pain.001.001.09</code> credit-transfer file you can inspect, copy, or download</span></li>
+              <li><span class="tick" aria-hidden="true"><svg class="glyph-check" viewBox="0 0 16 16" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span>Prove the result against the official ISO 20022 schema, using the genuine XSD in your browser</span></li>
             </ul>
           </div>
           <div class="guide-block">
@@ -322,20 +333,26 @@
               <p><strong>Drag a CSV file here</strong> or click to browse</p>
               <p class="hint">Maximum 2&nbsp;MB · read locally by your browser, never uploaded</p>
             </div>
-            <input type="file" id="file-input" class="visually-hidden" accept=".csv,text/csv,text/plain" aria-label="Choose a CSV file of payment records" tabindex="-1" />
+            <input type="file" id="file-input" hidden accept=".csv,text/csv,text/plain" aria-label="Choose a CSV file of payment records" tabindex="-1" />
             <div class="demo-actions">
               <label class="visually-hidden" for="sample-select">Load a sample batch</label>
-              <select id="sample-select" class="pill-select">
-                <option value="">Load a sample&hellip;</option>
-              </select>
+              <span class="select-wrap">
+                <select id="sample-select" class="pill-select">
+                  <option value="">Load a sample&hellip;</option>
+                </select>
+              </span>
               <label class="visually-hidden" for="scenario-select">Introduce an error scenario</label>
-              <select id="scenario-select" class="pill-select">
-                <option value="">Introduce an error&hellip;</option>
-              </select>
+              <span class="select-wrap">
+                <select id="scenario-select" class="pill-select">
+                  <option value="">Introduce an error&hellip;</option>
+                </select>
+              </span>
               <label class="visually-hidden" for="scheme-select">Scheme rulebook to apply</label>
-              <select id="scheme-select" class="pill-select">
-                <option value="">Scheme rulebook: none</option>
-              </select>
+              <span class="select-wrap">
+                <select id="scheme-select" class="pill-select">
+                  <option value="">Scheme rulebook: none</option>
+                </select>
+              </span>
               <button type="button" id="paste-btn" class="pill pill-ghost">Paste records</button>
             </div>
             <p class="dialect-note">
@@ -404,7 +421,7 @@
               <button type="button" id="tab-xml" class="pill pill-primary" role="tab" aria-selected="true" aria-controls="xml-out">XML</button>
               <button type="button" id="tab-twin" class="pill pill-ghost" role="tab" aria-selected="false" aria-controls="xml-out" disabled title="Generate XML in step 2 first">JSON twin</button>
             </div>
-            <div class="xml-out" id="xml-out" tabindex="0" aria-label="Generated output"><span class="xml-placeholder">The validated pain.001.001.09 document will appear here once you add data in step 1.</span></div>
+            <div class="xml-out" id="xml-out" role="tabpanel" tabindex="0" aria-label="Generated output"><span class="xml-placeholder">The validated pain.001.001.09 document will appear here once you add data in step 1.</span></div>
             <div class="demo-actions">
               <button type="button" id="copy-btn" class="pill pill-ghost" data-event="xml_copy" disabled title="Add valid data in step 1 first">Copy XML</button>
               <button type="button" id="download-btn" class="pill pill-ghost" data-event="xml_download" data-event-label="xml" disabled title="Add valid data in step 1 first">Download .xml</button>
@@ -450,7 +467,7 @@
 
       <div class="container content-note">
         <article>
-          {{content}}
+          {{!content}}
         </article>
       </div>
 {{/block}}

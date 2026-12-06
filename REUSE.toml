@@ -10,9 +10,9 @@ SPDX-License-Identifier = "Apache-2.0 OR MIT"
 
 [[annotations]]
 path = [
-  "static/css/prism.css",
-  "static/js/prism-theme-init.js",
-  "static/js/prism.js"
+  "_layouts/styles.css",
+  "_layouts/theme-init.js",
+  "_layouts/main.js"
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Sebastien Rousseau"

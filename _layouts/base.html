@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- SPDX-FileCopyrightText: 2023-2026 Sebastien Rousseau -->
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
-<!-- PRISM's shared shell. `no-js` is removed before first paint. -->
+<!-- The shared PRISM shell. `no-js` is removed before first paint. -->
 <html lang="{{language}}" class="no-js">
   <head>
     <meta charset="utf-8" />
@@ -73,14 +73,16 @@
 
     <!-- PRISM, followed only by Pain001 component extensions. Skeletonic
          CSS was retired in v0.0.6: it sat under PRISM with a second
-         container, spacing scale and set of element margins. -->
+         container, spacing scale and set of element margins. Both
+         stylesheets and the PRISM scripts live in _layouts/, so ssg
+         fingerprints them and adds integrity hashes. -->
     <!-- The interface face is needed for the first text painted, so it is
          fetched in parallel with the stylesheet rather than after it. Only the
          latin subset is preloaded; latin-ext is fetched on demand. -->
     <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/prism.css" />
-    <link rel="stylesheet" href="/css/pain001-prism.css" />
-    <script src="/js/prism-theme-init.js"></script>
+    <link rel="stylesheet" href="{{site_path}}styles.css" />
+    <link rel="stylesheet" href="{{site_path}}pain001-prism.css" />
+    <script src="{{site_path}}theme-init.js"></script>
     {{#block "head"}}{{/block}}
   </head>
 
@@ -95,8 +97,8 @@
 
     {{> footer}}
 
-    <script src="/js/prism.js" defer></script>
-    <script src="/js/pain001-prism.js" defer></script>
+    <script src="{{site_path}}main.js" defer></script>
+    <script src="{{site_path}}pain001-prism.js" defer></script>
     <script defer src="/js/pain001-analytics.js" data-cf-token="7e7c74d9aa9046ff8d3bf7c56e5a510d"></script>
     <script defer src="/js/pain001-events.js"></script>
     {{#block "scripts"}}{{/block}}

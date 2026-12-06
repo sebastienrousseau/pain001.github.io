@@ -18,7 +18,8 @@ Two things, both without identifying anyone (decision D1, 10 November 2026; see
   name, the page path and at most a 64-character label: no cookie, no identifier, nothing typed or
   loaded into the demo. A Cloudflare Worker routed at `pain001.com/e` writes it to Workers Analytics
   Engine, which keeps it for 3 months and stores no IP address. No payment data is ever involved.
-  Nothing is sent from localhost, when the browser sends Do Not Track or Global Privacy Control, or
+  Nothing is sent from any host but pain001.com (a local preview, or a copy of the layouts served
+  elsewhere), when the browser sends Do Not Track or Global Privacy Control, or
   when `sendBeacon` is unavailable; a failed send is ignored. The Worker's source and tests are in
   `workers/events/`.
 
@@ -34,8 +35,8 @@ The demo's "Verify it yourself" panel names both requests. PyPI download figures
   release. Refresh it with `scripts/refresh_beacon.sh` and commit the new bytes.
 - The loader tag sits in `_layouts/base.html`, so every page built from the layouts carries it,
   including `/try/`; `postbuild_fix.fix_tag_pages` adds the same tag to the taxonomy pages ssg emits
-  outside the layouts. `static/js/pain001-analytics.js` skips the beacon on localhost so CI and local
-  audits do not attempt an external RUM POST; deployed hosts load the vendored beacon. The token is
+  outside the layouts. `static/js/pain001-analytics.js` loads the vendored beacon on pain001.com only, so CI, local
+  audits and copies of the layouts (the ssg theme gallery) do not attempt an external RUM POST. The token is
   public by design; it identifies the site, not a visitor. `static/js/pain001-events.js` is loaded
   next to it.
 - One Content-Security-Policy applies to every page: `script-src 'self'`, and `connect-src 'self'

@@ -5,7 +5,7 @@
 
 A page scan checks rendered pages; it only sees the pairs a page
 happens to paint. This gate reads the token blocks in
-``static/css/prism.css`` directly and checks each declared pairing in
+``_layouts/styles.css`` directly and checks each declared pairing in
 both colour schemes, so a token that no audited page currently uses is
 held to the same bar.
 
@@ -25,7 +25,7 @@ media block and the explicit ``[data-theme="dark"]`` toggle — declare the
 same values. They are hand-maintained copies, and a drift between them
 means the theme looks different depending on how dark was chosen.
 
-Usage: python3 scripts/validate_contrast.py [path/to/prism.css]
+Usage: python3 scripts/validate_contrast.py [path/to/styles.css]
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ import re
 import sys
 from pathlib import Path
 
-CSS = Path(__file__).resolve().parent.parent / "static" / "css" / "prism.css"
+CSS = Path(__file__).resolve().parent.parent / "_layouts" / "styles.css"
 
 GROUNDS = ("--bg", "--bg-soft", "--surface", "--surface-soft")
 TEXT_ON_GROUNDS = (

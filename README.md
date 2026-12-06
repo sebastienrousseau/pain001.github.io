@@ -207,7 +207,7 @@ samples noisy; a real regression fails both.
 | Path | Purpose |
 | :--- | :--- |
 | `_posts/` | Page content (Markdown + front matter), the source of truth. Corpus scenario pages (`corpus-*.md`, `<locale>-corpus-*.md`) and message-spec pages are **generated**; edit the generator, not the page |
-| `_layouts/` | HTML templates. `base` holds the head: the CSP meta, the security metas and the JSON-LD graph are declared once there and inherited by `index`, `page`, `contact` and `try` |
+| `_layouts/` | HTML templates and the PRISM design they load (`styles.css`, `main.js`, `theme-init.js` and Pain001's `pain001-prism.css` and `.js`), which ssg fingerprints with integrity hashes. `base` holds the head: the CSP meta, the security metas and the JSON-LD graph are declared once there and inherited by `index`, `page`, `contact` and `try` |
 | `static/` | Copied verbatim into the output: the demo's ES modules (`js/`), the Pyodide runtime manifest (`pyodide/pain001-runtime.json`; the runtime and wheels it pins are fetched and hash-verified by `scripts/fetch_runtime.py` at build time, never committed), corpus files, schemas and samples (`corpus/`), the service worker, the vendored analytics beacon |
 | `scripts/` | Generators, the post-build passes, translation tables and the validators CI runs |
 | `tests/` | Node tests: demo input handling and the browser engine integration run against the fetched runtime |
@@ -268,7 +268,15 @@ make build     # build the site into site/
 make test      # Python and JavaScript tests with their 100% coverage floors, then the validators
 make lint      # README, release notes, ruff, ESLint, markdownlint, codespell, REUSE
 make verify    # lint, test and the ssg audit: the local gate
+make theme-sync THEME_DIR=<checkout>/themes/pain001  # copy _layouts/ from the theme
 ```
+
+`_layouts/` is a copy of `themes/pain001` in
+[ssg-themes.github.io](https://github.com/sebastienrousseau/ssg-themes.github.io),
+which publishes it as a site theme in the gallery. Change a layout there
+first, then run `make theme-sync` here and bump `THEME_SHA` in
+`.github/workflows/ci.yml` in the same pull request; CI fails when the
+two differ.
 
 [DEVELOPMENT.md](DEVELOPMENT.md) is the single developer entry point:
 toolchain setup, every CI gate reproduced locally, test layout and the

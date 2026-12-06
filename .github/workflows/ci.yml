@@ -84,7 +84,8 @@ jobs:
       - name: Audit gates (fail on warnings)
         run: ssg audit -f ssg.toml -o site --severity warn --fail-on warn
 
-      # Every script the site ships (static/js, less the vendored beacon):
+      # Every script the site ships (static/js and _layouts, less the vendored
+      # beacon):
       # unit, property and jsdom tests, gated at 100% of lines, branches and
       # functions.
       - name: Unit tests and coverage gate (shipped JavaScript)
@@ -332,6 +333,38 @@ jobs:
         env:
           RESULT: ${{ needs.node-matrix.result }}
         run: test "$RESULT" = success
+
+  # The layouts come from themes/pain001 in ssg-themes.github.io. Check
+  # the theme out at a pinned commit and fail when the committed _layouts/
+  # differ from it, so a layout change made here without the theme change
+  # (or the reverse) is caught in review. Bump THEME_SHA in the same pull
+  # request that runs make theme-sync.
+  layouts-theme:
+    name: Layouts match the theme
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      THEME_SHA: "0cf351e3258df1a2d065e02b304b5ae7ae0ff614"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check out the theme at its pinned commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sebastienrousseau/ssg-themes.github.io
+          ref: ${{ env.THEME_SHA }}
+          path: .theme
+          persist-credentials: false
+
+      - name: Diff _layouts/ against the theme
+        run: |
+          make theme-sync THEME_DIR=.theme/themes/pain001
+          if ! git diff --exit-code -- _layouts || [ -n "$(git status --porcelain -- _layouts)" ]; then
+            echo "::error::_layouts/ differs from themes/pain001 at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
+            exit 1
+          fi
 
   dependency-review:
     name: Dependency review

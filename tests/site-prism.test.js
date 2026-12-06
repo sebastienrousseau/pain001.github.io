@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2023-2026 Sebastien Rousseau
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 /* The site chrome: navigation disclosure, mega-menu panels and the theme
- * control (prism.js), and the Pain001 layer on top of it
+ * control (main.js), and the Pain001 layer on top of it
  * (pain001-prism.js): current-page marking, contents rails, the motion
  * toggle, scrollable tables and bookmarks. */
 "use strict";
@@ -41,7 +41,7 @@ const CHROME = `
 
 function chrome(opts) {
   const dom = makeDom(CHROME, opts);
-  runScript(dom, "prism.js");
+  runScript(dom, "main.js");
   const $ = (id) => dom.window.document.getElementById(id);
   const click = (el) => el.dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
   return { dom, $, click, doc: dom.window.document };
@@ -166,7 +166,7 @@ test("prism: the theme control works with blocked storage and default labels", (
   dom.window.document.documentElement.setAttribute("data-theme", "dark");
   blockStorage(dom);
   stillLoading(dom);
-  runScript(dom, "prism.js");
+  runScript(dom, "main.js");
   dom.window.document.dispatchEvent(new dom.window.Event("DOMContentLoaded"));
   const btn = dom.window.document.getElementById("mode-toggle");
   const label = dom.window.document.getElementById("mode-state");
@@ -180,13 +180,13 @@ test("prism: the theme control works with blocked storage and default labels", (
 test("prism: a page without the chrome does nothing and clicks are harmless", () => {
   const dom = makeDom(`<p id="p">x</p>`);
   dom.window.matchMedia = (q) => ({ media: q, matches: false });
-  runScript(dom, "prism.js");
+  runScript(dom, "main.js");
   dom.window.document.getElementById("p").click();
 });
 
 test("prism: setNav defensive guard returns early when navigation toggle or menu is missing", () => {
   const domNoToggle = makeDom(`<nav id="navMenu"><ul><li>Link</li></ul></nav>`);
-  runScript(domNoToggle, "prism.js");
+  runScript(domNoToggle, "main.js");
   const menu = domNoToggle.window.document.getElementById("navMenu");
   assert.equal(menu.hasAttribute("data-open"), false);
   assert.doesNotThrow(() => {
@@ -195,7 +195,7 @@ test("prism: setNav defensive guard returns early when navigation toggle or menu
   assert.equal(menu.hasAttribute("data-open"), false);
 
   const domNoMenu = makeDom(`<button id="navToggle" aria-expanded="false">Menu</button>`);
-  runScript(domNoMenu, "prism.js");
+  runScript(domNoMenu, "main.js");
   const toggle = domNoMenu.window.document.getElementById("navToggle");
   assert.equal(toggle.getAttribute("aria-expanded"), "false");
   assert.doesNotThrow(() => {
@@ -294,6 +294,30 @@ test("pain001-prism: current page, locale label and scrollable tables", () => {
   assert.equal(doc.querySelector('[data-local-nav] a[href="#one"]').getAttribute("aria-current"), "location");
 });
 
+test("pain001-prism: scroll padding follows the masthead's height (WCAG 2.4.12)", () => {
+  let observed, notify;
+  const page = (resizeObserver) => {
+    const dom = makeDom('<header class="site-header"></header>');
+    const header = dom.window.document.querySelector(".site-header");
+    let height = 53;
+    header.getBoundingClientRect = () => ({ height });
+    if (resizeObserver) {
+      dom.window.ResizeObserver = class {
+        constructor(fn) { notify = () => { fn(); }; }
+        observe(el) { observed = el; notify(); }
+      };
+    }
+    runScript(dom, "pain001-prism.js");
+    return { root: dom.window.document.documentElement, header, grow: (h) => { height = h; notify(); } };
+  };
+  const { root, header, grow } = page(true);
+  assert.equal(observed, header);
+  assert.equal(root.style.scrollPaddingBlockStart, "73px");
+  grow(154.5);
+  assert.equal(root.style.scrollPaddingBlockStart, "175px", "a wrapped masthead pushes focus further down");
+  assert.equal(page(false).root.style.scrollPaddingBlockStart, "", "without ResizeObserver the stylesheet's value stands");
+});
+
 test("pain001-prism: the home link and an untitled table", () => {
   const { doc, $ } = layer({
     url: "https://pain001.com/", lang: "",
@@ -357,4 +381,41 @@ test("pain001-prism: a page without the optional controls", () => {
   dom.window.matchMedia = undefined;
   runScript(dom, "pain001-prism.js");
   assert.equal(dom.window.document.querySelector(".nav-link").hasAttribute("aria-current"), false);
+});
+
+test("pain001-prism: article furniture where the post-build did not run", () => {
+  /* The site's post-build adds heading anchors and the Contents rail
+     (scripts/postbuild_fix.py); the theme gallery serves these layouts
+     without it. The script builds the same markup there, held to the
+     fixture the Python test reads. */
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const dir = path.resolve(__dirname, "fixtures/article-furniture");
+  const read = (name) => fs.readFileSync(path.join(dir, name), "utf8");
+  const built = makeDom(read("input.html"));
+  runScript(built, "pain001-prism.js");
+  const want = makeDom(read("expected.html"));
+  const article = (dom) => dom.window.document.querySelector("article").outerHTML;
+  assert.equal(article(built), article(want));
+
+  const done = makeDom(read("expected.html"));
+  runScript(done, "pain001-prism.js");
+  assert.equal(article(done), article(want), "post-built pages are left as they are");
+
+  const short = makeDom('<article class="content-body"><h2>Only</h2></article><h2>Outside</h2>');
+  runScript(short, "pain001-prism.js");
+  const doc = short.window.document;
+  assert.equal(doc.querySelector(".article-toc"), null, "one section earns no rail");
+  assert.equal(doc.querySelector("article h2").id, "only");
+  assert.equal(doc.querySelectorAll(".heading-anchor").length, 1, "headings outside the article are left alone");
+
+  const named = makeDom('<article class="content-body"><h2 id="given">\nGiven </h2><h2>Given</h2></article>');
+  runScript(named, "pain001-prism.js");
+  assert.deepEqual([...named.window.document.querySelectorAll("article > h2")].map((h) => h.id), ["given", "given-2"],
+    "an id the generator gave is kept");
+  assert.equal(named.window.document.querySelector(".toc-inner a").textContent, "Given");
+
+  const bare = makeDom('<article class="content-body"><h2>!!</h2><h2>??</h2></article>');
+  runScript(bare, "pain001-prism.js");
+  assert.deepEqual([...bare.window.document.querySelectorAll("article > h2")].map((h) => h.id), ["section", "section-2"]);
 });

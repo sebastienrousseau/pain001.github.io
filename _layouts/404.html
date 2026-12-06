@@ -1,0 +1,26 @@
+{{#extends "base"}}
+{{#block "main"}}
+<!-- SPDX-FileCopyrightText: 2023-2026 Sebastien Rousseau -->
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- The not-found page: the page layout without a review date or a
+     "Save page" button, which mean nothing on an address that does not
+     exist. -->
+<section class="page-hero">
+  <div class="container hero-copy">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li aria-current="page">{{title}}</li></ol>
+    </nav>
+    <p class="eyebrow eyebrow-hero">{{eyebrow}}</p>
+    <h1>{{title}}</h1>
+    <p class="lead hero-lead">{{subtitle}}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <article class="prose content-body">
+      {{!content}}
+    </article>
+  </div>
+</section>
+{{/block}}

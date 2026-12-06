@@ -176,6 +176,22 @@ def test_bundle_stylesheets(tmp_path, capsys):
     assert "1 CSS bundle(s) linked from 2 page(s)" in capsys.readouterr().out
 
 
+def test_bundle_resolves_relative_urls_against_each_source(tmp_path):
+    """The bundle lives in /css/, so a font URL relative to a root stylesheet
+    must be resolved before the parts are joined; absolute, data and
+    fragment URLs are left as written."""
+    put(tmp_path / "styles.1a.css",
+        '@font-face { src: url(fonts/i.woff2) } .a { background: url("img/a.png") }\n'
+        ".b { background: url(/abs.png) } .c { mask: url(data:image/svg+xml,x) } .d { fill: url(#g) }\n")
+    put(tmp_path / "deep" / "x.css", ".e { background: url('../up.png') }\n")
+    put(tmp_path / "p.html", link("/styles.1a.css") + link("/deep/x.css"))
+    pb.bundle_stylesheets(tmp_path)
+    payload = next((tmp_path / "css").glob("site-*.css")).read_text()
+    assert "url(/fonts/i.woff2)" in payload and 'url("/img/a.png")' in payload
+    assert "url(/abs.png)" in payload and "url(data:image/svg+xml,x)" in payload and "url(#g)" in payload
+    assert "url('/up.png')" in payload
+
+
 def test_bundle_stylesheets_ambiguous_highlight_is_left_alone(tmp_path):
     put(tmp_path / "highlight.a.css", "a{}")
     put(tmp_path / "highlight.b.css", "b{}")

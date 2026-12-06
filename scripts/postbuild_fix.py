@@ -38,7 +38,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from css_minify import minify_css, strip_js_comments  # sibling module; scripts/ is on sys.path
+from css_minify import minify_bundle, strip_js_comments  # sibling module; scripts/ is on sys.path
 from import_photos import band_path  # the band folder names the licence
 
 BASE_URL = "https://pain001.com"
@@ -70,12 +70,13 @@ CSP_META = (
 # was a render-blocking request on every page: Lighthouse put a third of
 # the mobile first paint on it and scored 99 on the tablet and locale
 # home pages. It is inlined instead, allowed by the hash above, and the
-# file under /js/ stays as the source of truth.
-_THEME_INIT_SRC = Path(__file__).resolve().parent.parent / "static" / "js" / "prism-theme-init.js"
+# file in _layouts/ stays as the source of truth (ssg serves it as
+# /theme-init.<hash>.js, the tag _THEME_INIT_LINK matches).
+_THEME_INIT_SRC = Path(__file__).resolve().parent.parent / "_layouts" / "theme-init.js"
 _THEME_INIT_JS = strip_js_comments(_THEME_INIT_SRC.read_text(encoding="utf-8")).strip()
 assert "</script" not in _THEME_INIT_JS.lower()
 _THEME_INIT_TAG = "<script>%s</script>" % _THEME_INIT_JS
-_THEME_INIT_LINK = '<script src="/js/prism-theme-init.js"></script>'
+_THEME_INIT_LINK = re.compile(r'<script src="/theme-init\.[0-9a-f]+\.js"[^>]*></script>')
 CSP_META = CSP_META % base64.b64encode(
     hashlib.sha256(_THEME_INIT_JS.encode("utf-8")).digest()).decode("ascii")
 OG_IMAGE_META = (
@@ -1247,7 +1248,7 @@ def bundle_stylesheets(site: Path) -> None:
         if not all(path.is_file() for path in paths):
             continue
         if hrefs not in bundles:
-            payload = (minify_css("\n".join(path.read_text(encoding="utf-8") for path in paths)) + "\n").encode()
+            payload = (minify_bundle(zip(hrefs, paths, strict=True)) + "\n").encode()
             digest = hashlib.sha256(payload).hexdigest()[:16]
             sri = base64.b64encode(hashlib.sha384(payload).digest()).decode()
             name = f"site-{digest}.css"
@@ -1923,7 +1924,7 @@ def taxonomy_language_and_index(site: Path) -> None:
             attrs = f' lang="{t[0]}"' + (f' dir="{t[1]}"' if t[1] == "rtl" else "")
             return f'<a href="{m.group(1)}"{attrs}>'
 
-        body = _TAXO_LINK_RE.sub(mark, html[start:end])
+        body = _TAXO_LINK_RE.sub(mark, html[start:end].replace('href="/index.html"', 'href="/"'))  # home: canonical
         html = html[:start] + body + html[end:]
         page.write_text(html, encoding="utf-8")
         name = re.search(r'<span class="tag-name">([^<]+)</span>', html)
@@ -2362,10 +2363,8 @@ def relocate_nested_routes(site: Path) -> None:
 # budget, and the event script (decision D1) pushed them over it.
 # tests/python/test_stripped_scripts.py checks each one still parses after
 # stripping, since the stripper does not understand regex literals.
-STRIPPED_SCRIPTS = (
-    "prism.js", "pain001-prism.js", "home.js", "prism-theme-init.js",
-    "pain001-analytics.js", "pain001-events.js", "try-page.js",
-)
+# PRISM's scripts are not listed: ssg minifies them, with SRI, from _layouts/.
+STRIPPED_SCRIPTS = ("home.js", "pain001-analytics.js", "pain001-events.js", "try-page.js")
 
 
 def fill_claims(site: Path) -> None:
@@ -2485,13 +2484,13 @@ def gen_legacy_redirects(site: Path) -> None:
 
 _CSP_TAG_RE = re.compile(
     r'<meta\b[^>]*Content-Security-Policy[^>]*>', re.IGNORECASE | re.DOTALL)
-_PRISM_LINKS = (
-    '<link rel="stylesheet" href="/css/prism.css" />'
-    '<link rel="stylesheet" href="/css/pain001-prism.css" />'
-    # Same preload base.html gives every other page, so the text face is
-    # not discovered only after the stylesheet has been parsed.
-    '<link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />'
-)
+# PRISM's stylesheets and deferred scripts as ssg fingerprinted them from
+# _layouts/. Taxonomy and redirect pages copy the home page's tags.
+_PRISM_CSS_RE = re.compile(r'<link rel="stylesheet" href="/(?:styles|pain001-prism)\.[0-9a-f]+\.css"[^>]*>')
+_PRISM_JS_RE = re.compile(r'<script src="/(?:main|pain001-prism)\.[0-9a-f]+\.js"[^>]*></script>')
+# Same preload base.html gives every other page, so the text face is
+# not discovered only after the stylesheet has been parsed.
+_FONT_PRELOAD = '<link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />'
 _FOOTER_CREDIT = (
     '<p class="footer-credit">Made in London. Built with the '
     '<a href="https://docs.static-site-generator.com/ssg/">Static Site Generator (ssg)</a>.</p>'
@@ -2509,6 +2508,8 @@ def normalise_site_shell(site: Path) -> None:
         r'<footer class="site-footer">.*?</footer>', root_html, re.DOTALL)
     shared_header = header_match.group(0) if header_match else ""
     shared_footer = footer_match.group(0) if footer_match else ""
+    prism_links = "".join(_PRISM_CSS_RE.findall(root_html)) + _FONT_PRELOAD
+    prism_scripts = "".join(_PRISM_JS_RE.findall(root_html))
 
     changed = 0
     for page in site.rglob("*.html"):
@@ -2520,8 +2521,8 @@ def normalise_site_shell(site: Path) -> None:
         is_taxonomy = "/tags/" in "/" + page.relative_to(site).as_posix()
         is_redirect = '<script src="/js/redirect.js"' in fixed
         if is_taxonomy or is_redirect:
-            if "/css/prism.css" not in fixed:
-                fixed = fixed.replace("</head>", _PRISM_LINKS + "</head>", 1)
+            if not _PRISM_CSS_RE.search(fixed):
+                fixed = fixed.replace("</head>", prism_links + "</head>", 1)
             fixed = fixed.replace("<body>", '<body class="prism-theme">', 1)
             # Taxonomy pages arrive with their own bare `<header role=banner>`
             # (a single home link, no class), so they never matched the
@@ -2548,13 +2549,11 @@ def normalise_site_shell(site: Path) -> None:
                 fixed = re.sub(r"<style>.*?</style>", "", fixed, count=1, flags=re.DOTALL)
             if is_taxonomy and "<html" in fixed and 'class="no-js"' not in fixed:
                 fixed = re.sub(r"<html\b", '<html class="no-js"', fixed, count=1)
-            if _THEME_INIT_LINK not in fixed and _THEME_INIT_TAG not in fixed:
-                fixed = fixed.replace("</head>", _THEME_INIT_LINK + "</head>", 1)
-            if 'src="/js/prism.js"' not in fixed:
-                fixed = fixed.replace(
-                    "</body>", '<script src="/js/prism.js" defer></script>'
-                    '<script src="/js/pain001-prism.js" defer></script></body>', 1)
-        fixed = fixed.replace(_THEME_INIT_LINK, _THEME_INIT_TAG, 1)
+            if not _THEME_INIT_LINK.search(fixed) and _THEME_INIT_TAG not in fixed:
+                fixed = fixed.replace("</head>", _THEME_INIT_TAG + "</head>", 1)
+            if not _PRISM_JS_RE.search(fixed):
+                fixed = fixed.replace("</body>", prism_scripts + "</body>", 1)
+        fixed = _THEME_INIT_LINK.sub(lambda _: _THEME_INIT_TAG, fixed, count=1)
 
         if 'class="footer-credit"' not in fixed:
             if "</footer>" in fixed:

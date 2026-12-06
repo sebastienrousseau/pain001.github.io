@@ -21,7 +21,13 @@ make lint      # every linter CI runs
 make audit     # ssg's audit gates, warnings fail
 make check     # lint, complexity, test and audit: the full local gate (alias of make verify)
 make deps      # npm advisories against .npm-audit-exceptions.json (network)
+make theme-sync THEME_DIR=<checkout>/themes/pain001  # copy _layouts/ from the theme
 ```
+
+`_layouts/` is kept identical to `themes/pain001` in ssg-themes.github.io
+at the commit pinned as `THEME_SHA` in `.github/workflows/ci.yml`; the
+"Layouts match the theme" job fails when they differ. Change the theme
+first, run `make theme-sync`, and bump `THEME_SHA` in the same pull request.
 
 `make serve` serves the generated `site/` tree at
 <http://127.0.0.1:8099/>. Generated output is ignored; edit `_posts/`,
@@ -31,7 +37,7 @@ make deps      # npm advisories against .npm-audit-exceptions.json (network)
 
 | Suite | Location | Runner | Coverage floor |
 | --- | --- | --- | --- |
-| Shipped JavaScript (`static/js/`, less the vendored beacon, and `static/sw.js`) | `tests/*.test.js`, `tests/*.test.mjs`, helpers in `tests/helpers/` | `npm run coverage` (Node's test runner, jsdom, fast-check) | 100% of lines, branches and functions |
+| Shipped JavaScript (`static/js/`, less the vendored beacon, `_layouts/*.js` and `static/sw.js`) | `tests/*.test.js`, `tests/*.test.mjs`, helpers in `tests/helpers/` | `npm run coverage` (Node's test runner, jsdom, fast-check) | 100% of lines, branches and functions |
 | Browser engine against the fetched runtime | `tests/engine.integration.mjs` | `node tests/engine.integration.mjs` | not measured: an integration check |
 | Build, validation and release scripts (`scripts/*.py`) | `tests/python/` | `make pytest` (pytest and pytest-cov in `.venv-test/`, from the hash-pinned `requirements/test.txt`) | 100% of lines and branches, set in `.coveragerc` |
 | Events Worker | `workers/events/test/` | `npm run coverage` in `workers/events` | 100% of lines, branches and functions |
@@ -49,7 +55,7 @@ layout, print, measure and axe audits and the audit server) are not under
 a coverage floor. They drive a real Chrome against the built site and are
 themselves the gates; CI runs every one of them on every push.
 
-A new script in `static/js/` must be loaded by a test, or
+A new script in `static/js/` or `_layouts/` must be loaded by a test, or
 `tests/coverage-scope.test.js` fails, because Node's coverage report only
 lists files a test loaded.
 

@@ -50,7 +50,7 @@ first focuses or presses inside the form (ADR 0003).
 Cloudflare Worker with no runtime dependencies, routed at `pain001.com/e`
 by `workers/events/wrangler.jsonc`, with `workers.dev` and preview URLs
 off. `static/js/pain001-events.js` posts to it with
-`navigator.sendBeacon`, except from a local preview, under Do Not Track
+`navigator.sendBeacon`, except from any host but pain001.com, under Do Not Track
 or Global Privacy Control, or when `sendBeacon` is missing.
 
 - **Receives:** `POST /e` with a JSON body of at most 1,024 bytes,
@@ -89,10 +89,14 @@ steps.
 
 ## Theme
 
-PRISM supplies the visual language and interaction contract. Skeletonic CSS
-v3.0.0 supplies the CSS foundation. Upstream files are vendored unmodified;
-`static/css/pain001-prism.css` adapts the established Pain001 semantic markup.
-This separation makes future upstream comparison auditable.
+PRISM supplies the visual language and interaction contract (Skeletonic CSS
+was retired in v0.0.6). Its stylesheet and scripts live in `_layouts/`
+(`styles.css`, `main.js`, `theme-init.js`), where ssg fingerprints them and
+adds integrity hashes; they are unmodified apart from the stylesheet's
+relative font URLs and a `.section` rule kept out of code blocks (see
+`THIRD_PARTY_NOTICES.md`). `_layouts/pain001-prism.css` and `pain001-prism.js` adapt
+the established Pain001 semantic markup. This separation makes future
+upstream comparison auditable.
 
 ## Deployment and rollback
 

@@ -4,7 +4,7 @@
  *
  * The scripts are evaluated with node:vm inside jsdom's own context, under
  * their file URL, so Node's coverage attributes every line to the real
- * file in static/js/. jsdom lacks a few browser APIs the scripts use
+ * file in static/js/ or _layouts/. jsdom lacks a few browser APIs the scripts use
  * (matchMedia, IntersectionObserver, clipboard); these helpers provide
  * small, controllable stand-ins. */
 "use strict";
@@ -15,6 +15,8 @@ const { pathToFileURL } = require("node:url");
 const { JSDOM, VirtualConsole } = require("jsdom");
 
 const JS_DIR = path.resolve(__dirname, "../../static/js");
+/* PRISM's scripts live beside the layouts, which ssg fingerprints. */
+const LAYOUTS_DIR = path.resolve(__dirname, "../../_layouts");
 
 /** A quiet virtual console: jsdom reports unimplemented navigation there. */
 function quietConsole() {
@@ -57,9 +59,11 @@ function makeDom(body, { url = "https://pain001.com/", lang = "en", htmlClass = 
   return dom;
 }
 
-/** Evaluate static/js/<name> in the page, attributed to its real file. */
+/** Evaluate static/js/<name> or _layouts/<name> in the page, attributed
+ * to its real file. */
 function runScript(dom, name) {
-  const file = path.join(JS_DIR, name);
+  const inStatic = path.join(JS_DIR, name);
+  const file = fs.existsSync(inStatic) ? inStatic : path.join(LAYOUTS_DIR, name);
   new vm.Script(fs.readFileSync(file, "utf8"), { filename: pathToFileURL(file).href })
     .runInContext(dom.getInternalVMContext());
 }

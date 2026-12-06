@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: sebastienrousseau/pain001/.github/actions/check-ecosystem@ab0d84cb130396f78d9ea406e14fe86e22eeec85
+      - uses: sebastienrousseau/pain001/.github/actions/check-ecosystem@0926936d3784fd86ef90174cf40763971130d10c
         with:
           version: ${{ inputs.version }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

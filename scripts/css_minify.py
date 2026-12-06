@@ -26,6 +26,7 @@ never removed around ``:`` (``a :hover`` and ``a:hover`` differ).
 
 from __future__ import annotations
 
+import posixpath
 import re
 
 _WS = re.compile(r"\s+")
@@ -95,6 +96,37 @@ def strip_js_comments(js: str) -> str:
             out.append(c)
             i += 1
     return re.sub(r"\n[ \t]*\n+", "\n", "".join(out))
+
+
+_CSS_URL_RE = re.compile(r"""url\((['"]?)([^)'"]+)\1\)""")
+
+
+def absolute_css_urls(css: str, href: str) -> str:
+    """Resolve the relative ``url()`` references in a stylesheet served at
+    ``href`` to root-absolute paths.
+
+    postbuild_fix.py publishes its bundle under /css/, not where its parts
+    were. PRISM's font URLs are relative to its stylesheet (so a copy served
+    under a path, such as the theme gallery's, finds them); left as they
+    are, they would resolve against /css/ and 404.
+
+    >>> absolute_css_urls('a{src:url(fonts/i.woff2)} b{x:url("/a.png")}', "/styles.1a.css")
+    'a{src:url(/fonts/i.woff2)} b{x:url("/a.png")}'
+    """
+    def resolve(match: re.Match[str]) -> str:
+        quote, url = match.groups()
+        if re.match(r"(?:[a-z][a-z0-9+.-]*:|/|#)", url, re.IGNORECASE):
+            return match.group(0)
+        return f"url({quote}{posixpath.normpath(posixpath.join(posixpath.dirname(href), url))}{quote})"
+
+    return _CSS_URL_RE.sub(resolve, css)
+
+
+def minify_bundle(sources) -> str:
+    """Join ``(href, path)`` stylesheets into one minified bundle, each
+    with its relative URLs resolved against the URL it was served at."""
+    return minify_css("\n".join(absolute_css_urls(path.read_text(encoding="utf-8"), href)
+                                for href, path in sources))
 
 
 if __name__ == "__main__":
