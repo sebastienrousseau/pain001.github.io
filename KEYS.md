@@ -9,7 +9,7 @@ git fetch --tags --force
 git -c gpg.ssh.allowedSignersFile=KEYS.asc tag -v v0.0.10
 ```
 
-A good result names the principal `sebastian.rousseau@gmail.com` and one of
+A good result names the principal `sebastienrousseau@users.noreply.github.com` and one of
 the fingerprints below. The release workflow checks tags against
 `.github/allowed_signers`, which lists the same keys.
 
