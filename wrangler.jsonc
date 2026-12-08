@@ -1,0 +1,32 @@
+// SPDX-FileCopyrightText: 2023-2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+//
+// Serves the site that ./build.sh writes into site/ from Cloudflare
+// (Workers static assets). The top level deploys a preview to
+// workers.dev only; the production environment also takes over
+// pain001.com. The events Worker (workers/events) keeps its two more
+// specific routes, /e and /e/csp, which win over pain001.com/*.
+{
+  "name": "pain001-preview",
+  "compatibility_date": "2026-11-30",
+  "main": "worker/notFound.js",
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/404", "/404/"],
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "send_metrics": false,
+  "workers_dev": true,
+  "preview_urls": false,
+  "env": {
+    "production": {
+      "name": "pain001",
+      "workers_dev": false,
+      "routes": [
+        { "pattern": "pain001.com/*", "zone_name": "pain001.com" }
+      ]
+    }
+  }
+}

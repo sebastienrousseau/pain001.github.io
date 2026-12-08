@@ -95,7 +95,9 @@ The site ships the pain001 suite version in lockstep (`VERSION`), one
 `0.0.1` step per release, on a `feat/vX.Y.Z` branch. A signed annotated
 tag on the merge commit triggers `release.yml`, which rebuilds the site
 and publishes the archive, CycloneDX SBOM, checksums and attestations.
-`main` deploys to GitHub Pages from `ci.yml`. The full procedure is in
+`main` deploys to Cloudflare Workers static assets from `ci.yml`
+(`deploy-cloudflare.yml`, Worker `pain001`); a `feat/**` push deploys the
+`pain001-preview` Worker on workers.dev. The full procedure is in
 [docs/RELEASES.md](docs/RELEASES.md).
 
 ## Coding standards

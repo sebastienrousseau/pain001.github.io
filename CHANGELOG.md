@@ -6,6 +6,23 @@ All notable changes to this website are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- pain001.com is served by Cloudflare Workers static assets instead of
+  GitHub Pages. `wrangler.jsonc` defines the `pain001-preview` Worker on
+  workers.dev and, under `env.production`, the `pain001` Worker on the
+  route `pain001.com/*`; a missing path answers with the site's 404 page
+  and status 404 (`worker/notFound.js` covers `/404`). `ci.yml` uploads
+  the gated `site/` tree and calls the new `deploy-cloudflare.yml`, which
+  deploys the preview from `feat/**` pushes and production from `main`,
+  and runs a wrangler dry run on pull requests. The build no longer
+  writes `CNAME` or `.nojekyll`.
+- Every workflow installs ssg 0.0.77 from its release archive, checked
+  against the published SHA-256, instead of compiling it with cargo;
+  `mise.toml` pins the same version for local builds.
+- The privacy page names Cloudflare as the host; `docs/WEBSITE-RUNBOOK.md`
+  records the hosting checks with their evidence.
+
 ## [0.0.96] - 2026-12-08
 
 ### Changed

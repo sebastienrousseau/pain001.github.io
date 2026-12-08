@@ -25,12 +25,12 @@ _posts + _layouts + ssg.toml
        post-build validators
               |
               v
-        docs/ Pages artefact
+        site/ workflow artifact
               |
      CI accessibility/security/performance gates
               |
               v
-        GitHub Pages deployment
+        Cloudflare Workers deployment
 ```
 
 The `/try/` tool loads only same-origin Pyodide, schema, and wheel assets,

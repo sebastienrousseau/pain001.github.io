@@ -92,7 +92,7 @@ This site is compiled by the [Static Site Generator (ssg)](https://docs.static-s
 The full stack, for the curious:
 
 - **Content**: Markdown with structured frontmatter, versioned in [Git](https://github.com/sebastienrousseau/pain001.github.io).
-- **Build**: `ssg` compiles content and layouts into static HTML; a build script repairs, localises and checks the output, and CI publishes it to GitHub Pages.
+- **Build**: `ssg` compiles content and layouts into static HTML; a build script repairs, localises and checks the output, and CI publishes it to Cloudflare Workers static assets.
 - **No runtime**: no JavaScript framework, no server, no database. The scripts are small and same-origin: theme and motion preferences, navigation, search, and a cookie-free page-view beacon. The one exception is the [browser demo](/try/), which loads a WebAssembly Python runtime on request and runs the library locally.
 - **Machine-readable surfaces**: [llms.txt](/llms.txt), [sitemap.xml](/sitemap.xml), [RSS](/rss.xml), [Atom](/atom.xml), [JSON Feed](/feed.json), [security.txt](/security.txt), [humans.txt](/humans.txt), and a [CycloneDX SBOM](/sbom.cdx.json).
 

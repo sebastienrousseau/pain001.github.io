@@ -17,8 +17,8 @@ not_applicable:
     no command-line binary for a shell to complete. The Makefile half of the
     requirement is met.
   C5.L2: >-
-    Container image and Repology tracking. The deliverable is a GitHub Pages
-    artifact served from a CDN, not a package a distribution would track or a
+    Container image and Repology tracking. The deliverable is a static site
+    served by Cloudflare Workers static assets, not a package a distribution would track or a
     service an operator would run in a container.
   C6.L2: >-
     OS/toolchain test matrix and API documentation build. The build is a

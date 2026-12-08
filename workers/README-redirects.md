@@ -3,9 +3,8 @@
 
 # pain001.com redirects (Cloudflare)
 
-GitHub Pages cannot answer with a `301`, so permanent redirects for
-pain001.com are Cloudflare Redirect Rules on the zone, which sits in
-front of Pages. They are applied by hand; nothing here is automated.
+Permanent redirects for pain001.com are Cloudflare Redirect Rules on
+the zone, evaluated before the `pain001` Worker that serves the site. They are applied by hand; nothing here is automated.
 
 ## /enterprise/ to /for-banks/ (decision D2)
 
@@ -80,15 +79,23 @@ between.
 
 ## doc.pain001.com to docs.pain001.com
 
-The old `doc.` host answers `301` to the manual's home. The rule is
-named `Redirect doc to canonical docs`:
+The old `doc.` host answers `301` to the same page on `docs.`, keeping
+the path and the query string. The rule is named `Redirect doc to
+canonical docs`:
 
 ```text
-ssl and (http.host eq "doc.pain001.com")
+(http.host eq "doc.pain001.com")
 ```
 
-Then: Static redirect to `https://docs.pain001.com/`, status code
-`301`, preserve query string off.
+Then: Dynamic redirect, status code `301`, preserve query string on,
+expression:
+
+```text
+concat("https://docs.pain001.com", http.request.uri.path)
+```
+
+Until 2026-12-08 the rule matched only `ssl` requests and sent every one
+to `https://docs.pain001.com/`, dropping the path and the query.
 
 Keep `pain001.com/documentation/` out of this rule. The site builds a
 real Technical Reference page there and lists it in the sitemap, so a
@@ -99,9 +106,17 @@ reports as "Page with redirect". Until 2026-11-26 the rule also matched
 
 ```sh
 curl -q -sI https://pain001.com/documentation/ | head -1   # HTTP/2 200
-curl -q -sI https://doc.pain001.com/ | grep -i -E '^(HTTP|location)'
+curl -q -sI 'https://doc.pain001.com/usage/?q=1' | grep -i -E '^(HTTP|location)'
 # HTTP/2 301
-# location: https://docs.pain001.com/
+# location: https://docs.pain001.com/usage/?q=1
 ```
+
+## www.pain001.com to pain001.com
+
+GitHub Pages used to answer `www.` with its own redirect. The Worker
+serves only `pain001.com/*`, so the zone sends `www.` to the apex in one
+hop, for both schemes (WEBSITE-STANDARD.md, redirect 2): wildcard
+`http*://www.pain001.com/*` to `https://pain001.com/${2}`, status `301`,
+preserve query string on.
 
 `-q` keeps a `~/.curlrc` that follows redirects from hiding the `301`.
