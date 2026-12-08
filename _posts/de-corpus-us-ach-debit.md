@@ -9,7 +9,7 @@ changefreq: "monthly"
 charset: utf-8
 cname: pain001.com
 copyright: "© 2023 - 2026 Sebastien Rousseau. Dual Apache-2.0 / MIT."
-date: "2026-12-06T08:00:00+00:00"
+date: "2026-12-08T08:00:00+00:00"
 description: "ACH debit collection (CCD) with routing numbers. Validierte pain.008-Beispieldatei (Vereinigte Staaten, Schiene ach-debit), mit Provenienzdatensatz."
 download: "https://pypi.org/project/pain001/"
 format-detection: telephone=no
@@ -49,11 +49,11 @@ generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "ACH debit collection (CCD) with routing numbers. Validierte pain.008-Beispieldatei (Vereinigte Staaten, Schiene ach-debit), mit Provenienzdatensatz."
 item_guid: "https://pain001.com/de/corpus-us-ach-debit/"
 item_link: "https://pain001.com/de/corpus-us-ach-debit/"
-item_pub_date: "Sun, 06 Dec 2026 08:00:00 +0000"
+item_pub_date: "Tue, 08 Dec 2026 08:00:00 +0000"
 item_title: "pain.008-Beispiel: us.ach.debit (Vereinigte Staaten)"
-last_build_date: "Sun, 06 Dec 2026 08:00:00 +0000"
+last_build_date: "Tue, 08 Dec 2026 08:00:00 +0000"
 managing_editor: "contact@pain001.com (Sebastien Rousseau)"
-pub_date: "Sun, 06 Dec 2026 08:00:00 +0000"
+pub_date: "Tue, 08 Dec 2026 08:00:00 +0000"
 ttl: 60
 type: website
 webmaster: contact@pain001.com
@@ -92,7 +92,7 @@ Szenariobeschreibung, zitiert aus dem Provenienzdatensatz (englischer Originalte
 
 > ACH debit collection (CCD) with routing numbers.
 
-Eine Zahlungsinitiierungsdatei (**Vereinigte Staaten**, Schiene **ach-debit**), ausgeliefert in `pain.008.001.02`, `pain.008.001.08`, erzeugt und geprüft von pain001 0.0.95. Es handelt sich um ein synthetisches Beispiel aus den öffentlichen Regelwerken der Zahlungssysteme: keine reale Partei, kein reales Konto und keine Bankrichtlinie dahinter.
+Eine Zahlungsinitiierungsdatei (**Vereinigte Staaten**, Schiene **ach-debit**), ausgeliefert in `pain.008.001.02`, `pain.008.001.08`, erzeugt und geprüft von pain001 0.0.96. Es handelt sich um ein synthetisches Beispiel aus den öffentlichen Regelwerken der Zahlungssysteme: keine reale Partei, kein reales Konto und keine Bankrichtlinie dahinter.
 
 ## Dateien
 
