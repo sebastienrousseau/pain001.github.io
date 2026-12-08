@@ -17,6 +17,7 @@ the fingerprints below. The release workflow checks tags against
 | :--- | :--- |
 | `SHA256:f6FG+guRNtT3R36oQFS4oWCx1d10nm+BoaIL3Tkh1r4` | rousseau-mb-neo |
 | `SHA256:kIOPAavp1TCEauTr1tTIN3cv+tSs6F9m/4lZjuM9tqk` | rousseau-mbp-m1 |
+| `SHA256:6ikFVl77+EMgfPWWJIlHX5RFh3JMONgPABu/dT6nir8` | rousseau-cachyos-geekom-a9 |
 
 The authoritative signer is the verified GitHub identity of repository owner
 Sebastien Rousseau. GitHub displays the verification result beside each tag
