@@ -70,7 +70,7 @@ jobs:
         run: cargo install ssg --locked --version "$SSG_VERSION"
 
       - name: Set up Node (build samples, tests, audits)
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -187,6 +187,7 @@ jobs:
           done
           curl --fail --silent http://127.0.0.1:8899/ > /dev/null
           node scripts/layout_audit.cjs
+          node scripts/masthead_audit.cjs
           node scripts/print_audit.cjs
           node scripts/measure_audit.cjs --all
 
@@ -229,7 +230,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -301,7 +302,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
           cache: npm
@@ -344,7 +345,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
-      THEME_SHA: "0cf351e3258df1a2d065e02b304b5ae7ae0ff614"
+      THEME_SHA: "cabd9fff1607482f9c78f946729587eb7c384fe9"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

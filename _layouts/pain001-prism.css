@@ -663,22 +663,32 @@ a.vendor-name { color: var(--accent); }
 .cta-banner p { margin-block-start: var(--space-2); color: var(--ink-soft); }
 @media (min-width: 64rem) { .cta-banner { grid-template-columns: 1fr auto; } }
 
-/* On narrow screens the matrix scrolls sideways; its row labels stay
-   pinned so every value keeps its question in view. */
+/* Each value's column name, shown only where the columns are not. */
+.matrix-col { display: none; }
+
+/* On narrow screens the matrix and the section menu reflow instead of
+   scrolling sideways. A sideways scroller left two of the matrix's
+   columns and two of the menu's links half off a 390px screen, where
+   axe could not tell what they were painted on and a reader had to
+   find them by swiping. The matrix becomes one card per question, each
+   value under its column's name, as the bank review table does; the
+   menu wraps and stays in the page flow, so two rows of it never pin
+   over the content. */
 @media (max-width: 48rem) {
-  .matrix { min-width: 38rem; }
-  .matrix tbody th,
-  .matrix thead td {
-    position: sticky;
-    inset-inline-start: 0;
-    z-index: 1;
-    width: 8.5rem;
-    background: var(--bg);
-    padding-inline-end: var(--space-3);
-  }
-  .matrix th, .matrix td { padding-inline: var(--space-3); }
+  .matrix { min-width: 0; }
+  .matrix, .matrix tbody { display: block; }
+  .matrix thead { display: none; }
+  .matrix tr { display: grid; gap: var(--space-3); padding-block: var(--space-6); border-block-end: 1px solid var(--line-soft); }
+  .matrix th, .matrix td { display: block; width: auto; padding: 0; border: 0; }
+  .matrix tbody th { width: auto; padding: 0; }
+  .matrix .is-primary,
+  .matrix tbody tr:last-child .is-primary { padding: var(--space-3); border: 1px solid var(--line-soft); border-radius: 12px; }
+  .matrix-col { display: block; margin-block-end: 0.15rem; color: var(--ink-muted); font-size: 0.8125rem; font-weight: 500; }
+
+  .local-nav { position: static; }
+  .local-nav-inner { flex-wrap: wrap; overflow-x: visible; column-gap: var(--space-4); }
+  .local-nav a { min-inline-size: 2.75rem; padding-inline: 0; }
 }
-.matrix-scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 8px; }
 .path-use code { white-space: nowrap; }
 
 /* /tags/: the topic list, generated at build from the tag pages. */

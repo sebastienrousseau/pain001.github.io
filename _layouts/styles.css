@@ -768,6 +768,16 @@
     gap: 0.4rem;
   }
 
+  /* Search and the call to action share one row of their own, so they
+     stay centred on each other when the menu wraps below them. */
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    max-width: 100%;
+  }
+
   .nav-menu {
     display: flex;
     align-items: center;
@@ -2441,6 +2451,19 @@
       box-shadow: none;
     }
 
+    /* Without JavaScript the expanded menu wraps under the actions and
+       makes the header several rows tall. Centring would then put the
+       brand halfway down that block, away from the actions it belongs
+       beside, so every item keeps to the first row instead. */
+    html.no-js .header-inner {
+      align-items: flex-start;
+    }
+
+    html.no-js .site-nav {
+      flex: 1 1 auto;
+      justify-content: flex-end;
+    }
+
     .nav-toggle {
       display: inline-flex;
       order: 2;
@@ -3482,6 +3505,14 @@ picture:has(> .tile-photo, > .feature-photo, > .briefing-photo, > .hero-banner-p
   background: var(--surface-soft);
 }
 .hero-banner-inner { position: relative; margin-block-start: clamp(-14rem, -12vw, -3rem); padding-block-end: var(--space-12); }
+/* On a phone the card's padding is 1.5rem, and a 3rem overlap left the
+   photo's lower edge running through the eyebrow when it wrapped to two
+   lines. The text still sat on the solid card, but axe could not tell
+   what it was painted on. Here the card overlaps the photo by exactly
+   its padding, so the text starts where the photo ends. */
+@media (max-width: 30rem) {
+  .hero-banner-inner { margin-block-start: calc(-1 * var(--space-6)); }
+}
 .hero-card {
   display: grid;
   gap: var(--space-4);
