@@ -1,8 +1,7 @@
 /*
- * SPDX-FileCopyrightText: 2023-2026 Sebastien Rousseau
  * SPDX-License-Identifier: Apache-2.0 OR MIT
  */
-/* Pain001 behaviour layered on the unmodified PRISM interaction script. */
+/* Site behaviour layered on the unmodified PRISM interaction script. */
 (function () {
   "use strict";
 
@@ -157,7 +156,7 @@
     var bookmark = document.getElementById("bookmark-page");
     if (!bookmark) return;
 
-    var key = "pain001:bookmarks";
+    var key = (document.body.getAttribute("data-storage-prefix") || "prism") + ":bookmarks";
     var saved = [];
     try { saved = JSON.parse(localStorage.getItem(key) || "[]"); } catch { /* Storage unavailable: nothing is saved. */ }
 

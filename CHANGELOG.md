@@ -8,6 +8,16 @@ All notable changes to this website are documented here. The format follows
 
 ### Changed
 
+- The layouts come from the renamed, brand-free `remit` theme
+  (formerly `pain001`) in ssg-themes.github.io. The product copy the
+  old layouts printed now lives in each page's front matter, and the
+  comparison page's sections are its page body, so the pages read as
+  before. `pain001-prism.*` is `remit-prism.*`; `<body>` carries
+  `data-storage-prefix="pain001"`, so saved pages keep their
+  `pain001:bookmarks` key. The SPDX copyright gate skips `_layouts/`,
+  the theme copy, whose files carry only a licence line.
+- The build leaves ssg's `.meta/` front-matter sidecars and plugin cache
+  out of `site/`; nothing reads them, and the host never served them.
 - pain001.com is served by Cloudflare Workers static assets instead of
   GitHub Pages. `wrangler.jsonc` defines the `pain001-preview` Worker on
   workers.dev and, under `env.production`, the `pain001` Worker on the

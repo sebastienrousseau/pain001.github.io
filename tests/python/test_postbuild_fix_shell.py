@@ -119,9 +119,9 @@ HEADER = '<header class="site-header"><nav>Site nav</nav></header>'
 FOOTER = '<footer class="site-footer"><p class="footer-credit">Credit</p></footer>'
 # The PRISM assets as ssg fingerprints them from _layouts/.
 CSS = ('<link rel="stylesheet" href="/styles.1a2b.css" integrity="sha384-s" crossorigin="anonymous" />'
-       '<link rel="stylesheet" href="/pain001-prism.3c4d.css" integrity="sha384-p" crossorigin="anonymous" />')
+       '<link rel="stylesheet" href="/remit-prism.3c4d.css" integrity="sha384-p" crossorigin="anonymous" />')
 JS = ('<script src="/main.5e6f.js" defer integrity="sha384-m" crossorigin="anonymous"></script>'
-      '<script src="/pain001-prism.7a8b.js" defer integrity="sha384-q" crossorigin="anonymous"></script>')
+      '<script src="/remit-prism.7a8b.js" defer integrity="sha384-q" crossorigin="anonymous"></script>')
 INIT = '<script src="/theme-init.9c0d.js" integrity="sha384-t" crossorigin="anonymous"></script>'
 
 

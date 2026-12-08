@@ -2486,8 +2486,8 @@ _CSP_TAG_RE = re.compile(
     r'<meta\b[^>]*Content-Security-Policy[^>]*>', re.IGNORECASE | re.DOTALL)
 # PRISM's stylesheets and deferred scripts as ssg fingerprinted them from
 # _layouts/. Taxonomy and redirect pages copy the home page's tags.
-_PRISM_CSS_RE = re.compile(r'<link rel="stylesheet" href="/(?:styles|pain001-prism)\.[0-9a-f]+\.css"[^>]*>')
-_PRISM_JS_RE = re.compile(r'<script src="/(?:main|pain001-prism)\.[0-9a-f]+\.js"[^>]*></script>')
+_PRISM_CSS_RE = re.compile(r'<link rel="stylesheet" href="/(?:styles|remit-prism)\.[0-9a-f]+\.css"[^>]*>')
+_PRISM_JS_RE = re.compile(r'<script src="/(?:main|remit-prism)\.[0-9a-f]+\.js"[^>]*></script>')
 # Same preload base.html gives every other page, so the text face is
 # not discovered only after the stylesheet has been parsed.
 _FONT_PRELOAD = '<link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />'

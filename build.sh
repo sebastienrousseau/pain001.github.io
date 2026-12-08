@@ -116,8 +116,11 @@ python3 scripts/carry_forward_assets.py Pain001
 
 # Publish: replace site/ content with the fresh build (keep the dir itself).
 # site/ is untracked; CI uploads it and deploy-cloudflare.yml publishes it.
+# ssg's build state stays out: its caches and the .meta/ front-matter
+# sidecars, which no page reads and which hold every page's front matter.
 mkdir -p site
-rsync -a --delete --exclude '.ssg-cache' Pain001/ site/
+rsync -a --delete --delete-excluded --exclude '.ssg-cache' --exclude '.meta' \
+  --exclude '.ssg-plugin-cache.json' Pain001/ site/
 
 clean_staging
 

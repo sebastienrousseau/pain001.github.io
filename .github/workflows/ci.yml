@@ -337,7 +337,7 @@ jobs:
           RESULT: ${{ needs.node-matrix.result }}
         run: test "$RESULT" = success
 
-  # The layouts come from themes/pain001 in ssg-themes.github.io. Check
+  # The layouts come from themes/remit in ssg-themes.github.io. Check
   # the theme out at a pinned commit and fail when the committed _layouts/
   # differ from it, so a layout change made here without the theme change
   # (or the reverse) is caught in review. Bump THEME_SHA in the same pull
@@ -347,7 +347,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
-      THEME_SHA: "cabd9fff1607482f9c78f946729587eb7c384fe9"
+      THEME_SHA: "7f0fc1d893c90505cf94d00d1262811616cf3993"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -363,9 +363,9 @@ jobs:
 
       - name: Diff _layouts/ against the theme
         run: |
-          make theme-sync THEME_DIR=.theme/themes/pain001
+          make theme-sync THEME_DIR=.theme/themes/remit
           if ! git diff --exit-code -- _layouts || [ -n "$(git status --porcelain -- _layouts)" ]; then
-            echo "::error::_layouts/ differs from themes/pain001 at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
+            echo "::error::_layouts/ differs from themes/remit at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
             exit 1
           fi
 

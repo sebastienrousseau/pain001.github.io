@@ -1,6 +1,5 @@
 {{#extends "base"}}
 {{#block "main"}}
-<!-- SPDX-FileCopyrightText: 2023-2026 Sebastien Rousseau -->
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 <section class="page-hero">
   <div class="container hero-inner">
@@ -23,11 +22,9 @@
   <figure class="run-panel verify-panel">
     <figcaption class="run-bar"><span class="run-title">Verify this site&rsquo;s release yourself</span><span class="run-net">No account, no NDA</span></figcaption>
     <ol class="verify-steps">
-      <li><p class="verify-label">Fetch the release and its checksums</p><pre><code>gh release download -p '*' \
-  -R sebastienrousseau/pain001.github.io</code></pre></li>
+      <li><p class="verify-label">Fetch the release and its checksums</p><pre><code>{{fetch_command}}</code></pre></li>
       <li><p class="verify-label">Check every file against SHA256SUMS</p><pre><code>shasum -a 256 -c SHA256SUMS</code></pre><p class="run-state is-pass"><span aria-hidden="true"><svg class="glyph-check" viewBox="0 0 16 16" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg></span> OK for every file</p></li>
-      <li><p class="verify-label">Verify the build provenance (Sigstore)</p><pre><code>gh attestation verify pain001-site-*.tar.gz \
-  -R sebastienrousseau/pain001.github.io</code></pre><p class="run-state is-pass"><span aria-hidden="true"><svg class="glyph-check" viewBox="0 0 16 16" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg></span> Exit 0</p></li>
+      <li><p class="verify-label">Verify the build provenance (Sigstore)</p><pre><code>{{provenance_command}}</code></pre><p class="run-state is-pass"><span aria-hidden="true"><svg class="glyph-check" viewBox="0 0 16 16" focusable="false"><path d="M3.5 8.5l3 3 6-7"/></svg></span> Exit 0</p></li>
     </ol>
     <p class="run-foot">Commands and results checked against the published release. The CycloneDX SBOM is also served at <a href="/sbom.cdx.json">/sbom.cdx.json</a>.</p>
   </figure>
@@ -49,18 +46,18 @@
       </li>
       <li class="evidence-item">
         <span class="evidence-label">Release integrity</span>
-        <a class="evidence-link" href="https://github.com/sebastienrousseau/pain001.github.io/releases">Signed tags &amp; checksums</a>
+        <a class="evidence-link" href="{{releases_url}}">Signed tags &amp; checksums</a>
         <p>Every release tag is SSH-signed and ships SHA256SUMS beside the archive.</p>
       </li>
       <li class="evidence-item">
         <span class="evidence-label">Build provenance</span>
-        <a class="evidence-link" href="https://github.com/sebastienrousseau/pain001.github.io/attestations">Attestations</a>
+        <a class="evidence-link" href="{{attestations_url}}">Attestations</a>
         <p>SLSA provenance and an SBOM attestation, signed through Sigstore.</p>
       </li>
       <li class="evidence-item">
         <span class="evidence-label">Supply chain posture</span>
-        <a class="evidence-link" href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/pain001.github.io">OpenSSF Scorecard</a>
-        <p>Scored continuously; CodeQL, Dependabot and DCO run on every change.</p>
+        <a class="evidence-link" href="{{scorecard_url}}">OpenSSF Scorecard</a>
+        <p>{{scorecard_note}}</p>
       </li>
       <li class="evidence-item">
         <span class="evidence-label">Vulnerability reporting</span>

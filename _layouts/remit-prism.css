@@ -1,6 +1,5 @@
-/* SPDX-FileCopyrightText: 2023-2026 Sebastien Rousseau
-   SPDX-License-Identifier: Apache-2.0 OR MIT */
-/* Pain001 extensions for the unmodified PRISM SSG theme. */
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
+/* Site extensions for the unmodified PRISM SSG theme. */
 
 :root {
   /* Compatibility aliases used by the interactive validator and generated
@@ -523,7 +522,7 @@ pre.highlight {
 /* Anchored sections clear both sticky bars. */
 #matrix, #open-source, #commercial, #decision, #faq { scroll-margin-top: calc(var(--header-h) + 3.5rem); }
 
-/* The matrix: Pain001 in a pinned, rim-lit primary column. */
+/* The matrix: the product in a pinned, rim-lit primary column. */
 .matrix-scroll { margin-block-start: var(--space-12); overflow-x: auto; }
 .matrix { width: 100%; min-width: 44rem; border-collapse: separate; border-spacing: 0; font-size: 0.9375rem; }
 .matrix th, .matrix td { padding: var(--space-4) var(--space-6); text-align: start; vertical-align: top; border-block-end: 1px solid var(--line-soft); line-height: 1.5; }

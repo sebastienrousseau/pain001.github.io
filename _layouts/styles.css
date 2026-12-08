@@ -1,5 +1,4 @@
-/* SPDX-FileCopyrightText: 2026 Sebastien Rousseau
-   SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: MIT */
 /*!
  * Prism — financial-infrastructure marketing theme for Static Site Generator (SSG).
  *
@@ -3480,7 +3479,7 @@ picture:has(> .tile-photo, > .feature-photo, > .briefing-photo, > .hero-banner-p
 .photo-band { padding-block: var(--space-12) 0; }
 .band-photo { aspect-ratio: 21 / 9; border-radius: 28px; }
 
-/* Mint surfaces: the brand's callout colour, as Swift uses its own. */
+/* Mint surfaces: the brand's callout colour. */
 .briefing,
 .cta-banner { background: var(--accent-soft); border-color: transparent; box-shadow: none; }
 .briefing .prose p,

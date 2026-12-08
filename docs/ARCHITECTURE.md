@@ -94,7 +94,7 @@ was retired in v0.0.6). Its stylesheet and scripts live in `_layouts/`
 (`styles.css`, `main.js`, `theme-init.js`), where ssg fingerprints them and
 adds integrity hashes; they are unmodified apart from the stylesheet's
 relative font URLs and a `.section` rule kept out of code blocks (see
-`THIRD_PARTY_NOTICES.md`). `_layouts/pain001-prism.css` and `pain001-prism.js` adapt
+`THIRD_PARTY_NOTICES.md`). `_layouts/remit-prism.css` and `remit-prism.js` adapt
 the established Pain001 semantic markup. This separation makes future
 upstream comparison auditable.
 

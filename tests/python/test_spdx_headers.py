@@ -61,6 +61,7 @@ def test_a_missing_tag_is_reported_by_name(repo, capsys):
     "static/pyodide/pyodide.js",
     "static/js/cf-beacon.min.js",
     "_posts/page.html",
+    "_layouts/base.html",
     "docs/notes.yml",
     "static/corpus/data.yml",
 ])

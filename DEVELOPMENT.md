@@ -21,10 +21,10 @@ make lint      # every linter CI runs
 make audit     # ssg's audit gates, warnings fail
 make check     # lint, complexity, test and audit: the full local gate (alias of make verify)
 make deps      # npm advisories against .npm-audit-exceptions.json (network)
-make theme-sync THEME_DIR=<checkout>/themes/pain001  # copy _layouts/ from the theme
+make theme-sync THEME_DIR=<checkout>/themes/remit  # copy _layouts/ from the theme
 ```
 
-`_layouts/` is kept identical to `themes/pain001` in ssg-themes.github.io
+`_layouts/` is kept identical to `themes/remit` in ssg-themes.github.io
 at the commit pinned as `THEME_SHA` in `.github/workflows/ci.yml`; the
 "Layouts match the theme" job fails when they differ. Change the theme
 first, run `make theme-sync`, and bump `THEME_SHA` in the same pull request.

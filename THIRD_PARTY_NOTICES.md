@@ -15,7 +15,7 @@ are MIT-licensed. Two changes are made to them: the `@font-face` URLs in
 `styles.css` are relative to the stylesheet, and its `.section` rule is
 `.section:where(:not(pre *))`, so it does not pad the highlighter's
 `punctuation section` tokens in code blocks. Pain001's own additions live in
-`_layouts/pain001-prism.css` and `_layouts/pain001-prism.js`.
+`_layouts/remit-prism.css` and `_layouts/remit-prism.js`.
 
 `static/fonts/inter-var-*.woff2` are subsets of Inter 4.1 (The Inter Project
 Authors) and `static/fonts/jetbrains-mono-var-*.woff2` are subsets of

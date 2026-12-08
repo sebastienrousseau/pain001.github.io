@@ -1,6 +1,5 @@
 {{#extends "base"}}
 {{#block "head"}}
-<!-- SPDX-FileCopyrightText: 2023-2026 Sebastien Rousseau -->
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
     <!-- The demo is dense with IBANs, BICs and generated XML, so the mono
          face is on the critical path here in a way it is not elsewhere.
@@ -318,9 +317,9 @@
             <h2>Verify it yourself</h2>
             <p class="verify-lede">"Nothing is uploaded" is a claim you can falsify in two minutes:</p>
             <ol class="verify-steps">
-              <li>Open DevTools&nbsp;&rarr;&nbsp;Network, then use the demo. You will see same-origin GETs for this page's assets, the WASM engine and the schema, one page-view count to Cloudflare Web Analytics, and short event counts to this site. None of them carries your data.</li>
+              <li>Open DevTools&nbsp;&rarr;&nbsp;Network, then use the demo. {{network_note}}</li>
               <li>Run the XSD gate once, then switch DevTools to <em>Offline</em> (or turn off Wi-Fi). The whole demo, including the official schema gate, still works: a service worker caches everything after first use.</li>
-              <li><a href="https://github.com/sebastienrousseau/pain001.github.io" rel="external">This page is open source too</a>: the demo logic is one dependency-free module you can read in full.</li>
+              {{#if source_url}}<li><a href="{{source_url}}" rel="external">This page is open source too</a>: the demo logic is one dependency-free module you can read in full.</li>{{/if}}
             </ol>
             <p class="verify-lede">The page view and the event counts carry no cookie, no identifier and nothing from your file, and Do Not Track or Global Privacy Control stops the event counts. There is no error-reporting service and no third-party font. If your browser blocks something under the site's security policy, it tells this site, which keeps only the rule, the blocked origin, the page path and the country, never your data.</p>
           </div>
@@ -357,9 +356,9 @@
             </div>
             <p class="dialect-note">
               Download a sample to use as your own template:
-              <a href="/samples/pain001-sample-sepa-sct.csv" download>SEPA credit transfer</a> ·
-              <a href="/samples/pain001-sample-cross-border.csv" download>cross-border</a> ·
-              <a href="/samples/pain001-sample-batch-20.csv" download>20-row batch</a>
+              <a href="{{sample_prefix}}sepa-sct.csv" download>SEPA credit transfer</a> ·
+              <a href="{{sample_prefix}}cross-border.csv" download>cross-border</a> ·
+              <a href="{{sample_prefix}}batch-20.csv" download>20-row batch</a>
             </p>
             <div class="editor-block" id="editor-block" hidden>
               <label class="editor-label" for="csv-input">Review and edit your records</label>
@@ -399,7 +398,7 @@
                 </tr>
                 <tr data-layer="bank">
                   <th scope="row">Your bank&rsquo;s profile</th>
-                  <td class="layer-state">Not evaluated: Pain001 ships no bank profiles</td>
+                  <td class="layer-state">Not evaluated: {{brand_name}} ships no bank profiles</td>
                 </tr>
                 <tr data-layer="channel">
                   <th scope="row">Channel and eligibility</th>
@@ -433,7 +432,7 @@
           <section class="demo-panel" aria-labelledby="xsd-heading">
             <div class="step-head"><span class="step-num" aria-hidden="true">3</span><h2 id="xsd-heading">Prove it against the official ISO 20022 XSD</h2></div>
             <p class="fineprint fineprint-tight">
-              Steps 1–2 already ran the pain001 library itself: its record validation, the scheme
+              Steps 1–2 already ran the {{package_name}} library itself: its record validation, the scheme
               rulebook you chose, XML generation, and the official <code class="tt-mono">pain.001.001.09</code>
               schema gate on the result, all inside a Python runtime compiled to WebAssembly and served
               from this site. This button re-runs the schema gate on the XML shown above, so you can
@@ -456,7 +455,7 @@
       <div class="container">
         <p class="fineprint" id="demo-fineprint">
           Everything on this page runs in your browser. Nothing is uploaded, stored, or sent anywhere.
-          It runs the pain001 library itself, the same package you install with <code class="tt-inherit">pip</code>,
+          It runs the {{package_name}} library itself, the same package you install with <code class="tt-inherit">pip</code>,
           inside a Python runtime compiled to WebAssembly: record validation, IBAN and BIC checks, the scheme
           rulebook you choose, XML generation with recomputed <code class="tt-inherit">NbOfTxs</code>/<code class="tt-inherit">CtrlSum</code>
           control totals, and the official XSD gate. What the CLI adds is scale and inputs: files of any size,
