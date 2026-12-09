@@ -111,7 +111,7 @@ curl -q -sI 'https://doc.pain001.com/usage/?q=1' | grep -i -E '^(HTTP|location)'
 # location: https://docs.pain001.com/usage/?q=1
 ```
 
-## www.pain001.com to pain001.com
+## `www.pain001.com` to `pain001.com`
 
 GitHub Pages used to answer `www.` with its own redirect. The Worker
 serves only `pain001.com/*`, so the zone sends `www.` to the apex in one
