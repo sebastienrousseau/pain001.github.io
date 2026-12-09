@@ -10,7 +10,7 @@ review against this case is
 ## 1. What the site is
 
 pain001.com is a static website built from this repository with the Static
-Site Generator (ssg) and served by GitHub Pages behind Cloudflare. It has
+Site Generator (ssg) and served by Cloudflare Workers static assets. It has
 no user accounts and no database. Its one piece of server-side code is a
 Cloudflare Worker, `pain001-events` (source in `workers/events/`), routed
 at `pain001.com/e`: it receives first-party, cookie-free event counts
@@ -37,7 +37,7 @@ particular bank; the demo's own page states its layers and limits.
 ## 3. Trust boundaries
 
 ```text
-Visitor's browser ── HTTPS ──> Cloudflare ──> GitHub Pages (static files)
+Visitor's browser ── HTTPS ──> Cloudflare Worker `pain001` (static files)
    │  demo: CSV/XML stays in the tab; Pyodide runs locally
    ├── RUM beacon ──> cloudflareinsights.com (page views, no content)
    ├── event beacon ──> pain001.com/e (Worker) ──> Workers Analytics Engine
@@ -152,7 +152,7 @@ form or Formspree endpoint (the enterprise enquiry form retired on
 - **One maintainer.** A compromised maintainer account could deploy
   arbitrary content. Signed commits and tags limit, but do not remove,
   this risk; see `GOVERNANCE.md`.
-- **Hosting and CDN.** GitHub Pages and Cloudflare are trusted to serve the
+- **Hosting and CDN.** Cloudflare is trusted to serve the
   built files unmodified.
 - **Third parties.** Cloudflare Web Analytics receives page-view metadata.
   Formspree receives what a visitor submits through the contact form, and

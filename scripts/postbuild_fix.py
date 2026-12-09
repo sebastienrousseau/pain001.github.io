@@ -39,7 +39,7 @@ from datetime import date
 from pathlib import Path
 
 from css_minify import minify_bundle, strip_js_comments  # sibling module; scripts/ is on sys.path
-from import_photos import band_path  # the band folder names the licence
+from import_photos import band_path, insert_preload  # band URLs and preload placement
 
 BASE_URL = "https://pain001.com"
 
@@ -59,7 +59,7 @@ _CONTAINERS = [
 # (it drops 'unsafe-inline'), so the CSP-DRIFT audit sees one policy.
 # Formspree and the reCAPTCHA v2 paths are the contact form's (ADR 0003).
 CSP_META = (
-    "<meta content=\"default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; "
+    "<meta content=\"default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://cloudcdn.pro; "
     "style-src 'self'  'unsafe-hashes' 'sha256-+naa4DVyLB6dFJG6pe9ePhWQvc+IemcuXsxc1C9yQdg='; "
     "script-src 'self' 'sha256-%s' 'wasm-unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; "
     "frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; "
@@ -2115,7 +2115,7 @@ def add_page_photos(site: Path) -> None:
         preload = (f'<link rel="preload" as="image" type="image/avif" '
                    f'href="{base}-960.avif" imagesrcset="{srcset("avif")}" '
                    f'imagesizes="{sizes}" fetchpriority="high" />')
-        html = html.replace("<head>", "<head>\n" + preload, 1)
+        html = insert_preload(html, preload)
         img = (f'<picture class="page-photo-frame">'
                f'<source type="image/avif" srcset="{srcset("avif")}" sizes="{sizes}" />'
                f'<img class="page-photo" src="{base}-960.webp" srcset="{srcset("webp")}" '
@@ -2486,8 +2486,8 @@ _CSP_TAG_RE = re.compile(
     r'<meta\b[^>]*Content-Security-Policy[^>]*>', re.IGNORECASE | re.DOTALL)
 # PRISM's stylesheets and deferred scripts as ssg fingerprinted them from
 # _layouts/. Taxonomy and redirect pages copy the home page's tags.
-_PRISM_CSS_RE = re.compile(r'<link rel="stylesheet" href="/(?:styles|pain001-prism)\.[0-9a-f]+\.css"[^>]*>')
-_PRISM_JS_RE = re.compile(r'<script src="/(?:main|pain001-prism)\.[0-9a-f]+\.js"[^>]*></script>')
+_PRISM_CSS_RE = re.compile(r'<link rel="stylesheet" href="/(?:styles|remit-prism)\.[0-9a-f]+\.css"[^>]*>')
+_PRISM_JS_RE = re.compile(r'<script src="/(?:main|remit-prism)\.[0-9a-f]+\.js"[^>]*></script>')
 # Same preload base.html gives every other page, so the text face is
 # not discovered only after the stylesheet has been parsed.
 _FONT_PRELOAD = '<link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />'

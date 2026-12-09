@@ -86,6 +86,31 @@ excerpt: "Malaysia DuitNow credit in MYR with a BNM purpose code. Validierte pai
 last_reviewed: "2026-11-07"
 
 
+brand_name: "Pain001"
+brand_url: "https://pain001.com/"
+og_image: "https://pain001.com/og/pain001-card.jpg"
+og_image_width: "1200"
+og_image_height: "630"
+brand_icon: "/img/pain001.svg"
+csp_script_origins: "https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/"
+csp_frame_origins: "https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/"
+csp_connect_origins: "https://cloudflareinsights.com"
+form_origin: "https://formspree.io"
+storage_prefix: "pain001"
+analytics_script: "/js/pain001-analytics.js"
+analytics_token: "7e7c74d9aa9046ff8d3bf7c56e5a510d"
+events_script: "/js/pain001-events.js"
+mcp_name: "pain001-mcp"
+mcp_url: "/pain001-mcp/"
+lsp_name: "pain001-lsp"
+lsp_url: "/pain001-lsp/"
+mt101_url: "/pain001-loader-mt101/"
+xlsx_url: "/pain001-loader-xlsx/"
+repo_url: "https://github.com/sebastienrousseau/pain001"
+repo_label: "GitHub"
+footer_note: "© 2023–2026 <a href=\"https://sebastienrousseau.com/\" rel=\"external author\">Sebastien Rousseau</a>. Core dual-licensed Apache-2.0 / MIT; companion packages Apache-2.0."
+footer_independence: "Pain001 is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
+footer_origin: "Made in London."
 ---
 
 Szenariobeschreibung, zitiert aus dem Provenienzdatensatz (englischer Originaltext):

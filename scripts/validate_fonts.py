@@ -60,7 +60,7 @@ def main() -> int:
     # still cached at the CDN keeps working through its ten-minute window;
     # those bundles are deliberately stale and may reference fonts this
     # build no longer ships. A browser holding that old HTML falls back to
-    # a system face for a few minutes, which is what font-display: swap is
+    # a system face for a few minutes, which is what font-display is
     # for. Checking them here would fail the build for working as designed.
     linked: set[str] = set()
     for page in SITE.rglob("*.html"):

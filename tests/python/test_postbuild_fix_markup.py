@@ -92,7 +92,7 @@ def test_article_furniture_short_page_has_no_toc():
 
 
 def test_article_furniture_matches_the_shared_fixture():
-    # _layouts/pain001-prism.js builds the same furniture where this pass
+    # _layouts/remit-prism.js builds the same furniture where this pass
     # did not run (the theme gallery's copy of the layouts); both are held
     # to tests/fixtures/article-furniture/, so they cannot drift apart.
     fixtures = Path(__file__).resolve().parents[1] / "fixtures" / "article-furniture"

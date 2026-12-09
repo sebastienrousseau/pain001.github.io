@@ -4,11 +4,14 @@
 """Import the site's photographs from the local stock library into
 static/img/photos/, cropped and re-encoded for this site's budgets.
 
-Why local copies, not the CDN
------------------------------
-The site promises same-origin loading: its Content-Security-Policy is
-`img-src 'self' data:` and the demo page tells readers every request
-stays on pain001.com. Hotlinking cloudcdn.pro would break both.
+Local copies, and the bands on cloudcdn.pro
+-------------------------------------------
+Images are moving to cloudcdn.pro, the maintainer's own CDN. A band in
+CDN_BAND_STEMS is published there (clients/pain001/v1/images/ in
+sebastienrousseau/cloudcdn.pro, credited in its CREDITS.md); pages link
+it there, the Content-Security-Policy allows https://cloudcdn.pro, and
+this importer writes no local copy. Every other photo is still copied
+here until it is published there too.
 
 Why our own derivatives
 -----------------------
@@ -76,6 +79,11 @@ HOME_AVIF_BUDGET = {"hero-city": {800: 16_000, 1200: 24_000, 1600: 32_000, 2400:
 # their existing byte budget while simple photographs keep higher quality.
 AVIF_LADDER = (45, 40, 36, 32, 28, 25, 20)
 MIN_SOURCE_ASPECT = 1.4
+# Bands served from cloudcdn.pro instead of this origin. Their files are
+# this importer's output, published under CDN_BANDS (same names, widths
+# and formats), so nothing is written for them here.
+CDN_BANDS = "https://cloudcdn.pro/pain001/v1/images"
+CDN_BAND_STEMS = frozenset({"tim-mossholder-z8y36JocqkU"})
 # Vertical focus for a band crop (0 top, 1 bottom) where the automatic
 # placement is wrong.
 BAND_FOCUS = {"jonathan-chng-7_WyzplsaSE": 0.1, "planet-volumes-MT5g52DsGf4-unsplash": 1.0}
@@ -113,8 +121,24 @@ def photo_source(stem: str) -> str | None:
 
 
 def band_path(stem: str) -> str:
-    """Site path prefix of a page band; the folder carries the licence."""
+    """URL prefix of a page band: on cloudcdn.pro when published there,
+    else a site path whose folder carries the licence."""
+    if stem in CDN_BAND_STEMS:
+        return f"{CDN_BANDS}/{stem}"
     return f"/img/photos/band/{photo_source(stem)}/{stem}"
+
+
+_VIEWPORT_META_RE = re.compile(r'<meta name="viewport"[^>]*>')
+
+
+def insert_preload(html: str, tag: str) -> str:
+    """Put a band's preload after the viewport meta, so its imagesizes is
+    read at the device width, not the 980px default (phones fetched the
+    1600px band), and the charset meta stays in the first 1024 bytes."""
+    m = _VIEWPORT_META_RE.search(html)
+    if m is None:
+        return html.replace("<head>", "<head>\n" + tag, 1)
+    return html[:m.end()] + "\n" + tag + html[m.end():]
 
 
 def credit(stem: str) -> tuple[str, str]:
@@ -201,6 +225,25 @@ def write_credits(rows: list[tuple[str, str, str, str]]) -> None:
     NOTICES.write_text(text[: a + len(CREDITS_START)] + "\n\n" + "\n".join(table) + "\n\n" + text[b:], encoding="utf-8")
 
 
+def write_band(src: Path, page: str, stem: str) -> set[Path] | None:
+    """Write a page's band at every width and return the files, none for
+    a band served from cloudcdn.pro; None when the source is not
+    landscape enough to crop."""
+    if stem in CDN_BAND_STEMS:
+        return set()
+    im = Image.open(source(src, stem)).convert("RGB")
+    if im.width / im.height < MIN_SOURCE_ASPECT:
+        print(f"/{page}/: {stem} is {im.width}x{im.height}; bands need landscape "
+              f"photos (at least {MIN_SOURCE_ASPECT}:1)", file=sys.stderr)
+        return None
+    strip = band(im, BAND_FOCUS.get(stem))
+    written: set[Path] = set()
+    for width in BAND_WIDTHS:
+        out = BAND_DIR / photo_source(stem) / f"{stem}-{width}.webp"
+        written |= {out, save(strip, out, width, BAND_ASPECT, BAND_QUALITY, BAND_AVIF_BUDGET[width])}
+    return written
+
+
 def main() -> int:
     global Image
     from PIL import Image  # only the importer needs Pillow, not the build
@@ -235,15 +278,10 @@ def main() -> int:
             return 1
         rows.append((f"homepage: {slug}", *credit(stem), stem))
     for page, stem in pages.items():
-        im = Image.open(source(src, stem)).convert("RGB")
-        if im.width / im.height < MIN_SOURCE_ASPECT:
-            print(f"/{page}/: {stem} is {im.width}x{im.height}; bands need landscape "
-                  f"photos (at least {MIN_SOURCE_ASPECT}:1)", file=sys.stderr)
+        files = write_band(src, page, stem)
+        if files is None:
             return 1
-        strip = band(im, BAND_FOCUS.get(stem))
-        for width in BAND_WIDTHS:
-            out = BAND_DIR / photo_source(stem) / f"{stem}-{width}.webp"
-            written |= {out, save(strip, out, width, BAND_ASPECT, BAND_QUALITY, BAND_AVIF_BUDGET[width])}
+        written |= files
         rows.append((f"/{page}/" if page else "locale home pages", *credit(stem), stem))
     # Files this map no longer names are stale derivatives; remove them.
     stale = [*OUT.glob("*.webp"), *OUT.glob("*.avif"), *BAND_DIR.rglob("*.webp"), *BAND_DIR.rglob("*.avif")]

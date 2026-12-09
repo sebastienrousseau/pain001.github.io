@@ -4,13 +4,14 @@
 set -euo pipefail
 
 # Build pain001.com with the Static Site Generator (ssg), then publish the result to site/
-# (GitHub Pages deploys this directory as the checked workflow artefact).
+# (deploy-cloudflare.yml serves this directory as Workers static assets;
+# see wrangler.jsonc).
 #
 #   1. `ssg build -f ssg.toml` compiles _posts/ + _layouts/ into ./Pain001
 #      (ssg names the final directory after site_name, which also feeds the
 #      JSON-LD publisher and llms.txt title — hence "Pain001", not "site").
-#   2. The CNAME ssg emits is a DNS zone record; GitHub Pages requires the
-#      bare domain, so it is rewritten.
+#   2. The CNAME file ssg emits is dropped: the domain is the Worker's
+#      route (wrangler.jsonc), not a file in the published tree.
 #   3. ./Pain001 is synced into ./site and the staging dirs are removed.
 #
 # Usage: ./build.sh          (build + publish to site/)
@@ -50,12 +51,9 @@ python3 scripts/traction.py
 python3 scripts/claims.py refresh
 ssg build -f ssg.toml
 
-# GitHub Pages custom-domain file must contain exactly the apex domain.
-printf 'pain001.com\n' > Pain001/CNAME
-
-# GitHub Pages runs Jekyll by default, and Jekyll drops underscore-prefixed
-# paths — which 404s every fingerprinted /_csp/* asset. Opt out entirely.
-touch Pain001/.nojekyll
+# GitHub Pages files have no meaning on Workers static assets, and would
+# be published as /CNAME and /.nojekyll.
+rm -f Pain001/CNAME Pain001/.nojekyll
 
 # ssg's CycloneDX SBOM has no serialNumber, and GitHub's attestation action
 # refuses to recognise the format without one, which is what stopped v0.0.4
@@ -117,9 +115,12 @@ fi
 python3 scripts/carry_forward_assets.py Pain001
 
 # Publish: replace site/ content with the fresh build (keep the dir itself).
-# site/ is untracked; CI uploads it as the Pages artifact.
+# site/ is untracked; CI uploads it and deploy-cloudflare.yml publishes it.
+# ssg's build state stays out: its caches and the .meta/ front-matter
+# sidecars, which no page reads and which hold every page's front matter.
 mkdir -p site
-rsync -a --delete --exclude '.ssg-cache' Pain001/ site/
+rsync -a --delete --delete-excluded --exclude '.ssg-cache' --exclude '.meta' \
+  --exclude '.ssg-plugin-cache.json' Pain001/ site/
 
 clean_staging
 

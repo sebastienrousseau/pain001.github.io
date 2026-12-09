@@ -74,7 +74,7 @@ check: verify
 serve: build
 	cd site && python3 -m http.server 8099 --bind 127.0.0.1
 
-# The layouts come from themes/pain001 in ssg-themes.github.io. Copy them
+# The layouts come from themes/remit in ssg-themes.github.io. Copy them
 # over _layouts/ and show what changed; CI runs the same target against
 # the commit pinned in ci.yml (THEME_SHA).
 theme-sync:

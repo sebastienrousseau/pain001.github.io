@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 /* The site chrome: navigation disclosure, mega-menu panels and the theme
  * control (main.js), and the Pain001 layer on top of it
- * (pain001-prism.js): current-page marking, contents rails, the motion
+ * (remit-prism.js): current-page marking, contents rails, the motion
  * toggle, scrollable tables and bookmarks. */
 "use strict";
 const { test } = require("node:test");
@@ -236,7 +236,7 @@ test("prism: openPanel defensive guard returns early when button or panel is mis
   assert.ok(a.classList.contains("is-open"));
 });
 
-/* ---------------- pain001-prism.js ---------------- */
+/* ---------------- remit-prism.js ---------------- */
 
 const LAYER = `
   <nav>
@@ -260,20 +260,22 @@ const LAYER = `
   <div data-reveal id="r1"></div>
   <button id="bookmark-page">Save page</button>`;
 
-function layer({ url = "https://pain001.com/documentation", lang = "fr-FR", htmlClass = "", overflow = ["t1", "t2", "t3", "t4", "t5", "t6"], before } = {}) {
+function layer({ url = "https://pain001.com/documentation", lang = "fr-FR", htmlClass = "", overflow = ["t1", "t2", "t3", "t4", "t5", "t6"], prefix = "pain001", before } = {}) {
   const dom = makeDom(LAYER, { url, lang, htmlClass });
   const doc = dom.window.document;
+  // base.html sets data-storage-prefix from the storage_prefix key.
+  if (prefix) doc.body.setAttribute("data-storage-prefix", prefix);
   for (const id of overflow) {
     const el = doc.getElementById(id);
     Object.defineProperty(el, "scrollWidth", { configurable: true, value: 800 });
     Object.defineProperty(el, "clientWidth", { configurable: true, value: 300 });
   }
   if (before) before(dom);
-  runScript(dom, "pain001-prism.js");
+  runScript(dom, "remit-prism.js");
   return { dom, doc, $: (id) => doc.getElementById(id) };
 }
 
-test("pain001-prism: current page, locale label and scrollable tables", () => {
+test("remit-prism: current page, locale label and scrollable tables", () => {
   let io;
   const { doc, $ } = layer({ before: (dom) => { io = installIntersectionObserver(dom); } });
   const current = [...doc.querySelectorAll('.nav-link[aria-current="page"]')].map((a) => a.getAttribute("href"));
@@ -294,7 +296,7 @@ test("pain001-prism: current page, locale label and scrollable tables", () => {
   assert.equal(doc.querySelector('[data-local-nav] a[href="#one"]').getAttribute("aria-current"), "location");
 });
 
-test("pain001-prism: scroll padding follows the masthead's height (WCAG 2.4.12)", () => {
+test("remit-prism: scroll padding follows the masthead's height (WCAG 2.4.12)", () => {
   let observed, notify;
   const page = (resizeObserver) => {
     const dom = makeDom('<header class="site-header"></header>');
@@ -307,7 +309,7 @@ test("pain001-prism: scroll padding follows the masthead's height (WCAG 2.4.12)"
         observe(el) { observed = el; notify(); }
       };
     }
-    runScript(dom, "pain001-prism.js");
+    runScript(dom, "remit-prism.js");
     return { root: dom.window.document.documentElement, header, grow: (h) => { height = h; notify(); } };
   };
   const { root, header, grow } = page(true);
@@ -318,7 +320,7 @@ test("pain001-prism: scroll padding follows the masthead's height (WCAG 2.4.12)"
   assert.equal(page(false).root.style.scrollPaddingBlockStart, "", "without ResizeObserver the stylesheet's value stands");
 });
 
-test("pain001-prism: the home link and an untitled table", () => {
+test("remit-prism: the home link and an untitled table", () => {
   const { doc, $ } = layer({
     url: "https://pain001.com/", lang: "",
     before: (dom) => {
@@ -333,12 +335,12 @@ test("pain001-prism: the home link and an untitled table", () => {
   assert.equal($("t2").getAttribute("aria-label"), "Pain001 (2)");
 });
 
-test("pain001-prism: tables that fit are not made focusable", () => {
+test("remit-prism: tables that fit are not made focusable", () => {
   const { $ } = layer({ overflow: [] });
   assert.equal($("t1").hasAttribute("tabindex"), false);
 });
 
-test("pain001-prism: the motion toggle stores the choice and reveals content", () => {
+test("remit-prism: the motion toggle stores the choice and reveals content", () => {
   const { dom, doc, $ } = layer({ htmlClass: "js-motion" });
   const btn = $("motion-toggle");
   const root = doc.documentElement;
@@ -358,7 +360,14 @@ test("pain001-prism: the motion toggle stores the choice and reveals content", (
   assert.equal(root.classList.contains("js-motion"), false, "the OS preference still applies");
 });
 
-test("pain001-prism: bookmarks toggle and persist, and survive blocked storage", () => {
+test("remit-prism: bookmarks use the theme's key without a storage prefix", () => {
+  const { dom, $ } = layer({ prefix: "" });
+  $("bookmark-page").click();
+  assert.deepEqual(JSON.parse(dom.window.localStorage.getItem("prism:bookmarks")).map((b) => b.url), ["/documentation/"]);
+  assert.equal(dom.window.localStorage.getItem("pain001:bookmarks"), null);
+});
+
+test("remit-prism: bookmarks toggle and persist, and survive blocked storage", () => {
   const { dom, $ } = layer({ before: (d) => d.window.localStorage.setItem("pain001:bookmarks", "not json") });
   const btn = $("bookmark-page");
   assert.equal(btn.getAttribute("aria-pressed"), "false");
@@ -376,14 +385,14 @@ test("pain001-prism: bookmarks toggle and persist, and survive blocked storage",
   assert.equal(blocked.$("bookmark-page").getAttribute("aria-pressed"), "true", "works for this page view");
 });
 
-test("pain001-prism: a page without the optional controls", () => {
+test("remit-prism: a page without the optional controls", () => {
   const dom = makeDom(`<nav><a class="nav-link">No href</a></nav><aside data-local-nav></aside>`);
   dom.window.matchMedia = undefined;
-  runScript(dom, "pain001-prism.js");
+  runScript(dom, "remit-prism.js");
   assert.equal(dom.window.document.querySelector(".nav-link").hasAttribute("aria-current"), false);
 });
 
-test("pain001-prism: article furniture where the post-build did not run", () => {
+test("remit-prism: article furniture where the post-build did not run", () => {
   /* The site's post-build adds heading anchors and the Contents rail
      (scripts/postbuild_fix.py); the theme gallery serves these layouts
      without it. The script builds the same markup there, held to the
@@ -393,29 +402,29 @@ test("pain001-prism: article furniture where the post-build did not run", () => 
   const dir = path.resolve(__dirname, "fixtures/article-furniture");
   const read = (name) => fs.readFileSync(path.join(dir, name), "utf8");
   const built = makeDom(read("input.html"));
-  runScript(built, "pain001-prism.js");
+  runScript(built, "remit-prism.js");
   const want = makeDom(read("expected.html"));
   const article = (dom) => dom.window.document.querySelector("article").outerHTML;
   assert.equal(article(built), article(want));
 
   const done = makeDom(read("expected.html"));
-  runScript(done, "pain001-prism.js");
+  runScript(done, "remit-prism.js");
   assert.equal(article(done), article(want), "post-built pages are left as they are");
 
   const short = makeDom('<article class="content-body"><h2>Only</h2></article><h2>Outside</h2>');
-  runScript(short, "pain001-prism.js");
+  runScript(short, "remit-prism.js");
   const doc = short.window.document;
   assert.equal(doc.querySelector(".article-toc"), null, "one section earns no rail");
   assert.equal(doc.querySelector("article h2").id, "only");
   assert.equal(doc.querySelectorAll(".heading-anchor").length, 1, "headings outside the article are left alone");
 
   const named = makeDom('<article class="content-body"><h2 id="given">\nGiven </h2><h2>Given</h2></article>');
-  runScript(named, "pain001-prism.js");
+  runScript(named, "remit-prism.js");
   assert.deepEqual([...named.window.document.querySelectorAll("article > h2")].map((h) => h.id), ["given", "given-2"],
     "an id the generator gave is kept");
   assert.equal(named.window.document.querySelector(".toc-inner a").textContent, "Given");
 
   const bare = makeDom('<article class="content-body"><h2>!!</h2><h2>??</h2></article>');
-  runScript(bare, "pain001-prism.js");
+  runScript(bare, "remit-prism.js");
   assert.deepEqual([...bare.window.document.querySelectorAll("article > h2")].map((h) => h.id), ["section", "section-2"]);
 });

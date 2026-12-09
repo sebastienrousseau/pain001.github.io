@@ -9,8 +9,10 @@ for more: a copyright statement and a licence statement inside each
 source file. This gate checks the first ten lines of every tracked source
 file for both SPDX tags.
 
-Vendored and generated files are exempt; their provenance is recorded in
-REUSE.toml and THIRD_PARTY_NOTICES.md.
+Vendored and generated files are exempt, and so is _layouts/, a verbatim
+copy of the ssg-themes remit theme, whose files carry only a licence
+line; their provenance is recorded in REUSE.toml and
+THIRD_PARTY_NOTICES.md.
 
 Usage: python3 scripts/validate_spdx_headers.py
 """
@@ -26,6 +28,7 @@ EXEMPT = re.compile(
     r"^static/(pyodide|corpus|market|coverage)/"  # fetched runtime, generated corpus
     r"|^static/js/cf-beacon\.min\.js$"  # vendored Cloudflare beacon
     r"|^_posts/"  # page content, not source code
+    r"|^_layouts/"  # the remit theme, copied verbatim from ssg-themes (REUSE.toml)
     r"|^docs/"  # documentation
 )
 TAGS = ("SPDX-FileCopyrightText:", "SPDX-License-Identifier:")

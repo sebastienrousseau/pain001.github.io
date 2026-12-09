@@ -85,6 +85,31 @@ eyebrow: "Colophon"
 excerpt: "How pain001.com is built: the Static Site Generator (ssg) compiles Markdown and layouts into static HTML with security-first defaults, a small build script repairs and publishes the output, and the result ships machine-readable surfaces from llms.txt to a CycloneDX SBOM with no runtime, framework, or database."
 last_reviewed: "2026-07-26"
 
+brand_name: "Pain001"
+brand_url: "https://pain001.com/"
+og_image: "https://pain001.com/og/pain001-card.jpg"
+og_image_width: "1200"
+og_image_height: "630"
+brand_icon: "/img/pain001.svg"
+csp_script_origins: "https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/"
+csp_frame_origins: "https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/"
+csp_connect_origins: "https://cloudflareinsights.com"
+form_origin: "https://formspree.io"
+storage_prefix: "pain001"
+analytics_script: "/js/pain001-analytics.js"
+analytics_token: "7e7c74d9aa9046ff8d3bf7c56e5a510d"
+events_script: "/js/pain001-events.js"
+mcp_name: "pain001-mcp"
+mcp_url: "/pain001-mcp/"
+lsp_name: "pain001-lsp"
+lsp_url: "/pain001-lsp/"
+mt101_url: "/pain001-loader-mt101/"
+xlsx_url: "/pain001-loader-xlsx/"
+repo_url: "https://github.com/sebastienrousseau/pain001"
+repo_label: "GitHub"
+footer_note: "© 2023–2026 <a href=\"https://sebastienrousseau.com/\" rel=\"external author\">Sebastien Rousseau</a>. Core dual-licensed Apache-2.0 / MIT; companion packages Apache-2.0."
+footer_independence: "Pain001 is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
+footer_origin: "Made in London."
 ---
 
 This site is compiled by the [Static Site Generator (ssg)](https://docs.static-site-generator.com/ssg/), written in Rust with a security-first default posture: WCAG validation, CSP metadata, SBOM generation, and AI-discovery files (`llms.txt`) built into the toolchain.
@@ -92,7 +117,7 @@ This site is compiled by the [Static Site Generator (ssg)](https://docs.static-s
 The full stack, for the curious:
 
 - **Content**: Markdown with structured frontmatter, versioned in [Git](https://github.com/sebastienrousseau/pain001.github.io).
-- **Build**: `ssg` compiles content and layouts into static HTML; a build script repairs, localises and checks the output, and CI publishes it to GitHub Pages.
+- **Build**: `ssg` compiles content and layouts into static HTML; a build script repairs, localises and checks the output, and CI publishes it to Cloudflare Workers static assets.
 - **No runtime**: no JavaScript framework, no server, no database. The scripts are small and same-origin: theme and motion preferences, navigation, search, and a cookie-free page-view beacon. The one exception is the [browser demo](/try/), which loads a WebAssembly Python runtime on request and runs the library locally.
 - **Machine-readable surfaces**: [llms.txt](/llms.txt), [sitemap.xml](/sitemap.xml), [RSS](/rss.xml), [Atom](/atom.xml), [JSON Feed](/feed.json), [security.txt](/security.txt), [humans.txt](/humans.txt), and a [CycloneDX SBOM](/sbom.cdx.json).
 

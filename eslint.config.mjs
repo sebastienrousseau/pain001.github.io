@@ -44,6 +44,11 @@ export default [
     languageOptions: { sourceType: "module", globals: { ...globals.serviceworker } },
   },
   {
+    // The site Worker (worker/notFound.js), same runtime as above.
+    files: ["worker/*.js"],
+    languageOptions: { sourceType: "module", globals: { ...globals.serviceworker } },
+  },
+  {
     files: ["workers/**/test/**/*.mjs"],
     languageOptions: { sourceType: "module", globals: { ...globals.node } },
   },

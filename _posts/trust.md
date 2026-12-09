@@ -86,6 +86,31 @@ excerpt: "Pain001's Trust Centre assembles the evidence a bank vendor-risk or se
 last_reviewed: "2026-07-26"
 
 
+brand_name: "Pain001"
+brand_url: "https://pain001.com/"
+og_image: "https://pain001.com/og/pain001-card.jpg"
+og_image_width: "1200"
+og_image_height: "630"
+brand_icon: "/img/pain001.svg"
+csp_script_origins: "https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/"
+csp_frame_origins: "https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/"
+csp_connect_origins: "https://cloudflareinsights.com"
+form_origin: "https://formspree.io"
+storage_prefix: "pain001"
+analytics_script: "/js/pain001-analytics.js"
+analytics_token: "7e7c74d9aa9046ff8d3bf7c56e5a510d"
+events_script: "/js/pain001-events.js"
+mcp_name: "pain001-mcp"
+mcp_url: "/pain001-mcp/"
+lsp_name: "pain001-lsp"
+lsp_url: "/pain001-lsp/"
+mt101_url: "/pain001-loader-mt101/"
+xlsx_url: "/pain001-loader-xlsx/"
+repo_url: "https://github.com/sebastienrousseau/pain001"
+repo_label: "GitHub"
+footer_note: "© 2023–2026 <a href=\"https://sebastienrousseau.com/\" rel=\"external author\">Sebastien Rousseau</a>. Core dual-licensed Apache-2.0 / MIT; companion packages Apache-2.0."
+footer_independence: "Pain001 is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
+footer_origin: "Made in London."
 ---
 
 This page exists so that a security, vendor-risk, or audit reviewer can answer standard due-diligence questions **without emailing anyone**. Every claim links to the artefact that proves it. Where no formal certification exists, the wording is "supports assessment against", never "compliant with".
@@ -109,7 +134,7 @@ This page exists so that a security, vendor-risk, or audit reviewer can answer s
 ## 03. Data and privacy
 
 - **Product data flows**: every component (CLI, library, REST service, MCP server, LSP server) executes on your infrastructure. There is no telemetry, no SaaS callback, no network dependency for generation or validation; a file leaves your infrastructure only when you deliver it, for example with `pain001 upload` to an SFTP server you have trusted. [Privacy position](/privacy/).
-- **Website**: no cookies and no identifiers: every asset is served from this origin, and every script is served from this origin, and the one third-party request is the Cloudflare Web Analytics beacon's cookieless page-view count, which records without an IP address, fingerprint or identifier (see the [privacy page](/privacy/)). The demo page carries no beacon at all. The [browser demo](/try/) reads files locally via the FileReader API; the "Verify it yourself" panel on that page shows how to falsify this with DevTools open.
+- **Website**: no cookies and no identifiers: every asset is served from this origin except the demo page's photograph, which comes from the maintainer's own image host, cloudcdn.pro, and every script is served from this origin, and the one third-party request is the Cloudflare Web Analytics beacon's cookieless page-view count, which records without an IP address, fingerprint or identifier (see the [privacy page](/privacy/)). The demo page carries no beacon at all. The [browser demo](/try/) reads files locally via the FileReader API; the "Verify it yourself" panel on that page shows how to falsify this with DevTools open.
 - **Demo boundary**: the browser demo runs the pain001 library itself inside a Python runtime compiled to WebAssembly, served from this origin and cached by a service worker: records, generated XML and verdicts never leave the page, and after first load the demo works offline, which is the strongest proof no data leaves your machine.
 
 ## 04. Accessibility

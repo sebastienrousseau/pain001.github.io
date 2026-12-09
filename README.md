@@ -38,8 +38,9 @@ integrator or an AI agent into an installed user, and to hand a regulated
 buyer the evidence they need.
 
 Built with the latest [Static Site Generator (ssg)][00] release, **0.0.77**,
-and deployed to GitHub Pages by `ci.yml` from the same run that passed every
-gate; the built tree is never committed. Cloudflare fronts the domain.
+and deployed to Cloudflare Workers static assets by `ci.yml` (through
+`deploy-cloudflare.yml`) from the same run that passed every gate; the
+built tree is never committed.
 
 ---
 
@@ -207,12 +208,12 @@ samples noisy; a real regression fails both.
 | Path | Purpose |
 | :--- | :--- |
 | `_posts/` | Page content (Markdown + front matter), the source of truth. Corpus scenario pages (`corpus-*.md`, `<locale>-corpus-*.md`) and message-spec pages are **generated**; edit the generator, not the page |
-| `_layouts/` | HTML templates and the PRISM design they load (`styles.css`, `main.js`, `theme-init.js` and Pain001's `pain001-prism.css` and `.js`), which ssg fingerprints with integrity hashes. `base` holds the head: the CSP meta, the security metas and the JSON-LD graph are declared once there and inherited by `index`, `page`, `contact` and `try` |
+| `_layouts/` | HTML templates and the PRISM design they load (`styles.css`, `main.js`, `theme-init.js` and the remit theme's `remit-prism.css` and `.js`), which ssg fingerprints with integrity hashes. `base` holds the head: the CSP meta, the security metas and the JSON-LD graph are declared once there and inherited by `index`, `page`, `contact` and `try` |
 | `static/` | Copied verbatim into the output: the demo's ES modules (`js/`), the Pyodide runtime manifest (`pyodide/pain001-runtime.json`; the runtime and wheels it pins are fetched and hash-verified by `scripts/fetch_runtime.py` at build time, never committed), corpus files, schemas and samples (`corpus/`), the service worker, the vendored analytics beacon |
 | `scripts/` | Generators, the post-build passes, translation tables and the validators CI runs |
 | `tests/` | Node tests: demo input handling and the browser engine integration run against the fetched runtime |
-| `site/` | The built site, produced by `build.sh`; ignored by git and uploaded by CI as the Pages artifact |
-| `.github/workflows/` | `ci.yml` (build, every gate, and on `main` the Pages deploy), `release.yml` (signed-tag release: archive, SBOM, attestations), `release-backfill.yml` (completes the release of an existing tag: archive, SBOM, attestations), `regenerate.yml` (library-release regeneration, exports a source patch), `dated-claims.yml` (weekly check of dated regulatory claims), `codeql.yml`, `scorecard.yml`, `dco.yml` |
+| `site/` | The built site, produced by `build.sh`; ignored by git and uploaded by CI for the Workers deploy |
+| `.github/workflows/` | `ci.yml` (build, every gate, then the Workers deploy: a workers.dev preview from `feat/**`, pain001.com from `main`), `deploy-cloudflare.yml` (the deploy, and a wrangler dry run on pull requests), `release.yml` (signed-tag release: archive, SBOM, attestations), `release-backfill.yml` (completes the release of an existing tag: archive, SBOM, attestations), `regenerate.yml` (library-release regeneration, exports a source patch), `dated-claims.yml` (weekly check of dated regulatory claims), `codeql.yml`, `scorecard.yml`, `dco.yml` |
 
 ---
 
@@ -268,10 +269,10 @@ make build     # build the site into site/
 make test      # Python and JavaScript tests with their 100% coverage floors, then the validators
 make lint      # README, release notes, ruff, ESLint, markdownlint, codespell, REUSE
 make verify    # lint, test and the ssg audit: the local gate
-make theme-sync THEME_DIR=<checkout>/themes/pain001  # copy _layouts/ from the theme
+make theme-sync THEME_DIR=<checkout>/themes/remit  # copy _layouts/ from the theme
 ```
 
-`_layouts/` is a copy of `themes/pain001` in
+`_layouts/` is a copy of `themes/remit` in
 [ssg-themes.github.io](https://github.com/sebastienrousseau/ssg-themes.github.io),
 which publishes it as a site theme in the gallery. Change a layout there
 first, then run `make theme-sync` here and bump `THEME_SHA` in
@@ -418,7 +419,7 @@ larger than 2 MB.
 
 **Framing and edge headers.** The Content-Security-Policy is delivered as a
 `<meta http-equiv>` element, where browsers ignore `frame-ancestors`, and
-GitHub Pages cannot set response headers. Cloudflare adds the security
+the zone, not the build, owns response headers. Cloudflare adds the security
 headers at the edge: every response observed on 2026-11-11 carries
 `X-Frame-Options: DENY`, HSTS with preload, `nosniff`, `Referrer-Policy`,
 `Permissions-Policy` and the two cross-origin isolation headers. No response
@@ -426,15 +427,17 @@ carried a `Content-Security-Policy` header that day, so framing is refused
 by `X-Frame-Options` alone. Those rules live in the Cloudflare dashboard, not
 in this repository, so the headers are the thing to check after any change
 there. Also there: Always Use HTTPS; a redirect rule that sends any
-`/index.html` URL to its directory URL with a 301, because GitHub Pages serves
-both with a 200 and Search Console then lists one as an alternative of the
-other; and a cache rule that gives static assets a seven-day browser TTL.
+`/index.html` URL to its directory URL with a 301, so Search Console never
+lists one as an alternative of the other; and a cache rule that gives static assets a seven-day browser TTL.
 HTML is served uncached at the edge (`cf-cache-status: DYNAMIC`) with the
 origin's ten-minute `max-age`, so a deploy is visible within ten minutes.
 The full read-only audit of the zone against the workspace Cloudflare
 standard, with every deviation and its evidence, is
-[docs/cloudflare-audit.md](docs/cloudflare-audit.md). GitHub Pages itself
-redirects slash-less paths to the trailing slash. The site holds no
+[docs/cloudflare-audit.md](docs/cloudflare-audit.md). The Worker
+(`wrangler.jsonc`, `html_handling` `auto-trailing-slash`) sends slash-less
+paths to the trailing slash, and answers a missing path with the site's
+404 page and status 404. Per-site hosting checks are ticked in
+[docs/WEBSITE-RUNBOOK.md](docs/WEBSITE-RUNBOOK.md). The site holds no
 credentials, session state or authenticated actions.
 
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).

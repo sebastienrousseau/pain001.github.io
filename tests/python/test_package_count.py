@@ -8,6 +8,8 @@ is not a package. postbuild_fix.stamp_package_count now derives the
 number from the tiles marked data-package.
 """
 
+import json
+import re
 from pathlib import Path
 
 import pytest
@@ -45,8 +47,21 @@ def test_no_package_tiles_is_an_error():
         pb.stamp_package_count(_home([]))
 
 
+def _home_front_matter() -> dict[str, str]:
+    """The home page's one-line, double-quoted front-matter values."""
+    text = (ROOT / "_posts" / "index.md").read_text(encoding="utf-8")
+    head = text.split("\n---\n", 1)[0]
+    pairs = re.findall(r'^([a-z0-9_]+): ("(?:[^"\\]|\\.)*")$', head, flags=re.MULTILINE)
+    return {key: json.loads(value) for key, value in pairs}
+
+
 def test_the_layout_marks_exactly_the_published_packages():
+    """The theme layout names its tiles from the home page's front matter
+    (package_name, mcp_name, ...; the SDK tile is sdk_tile), so the layout
+    is rendered with those values before the tiles are read."""
+    values = _home_front_matter()
     layout = (ROOT / "_layouts" / "index.html").read_text(encoding="utf-8")
+    layout = re.sub(r"\{\{!?([a-z0-9_]+)\}\}", lambda m: values.get(m.group(1), m.group(0)), layout)
     names = [n for tile in pb._PACKAGE_TILE_RE.findall(layout) for n in tile.split()]
     assert sorted(names) == [
         "pain001",

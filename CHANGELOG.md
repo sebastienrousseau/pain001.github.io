@@ -6,6 +6,46 @@ All notable changes to this website are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The layouts come from the renamed, brand-free `remit` theme
+  (formerly `pain001`) in ssg-themes.github.io. The product copy the
+  old layouts printed now lives in each page's front matter, and the
+  comparison page's sections are its page body, so the pages read as
+  before. `pain001-prism.*` is `remit-prism.*`; `<body>` carries
+  `data-storage-prefix="pain001"`, so saved pages keep their
+  `pain001:bookmarks` key. The SPDX copyright gate skips `_layouts/`,
+  the theme copy, whose files carry only a licence line.
+- The build leaves ssg's `.meta/` front-matter sidecars and plugin cache
+  out of `site/`; nothing reads them, and the host never served them.
+- pain001.com is served by Cloudflare Workers static assets instead of
+  GitHub Pages. `wrangler.jsonc` defines the `pain001-preview` Worker on
+  workers.dev and, under `env.production`, the `pain001` Worker on the
+  route `pain001.com/*`; a missing path answers with the site's 404 page
+  and status 404 (`worker/notFound.js` covers `/404`). `ci.yml` uploads
+  the gated `site/` tree and calls the new `deploy-cloudflare.yml`, which
+  deploys the preview from `feat/**` pushes and production from `main`,
+  and runs a wrangler dry run on pull requests. The build no longer
+  writes `CNAME` or `.nojekyll`.
+- Every workflow installs ssg 0.0.77 from its release archive, checked
+  against the published SHA-256, instead of compiling it with cargo;
+  `mise.toml` pins the same version for local builds.
+- The privacy page names Cloudflare as the host; `docs/WEBSITE-RUNBOOK.md`
+  records the hosting checks with their evidence.
+
+### Fixed
+
+- Every self-hosted face (Inter, JetBrains Mono) loads with
+  `font-display: optional` instead of `swap`. A face that arrived after
+  first paint re-set the text in it: code blocks re-wrapped and headings
+  and the nav moved, which Lighthouse counted as layout shift. Inter's
+  preloaded latin subset is used when it is ready by first paint; a late
+  face is not swapped in. `THEME_SHA` moves to the theme commit with the
+  same change (`1511868`).
+- `THEME_SHA` moves to `8fd6c6b`, where the theme wraps the bookmark key
+  in `remit-prism.js` as prettier does, so the code-style review stops
+  flagging the copy in `_layouts/` on every push.
+
 ## [0.0.96] - 2026-12-08
 
 ### Changed

@@ -7,9 +7,10 @@ name: CI
 #      performance, feeds, AI discovery, ...) — failing on warnings.
 #   2. WAVE's documented rules plus axe AAA on every built page, light and
 #      dark, and axe in system, light and dark modes on 13 key pages.
-# The site is built in-job and, on main, deployed to GitHub Pages from
-# the same run as an artifact, so nothing reaches production that did not
-# pass every gate, and the built tree is never committed.
+# The site is built in-job and deployed from the same run as an artifact
+# (deploy-cloudflare.yml: a workers.dev preview from feat/** pushes,
+# pain001.com from main), so nothing reaches production that did not pass
+# every gate, and the built tree is never committed.
 
 on:
   push:
@@ -29,10 +30,13 @@ permissions:
 
 env:
   # The latest ssg release; move it forward on every ssg release (and the
-  # same key in release.yml, release-backfill.yml and regenerate.yml).
-  # The cache key and the install step both read it, so a bump can never
-  # update one and leave the other behind.
+  # same key in release.yml, release-backfill.yml and regenerate.yml,
+  # with mise.toml). The install step downloads that release's static
+  # binary and checks it against SSG_SHA256, so move both together.
   SSG_VERSION: 0.0.77
+  # SHA-256 of ssg-v0.0.77-x86_64-unknown-linux-musl.tar.gz, as published
+  # with the release; the install stops if the download differs.
+  SSG_SHA256: "4e2633b0eb55bdfeac9f585e1b1f32a8f5d4b12fcf6eaaa36593982db5a55452"
 
 jobs:
   build-and-audit:
@@ -49,25 +53,20 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
-
       - name: Cache the demo runtime (fetched and hash-verified by build.sh)
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/pain001-runtime
           key: pain001-runtime-${{ hashFiles('static/pyodide/pain001-runtime.json') }}
 
-      - name: Cache ssg binary
-        id: cache-ssg
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cargo/bin/ssg
-          key: ssg-${{ env.SSG_VERSION }}-${{ runner.os }}
-
       - name: Install ssg
-        if: steps.cache-ssg.outputs.cache-hit != 'true'
-        run: cargo install ssg --locked --version "$SSG_VERSION"
+        run: |
+          archive="ssg-v${SSG_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+          curl -fsSLo "$archive" "https://github.com/sebastienrousseau/static-site-generator/releases/download/v${SSG_VERSION}/${archive}"
+          echo "${SSG_SHA256}  ${archive}" | sha256sum -c -
+          mkdir -p "$HOME/.local/bin" && tar -xzf "$archive" -C "$HOME/.local/bin" ssg
+          rm -f "$archive"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Set up Node (build samples, tests, audits)
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -206,21 +205,24 @@ jobs:
         run: node scripts/audit_site.mjs
 
       # The upload drops dot-paths unless told otherwise, which is why
-      # /.well-known/security.txt 404'd in production. Include them, after
-      # removing the generator's build-only dotfiles so they are not
+      # /.well-known/security.txt once 404'd in production. Include them,
+      # after removing the generator's build-only dotfiles so they are not
       # published with it.
       - name: Prune build-only dotfiles
-        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request'
         run: |
           rm -rf site/.meta site/.ssg-plugin-cache.json
           find site -name .DS_Store -delete
 
-      - name: Upload the built site as the Pages artifact
-        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - name: Upload the built site for the deploy job
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
+          name: site
           path: site
           include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
 
   repository-quality:
     name: Repository quality
@@ -335,7 +337,7 @@ jobs:
           RESULT: ${{ needs.node-matrix.result }}
         run: test "$RESULT" = success
 
-  # The layouts come from themes/pain001 in ssg-themes.github.io. Check
+  # The layouts come from themes/remit in ssg-themes.github.io. Check
   # the theme out at a pinned commit and fail when the committed _layouts/
   # differ from it, so a layout change made here without the theme change
   # (or the reverse) is caught in review. Bump THEME_SHA in the same pull
@@ -345,7 +347,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
-      THEME_SHA: "cabd9fff1607482f9c78f946729587eb7c384fe9"
+      THEME_SHA: "8fd6c6bd34c0f03d5cde455d045b163805ec983f"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -361,9 +363,9 @@ jobs:
 
       - name: Diff _layouts/ against the theme
         run: |
-          make theme-sync THEME_DIR=.theme/themes/pain001
+          make theme-sync THEME_DIR=.theme/themes/remit
           if ! git diff --exit-code -- _layouts || [ -n "$(git status --porcelain -- _layouts)" ]; then
-            echo "::error::_layouts/ differs from themes/pain001 at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
+            echo "::error::_layouts/ differs from themes/remit at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
             exit 1
           fi
 
@@ -377,29 +379,22 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
 
-  # A manual run on main (workflow_dispatch) or the weekly schedule builds,
-  # audits and deploys
-  # too: when GitHub's 2026-11-09 Actions outage dropped the deploy job
-  # from the push run, that run could not be retried and nothing else
-  # could redeploy main without a new commit.
+  # A push to a feat/** branch deploys the workers.dev preview; a push,
+  # manual run (workflow_dispatch) or the weekly schedule on main deploys
+  # pain001.com. The manual run exists because when GitHub's 2026-11-09
+  # Actions outage dropped the deploy job from the push run, that run
+  # could not be retried and nothing else could redeploy main without a
+  # new commit.
   deploy:
-    name: Deploy to GitHub Pages
-    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.ref == 'refs/heads/main'
+    name: Deploy to Cloudflare
+    if: github.event_name != 'pull_request'
     needs: build-and-audit
-    runs-on: ubuntu-24.04
     permissions:
-      pages: write
-      id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      contents: read
+    uses: ./.github/workflows/deploy-cloudflare.yml
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
   # IndexNow: tell Bing, Yandex, Seznam, Naver and the other participating
   # engines that the site changed. No account or secret is involved: the
