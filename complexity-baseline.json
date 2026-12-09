@@ -68,8 +68,8 @@
     "lines": 113
   },
   "scripts/import_photos.py::main": {
-    "cognitive": 23,
-    "cyclomatic": 18
+    "cognitive": 21,
+    "cyclomatic": 17
   },
   "scripts/postbuild_fix.py": {
     "file_lines": 2572

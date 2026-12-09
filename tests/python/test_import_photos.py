@@ -241,3 +241,36 @@ def test_main_refuses_what_the_site_may_not_ship(env, capsys, home, pages, sizes
     assert photos.main() == 1
     assert capsys.readouterr().err == message + "\n"
     assert photos.NOTICES.read_text(encoding="utf-8").count("\nold\n") == 1
+
+
+def test_band_path_links_a_cdn_band_on_cloudcdn(monkeypatch):
+    monkeypatch.setattr(photos, "CDN_BAND_STEMS", frozenset({U3}))
+    assert photos.band_path(U3) == f"https://cloudcdn.pro/pain001/v1/images/{U3}"
+    assert photos.band_path(P1) == f"/img/photos/band/pexels/{P1}"
+
+
+def test_main_writes_no_local_copy_of_a_cdn_band(env, capsys, monkeypatch):
+    """A band served from cloudcdn.pro needs no source file here, is still
+    credited, and its old local copies are removed as stale."""
+    monkeypatch.setattr(photos, "CDN_BAND_STEMS", frozenset({U3}))
+    env.setup({}, {"try": U3}, {})
+    old = env.out / "band" / "unsplash" / f"{U3}-960.avif"
+    old.parent.mkdir(parents=True, exist_ok=True)
+    old.write_bytes(b"")
+    assert photos.main() == 0
+    assert not [p for p in env.out.rglob("*") if p.is_file()]
+    assert f"removed static/img/photos/band/unsplash/{U3}-960.avif\n" in capsys.readouterr().out
+    assert "| /try/ | Christoph Duschl |" in photos.NOTICES.read_text(encoding="utf-8")
+
+
+def test_the_try_band_is_served_from_cloudcdn():
+    pages = json.loads(photos.MAP.read_text(encoding="utf-8"))["pages"]
+    assert photos.band_path(pages["try"]).startswith("https://cloudcdn.pro/pain001/v1/images/")
+
+
+def test_insert_preload_goes_after_the_viewport_meta():
+    head = '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>'
+    assert photos.insert_preload(head, "<link>") == (
+        '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width">\n<link><title>')
+    assert photos.insert_preload("<head><title>", "<link>") == "<head>\n<link><title>"
+    assert photos.insert_preload("<p>", "<link>") == "<p>"
