@@ -33,6 +33,16 @@ All notable changes to this website are documented here. The format follows
 - The privacy page names Cloudflare as the host; `docs/WEBSITE-RUNBOOK.md`
   records the hosting checks with their evidence.
 
+### Fixed
+
+- Every self-hosted face (Inter, JetBrains Mono) loads with
+  `font-display: optional` instead of `swap`. A face that arrived after
+  first paint re-set the text in it: code blocks re-wrapped and headings
+  and the nav moved, which Lighthouse counted as layout shift. Inter's
+  preloaded latin subset is used when it is ready by first paint; a late
+  face is not swapped in. `THEME_SHA` moves to the theme commit with the
+  same change (`1511868`).
+
 ## [0.0.96] - 2026-12-08
 
 ### Changed
