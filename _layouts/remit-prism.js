@@ -156,7 +156,9 @@
     var bookmark = document.getElementById("bookmark-page");
     if (!bookmark) return;
 
-    var key = (document.body.getAttribute("data-storage-prefix") || "prism") + ":bookmarks";
+    var key =
+      (document.body.getAttribute("data-storage-prefix") || "prism") +
+      ":bookmarks";
     var saved = [];
     try { saved = JSON.parse(localStorage.getItem(key) || "[]"); } catch { /* Storage unavailable: nothing is saved. */ }
 

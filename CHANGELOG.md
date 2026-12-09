@@ -42,6 +42,9 @@ All notable changes to this website are documented here. The format follows
   preloaded latin subset is used when it is ready by first paint; a late
   face is not swapped in. `THEME_SHA` moves to the theme commit with the
   same change (`1511868`).
+- `THEME_SHA` moves to `8fd6c6b`, where the theme wraps the bookmark key
+  in `remit-prism.js` as prettier does, so the code-style review stops
+  flagging the copy in `_layouts/` on every push.
 
 ## [0.0.96] - 2026-12-08
 
