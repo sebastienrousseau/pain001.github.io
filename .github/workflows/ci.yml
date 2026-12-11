@@ -145,7 +145,7 @@ jobs:
       - name: Search titles (65) and descriptions (50 to 160) on indexable pages
         run: python3 scripts/validate_seo_meta.py site
 
-      - name: Link integrity (internal links, anchors, locale consistency)
+      - name: Link-check built site (internal links, anchors, locale consistency)
         run: python3 scripts/validate_links.py site
 
       - name: Suite version currency (no page cites an older pain001)
@@ -159,6 +159,16 @@ jobs:
 
       - name: Indexed pages never lead into an unindexed locale (decision D4)
         run: python3 scripts/validate_locale_index.py site
+
+      - name: Author copyright link on every built page (AGENTS.md 7.1.2)
+        run: python3 scripts/author_copyright.py --check site
+
+      - name: Smoke-test GNUmakefile staged install
+        run: |
+          make -f GNUmakefile DESTDIR="$RUNNER_TEMP/stage" PREFIX=/usr/local install
+          test -f "$RUNNER_TEMP/stage/usr/local/share/pain001-site/index.html"
+          make -f GNUmakefile DESTDIR="$RUNNER_TEMP/stage" PREFIX=/usr/local uninstall
+          test ! -d "$RUNNER_TEMP/stage/usr/local/share/pain001-site"
 
       - name: Documentation snippets reference real API
         run: |
@@ -254,7 +264,7 @@ jobs:
           codespell
 
       - name: Python coding standard (ruff, see ruff.toml)
-        run: ruff check scripts tests
+        run: ruff check scripts tests fuzz
 
       - name: JavaScript coding standard (ESLint, see eslint.config.mjs)
         run: npm run lint
@@ -264,6 +274,28 @@ jobs:
 
       - name: README conforms to the workspace template
         run: python3 scripts/validate_readme.py
+
+      - name: Linkcheck repository Markdown documentation
+        run: python3 scripts/validate_markdown_links.py
+
+      - name: Verify README install snippet and toolchain pins
+        run: |
+          grep -qF "cargo install ssg --locked --version ${SSG_VERSION}" README.md
+          grep -qF "\"cargo:ssg\" = \"${SSG_VERSION}\"" mise.toml
+          grep -qF "cargo install ssg --locked --version ${SSG_VERSION}" .devcontainer/devcontainer.json
+
+      - name: Third-party dependency baseline (npm and pip)
+        run: python3 scripts/check_dependency_baseline.py
+
+      - name: Fuzz and regression corpus replay
+        run: |
+          python3 fuzz/replay_corpus.py
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/try-demo.property.test.js
+
+      - name: Validate devcontainer specification and base container build
+        run: |
+          image="$(python3 -c 'import json; d = json.load(open(".devcontainer/devcontainer.json")); assert "postCreateCommand" in d; print(d["image"])')"
+          printf 'FROM %s\nRUN rustc --version\n' "$image" | docker build --quiet -t pain001-devcontainer-smoke -
 
       - name: Release Highlights are in the release-page format
         run: python3 scripts/release_notes.py --check

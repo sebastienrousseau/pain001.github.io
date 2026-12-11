@@ -18,7 +18,7 @@
     {
       "id": "pypi_downloads_month",
       "claim": "pain001 downloads from PyPI in the last month",
-      "value": 11913,
+      "value": 9534,
       "format": "count",
       "source": "live",
       "pages": [

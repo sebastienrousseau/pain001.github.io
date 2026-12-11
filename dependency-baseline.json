@@ -1,0 +1,12 @@
+{
+  "lockfiles": {
+    "package-lock.json": 203,
+    "requirements/lint.txt": 13,
+    "requirements/regenerate.txt": 17,
+    "requirements/seo.txt": 11,
+    "requirements/snippets.txt": 18,
+    "requirements/test.txt": 13,
+    "tools/a11y/package-lock.json": 29
+  },
+  "total": 304
+}

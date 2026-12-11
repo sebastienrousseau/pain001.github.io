@@ -32,6 +32,24 @@ All notable changes to this website are documented here. The format follows
   `mise.toml` pins the same version for local builds.
 - The privacy page names Cloudflare as the host; `docs/WEBSITE-RUNBOOK.md`
   records the hosting checks with their evidence.
+- Align the repository to Tier L3 of the workspace compliance standard
+  (`.compliance.yml` `tier: L3`): add `GNUmakefile` staged `DESTDIR` and
+  `PREFIX` site installation, `docs/MIGRATION.md`, ADR 0004 for Cloudflare
+  Workers static assets, `dependency-baseline.json` (`scripts/check_dependency_baseline.py`),
+  Markdown link checking (`scripts/validate_markdown_links.py`), `fuzz/`
+  regression corpus replay (`fuzz/replay_corpus.py`), `.github/pull_request_template.md`,
+  and CI checks for the README install snippet and `.devcontainer` base build.
+- Rename the local Python test virtualenv from `.venv-test/` to `.venv/` in
+  `Makefile`, `.gitignore`, `eslint.config.mjs`, and `DEVELOPMENT.md`.
+- Serve the `README.md` logo and `.github/demo.gif` visual demo (`make demo`,
+  `scripts/render_demo.sh`) from `cloudcdn.pro`, state the minimum toolchain
+  policy and static binary/Repology non-applicability explicitly, and link the
+  suite implementation plan.
+- Enforce the canonical `© 2026` `<a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>`
+  attribution link across every built page footer (`scripts/author_copyright.py`),
+  raise taxonomy page descriptions into 120 to 124 characters, tighten
+  `/for-banks/` and Greek/Spanish FAQ titles to 60 characters or fewer, and
+  deduplicate the Malay `/ms/solutions/` page title.
 
 ### Fixed
 

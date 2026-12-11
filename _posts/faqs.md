@@ -8,7 +8,7 @@ cdn: "https://pain001.com"
 changefreq: weekly
 charset: utf-8
 cname: pain001.com
-copyright: "© 2023 - 2026 Sebastien Rousseau. Dual Apache-2.0 / MIT."
+copyright: "© 2026 Sebastien Rousseau. Dual Apache-2.0 / MIT."
 date: "2026-07-26T08:00:00+00:00"
 description: "Why banks reject payment files, pain.001 vs pain.008, the structured-address requirement, large batches, security and audit reproducibility, answered plainly."
 download: "https://pypi.org/project/pain001/"
@@ -107,7 +107,7 @@ mt101_url: "/pain001-loader-mt101/"
 xlsx_url: "/pain001-loader-xlsx/"
 repo_url: "https://github.com/sebastienrousseau/pain001"
 repo_label: "GitHub"
-footer_note: "© 2023–2026 <a href=\"https://sebastienrousseau.com/\" rel=\"external author\">Sebastien Rousseau</a>. Core dual-licensed Apache-2.0 / MIT; companion packages Apache-2.0."
+footer_note: "© 2026 <a href=\"https://sebastienrousseau.com/\" rel=\"author\">Sebastien Rousseau</a>. Core dual-licensed Apache-2.0 / MIT; companion packages Apache-2.0."
 footer_independence: "Pain001 is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
 footer_origin: "Made in London."
 ---

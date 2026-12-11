@@ -39,7 +39,7 @@ first, run `make theme-sync`, and bump `THEME_SHA` in the same pull request.
 | --- | --- | --- | --- |
 | Shipped JavaScript (`static/js/`, less the vendored beacon, `_layouts/*.js` and `static/sw.js`) | `tests/*.test.js`, `tests/*.test.mjs`, helpers in `tests/helpers/` | `npm run coverage` (Node's test runner, jsdom, fast-check) | 100% of lines, branches and functions |
 | Browser engine against the fetched runtime | `tests/engine.integration.mjs` | `node tests/engine.integration.mjs` | not measured: an integration check |
-| Build, validation and release scripts (`scripts/*.py`) | `tests/python/` | `make pytest` (pytest and pytest-cov in `.venv-test/`, from the hash-pinned `requirements/test.txt`) | 100% of lines and branches, set in `.coveragerc` |
+| Build, validation and release scripts (`scripts/*.py`) | `tests/python/` | `make pytest` (pytest and pytest-cov in `.venv/`, from the hash-pinned `requirements/test.txt`) | 100% of lines and branches, set in `.coveragerc` |
 | Events Worker | `workers/events/test/` | `npm run coverage` in `workers/events` | 100% of lines, branches and functions |
 
 Both floors fail the build below 100%. The Python floor excludes only the
@@ -85,7 +85,7 @@ cyclomatic 10 (radon), cognitive 15 (complexipy), Halstead difficulty 30
 was added is recorded in `complexity-baseline.json` with the value it had.
 The gate fails on a new offender, on a baselined one that got worse, and
 on a stale entry: after improving an offender, run
-`.venv-test/bin/python scripts/check_complexity.py --update` and commit the
+`.venv/bin/python scripts/check_complexity.py --update` and commit the
 smaller baseline with the change. Never regenerate it to absorb a
 regression.
 

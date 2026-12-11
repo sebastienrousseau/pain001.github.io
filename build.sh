@@ -73,6 +73,9 @@ python3 scripts/breadcrumb_ld.py Pain001
 # to serve as a search description. See the script.
 python3 scripts/tag_descriptions.py Pain001
 
+# AGENTS.md section 7.1.2: canonical © 2026 author link in every page footer.
+python3 scripts/author_copyright.py Pain001
+
 # Static assets that mirror the site root: the self-hosted WASM engine
 # for /try/ (Pyodide + xmlschema + official XSD, same-origin so the CSP
 # needs no third-party carve-outs), the demo's ES module (/js/), and the

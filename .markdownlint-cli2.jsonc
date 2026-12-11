@@ -2,6 +2,7 @@
   "globs": [
     "*.md",
     "docs/**/*.md",
+    "fuzz/**/*.md",
     ".github/**/*.md",
     "!.git/**",
     "!docs/releases/generated/**"

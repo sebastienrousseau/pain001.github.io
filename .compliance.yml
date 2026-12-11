@@ -1,10 +1,7 @@
 # SPDX-FileCopyrightText: 2023-2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 # Workspace compliance declaration (AGENTS.md section 5.1).
-#
-# L2 is also the default for Public/, but the standard asks for the target to
-# be explicit rather than inferred, and criticality is never inferred at all.
-tier: L2
+tier: L3
 criticality: standard
 owner: sebastienrousseau
 
@@ -13,15 +10,25 @@ owner: sebastienrousseau
 # asks for the same treatment of README sections that do not apply.
 not_applicable:
   C3.L2: >-
-    Shell completion generation. This repository publishes a website; it ships
-    no command-line binary for a shell to complete. The Makefile half of the
-    requirement is met.
+    Shell completion generation. This repository publishes a website and a
+    private dev-tooling package.json; it ships no command-line binary for a
+    shell to complete. The Makefile half of the requirement is met.
+  C3.L3: >-
+    CLI manpage generation. No command-line binary is shipped. The GNUmakefile
+    staged DESTDIR/PREFIX install contract is implemented and exercised in CI.
   C5.L2: >-
     Container image and Repology tracking. The deliverable is a static site
-    served by Cloudflare Workers static assets, not a package a distribution would track or a
-    service an operator would run in a container.
+    served by Cloudflare Workers static assets, not a package a distribution
+    would track or a service an operator would run in a container.
+  C5.L3: >-
+    Distribution package generators (deb, rpm, brew, nix). No installable
+    program is shipped; release archive reproducibility is verified twice from
+    clean trees in release.yml.
   C6.L2: >-
-    OS/toolchain test matrix and API documentation build. The build is a
-    single deterministic generator run pinned to one SSG version, and the
-    repository exposes no public API to document. Coverage is asserted
-    instead by the gates in ci.yml, which exercise the built site directly.
+    Public library API documentation build. package.json is private dev tooling
+    with no exported API surface; Node 22/24 matrix and 100% Python/JS coverage
+    floors are enforced in ci.yml.
+  C6.L3: >-
+    Public API-breakage check and Cargo feature powersets. No public library
+    API or Cargo feature flags exist; property fuzzing and committed regression
+    corpus replay are enforced on every push.
