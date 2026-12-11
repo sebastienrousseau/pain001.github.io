@@ -8,8 +8,8 @@ cdn: "https://pain001.com"
 changefreq: "monthly"
 charset: utf-8
 cname: pain001.com
-copyright: "© 2023 - 2026 Sebastien Rousseau. Dual Apache-2.0 / MIT."
-date: "2026-12-08T08:00:00+00:00"
+copyright: "© 2026 Sebastien Rousseau. Dual Apache-2.0 / MIT."
+date: "2026-12-11T08:00:00+00:00"
 description: "Download ISO 20022 pain.001 and pain.008 sample files per country and rail, each with its provenance record, plus schema coverage files for every edition."
 download: "https://pypi.org/project/pain001/"
 format-detection: telephone=no
@@ -49,11 +49,11 @@ generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "Download ISO 20022 pain.001 and pain.008 sample files per country and rail, each with its provenance record, plus schema coverage files for every edition."
 item_guid: "https://pain001.com/example-corpus/"
 item_link: "https://pain001.com/example-corpus/"
-item_pub_date: "Tue, 08 Dec 2026 08:00:00 +0000"
+item_pub_date: "Fri, 11 Dec 2026 08:00:00 +0000"
 item_title: "ISO 20022 example files: pain.001 and pain.008 samples by country"
-last_build_date: "Tue, 08 Dec 2026 08:00:00 +0000"
+last_build_date: "Fri, 11 Dec 2026 08:00:00 +0000"
 managing_editor: "contact@pain001.com (Sebastien Rousseau)"
-pub_date: "Tue, 08 Dec 2026 08:00:00 +0000"
+pub_date: "Fri, 11 Dec 2026 08:00:00 +0000"
 ttl: 60
 type: website
 webmaster: contact@pain001.com
@@ -85,7 +85,6 @@ eyebrow: "Example corpus"
 excerpt: "Download ISO 20022 pain.001 and pain.008 sample files per country and rail, each with its provenance record, plus schema coverage files for every edition."
 last_reviewed: "2026-11-07"
 
-
 brand_name: "Pain001"
 brand_url: "https://pain001.com/"
 og_image: "https://pain001.com/og/pain001-card.jpg"
@@ -108,9 +107,10 @@ mt101_url: "/pain001-loader-mt101/"
 xlsx_url: "/pain001-loader-xlsx/"
 repo_url: "https://github.com/sebastienrousseau/pain001"
 repo_label: "GitHub"
-footer_note: "© 2023–2026 <a href=\"https://sebastienrousseau.com/\" rel=\"external author\">Sebastien Rousseau</a>. Core dual-licensed Apache-2.0 / MIT; companion packages Apache-2.0."
+footer_note: "© 2026 <a href=\"https://sebastienrousseau.com/\" rel=\"author\">Sebastien Rousseau</a>. Core dual-licensed Apache-2.0 / MIT; companion packages Apache-2.0."
 footer_independence: "Pain001 is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
 footer_origin: "Made in London."
+
 ---
 
 If you are connecting a system to a bank, writing a parser, or testing a mapping, you need sample ISO 20022 files that are correct for your country and your rail. The ones passed around are usually old, hand-edited, or from somewhere else. This page gives you files built from the public rulebooks, with a record of where each one comes from.
@@ -133,10 +133,10 @@ Identifiers are synthetic: IBANs, BICs, LEIs and account numbers pass their chec
 
 | Bundle | Contents | Size |
 | :--- | :--- | ---: |
-| [Complete corpus](/corpus/pain001-example-corpus-0.0.96.zip) | 84 payment files with their provenance records, and 131 schema coverage files across 13 editions | 313 KB |
+| [Complete corpus](/corpus/pain001-example-corpus-0.0.97.zip) | 84 payment files with their provenance records, and 131 schema coverage files across 13 editions | 313 KB |
 | Coverage files per edition | one zip each, listed on the [coverage page](/example-corpus-coverage/) | 9 to 12 KB |
 
-Everything here is generated from pain001 0.0.96's own corpus, which also ships inside the Python package (`pain001.corpus`) and in the [repository](https://github.com/sebastienrousseau/pain001/tree/main/pain001/corpus/data).
+Everything here is generated from pain001 0.0.97's own corpus, which also ships inside the Python package (`pain001.corpus`) and in the [repository](https://github.com/sebastienrousseau/pain001/tree/main/pain001/corpus/data).
 
 ## One scenario, end to end
 

@@ -20,7 +20,7 @@ def test_the_ssg_sentence_is_replaced_in_every_meta():
     assert 'content="1 pain001.com page tagged pain.001: guides, references and example files' in out
     assert 'content="393 pain001.com pages tagged SEPA: guides, references and example files' in out
     assert "page(s) under" not in out
-    assert all(50 <= len(d) <= 160 for d in re.findall(r'content="([^"]*)"', out))
+    assert all(110 <= len(d) <= 160 for d in re.findall(r'content="([^"]*)"', out))
     assert td.rewrite(out) == out
 
 

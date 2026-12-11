@@ -25,7 +25,7 @@ def describe(match: re.Match) -> str:
     count, term = match.group(1), match.group(2)
     noun = "page" if count == "1" else "pages"
     return (f'content="{count} pain001.com {noun} tagged {term}: guides, references and '
-            f'example files for ISO 20022 payment initiation."')
+            f'example files for ISO 20022 payment initiation and validation."')
 
 
 def rewrite(html: str) -> str:

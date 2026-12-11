@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2023-2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-.PHONY: all build test pytest complexity audit lint deps verify check serve theme-sync clean
+.PHONY: all build test pytest complexity audit lint deps verify check serve theme-sync demo fuzz clean
 
 all: verify
 
@@ -30,17 +30,18 @@ test: build pytest
 	python3 scripts/validate_no_commercial.py
 	python3 scripts/validate_claims.py
 	python3 scripts/validate_locale_index.py
+	python3 scripts/author_copyright.py --check site
 
 # Regression tests for the build and release scripts. They run in their own
 # virtualenv, built once from the hash-pinned requirements/test.txt.
-.venv-test/.installed: requirements/test.txt
-	python3 -m venv .venv-test
-	.venv-test/bin/python -m pip install --quiet --require-hashes -r requirements/test.txt
+.venv/.installed: requirements/test.txt
+	python3 -m venv .venv
+	.venv/bin/python -m pip install --quiet --require-hashes -r requirements/test.txt
 	touch $@
 
 # Fails below 100% line and branch coverage of scripts/ (see .coveragerc).
-pytest: .venv-test/.installed
-	.venv-test/bin/python -m pytest tests/python -q -p no:cacheprovider --cov=scripts --cov-report=term
+pytest: .venv/.installed
+	.venv/bin/python -m pytest tests/python -q -p no:cacheprovider --cov=scripts --cov-report=term
 
 audit: build
 	ssg audit -f ssg.toml -o site --severity warn --fail-on warn
@@ -48,8 +49,10 @@ audit: build
 lint:
 	./scripts/verify_release_version.sh
 	python3 scripts/validate_readme.py
+	python3 scripts/validate_markdown_links.py
+	python3 scripts/check_dependency_baseline.py
 	python3 scripts/release_notes.py --check
-	ruff check scripts tests
+	ruff check scripts tests fuzz
 	npm run lint
 	npx --no-install markdownlint-cli2
 	codespell
@@ -63,16 +66,23 @@ deps:
 # Per-function ceilings (cyclomatic 10, cognitive 15, Halstead 30, 60
 # lines; 500 lines per file) against complexity-baseline.json, which may
 # only shrink. See scripts/check_complexity.py.
-complexity: .venv-test/.installed
-	.venv-test/bin/python scripts/check_complexity.py
+complexity: .venv/.installed
+	.venv/bin/python scripts/check_complexity.py
 
-verify: lint complexity test audit
+fuzz:
+	python3 fuzz/replay_corpus.py
+	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/try-demo.property.test.js
+
+verify: lint complexity fuzz test audit
 
 # The workspace name for the full local gate.
 check: verify
 
 serve: build
 	cd site && python3 -m http.server 8099 --bind 127.0.0.1
+
+demo:
+	./scripts/render_demo.sh
 
 # The layouts come from themes/remit in ssg-themes.github.io. Copy them
 # over _layouts/ and show what changed; CI runs the same target against

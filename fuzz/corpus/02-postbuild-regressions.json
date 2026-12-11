@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {
+      "name": "legacy-external-author-rel",
+      "kind": "copyright",
+      "html": "<html><body><footer class=\"site-footer\"><p class=\"footer-note\">© 2023-2026 <a href=\"https://sebastienrousseau.com/\" rel=\"external author\">Sebastien Rousseau</a>.</p></footer></body></html>",
+      "expect_contains": "© 2026 <a href=\"https://sebastienrousseau.com/\" rel=\"author\">Sebastien Rousseau</a>"
+    },
+    {
+      "name": "taxonomy-footer-without-note",
+      "kind": "copyright",
+      "html": "<html><body><footer><p class=\"footer-credit\">Made in London.</p></footer></body></html>",
+      "expect_contains": "© 2026 <a href=\"https://sebastienrousseau.com/\" rel=\"author\">Sebastien Rousseau</a>"
+    },
+    {
+      "name": "tag-description-expansion-idempotent",
+      "kind": "tag_description",
+      "html": "<head><meta name=\"description\" content=\"42 page(s) under Tags: ISO 20022.\"><meta property=\"og:description\" content=\"1 page(s) under Tags: SEPA.\"></head>",
+      "expect_contains": "for ISO 20022 payment initiation and validation."
+    }
+  ]
+}

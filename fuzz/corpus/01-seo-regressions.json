@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "name": "valid-indexable-page",
+      "kind": "seo",
+      "rel": "why/index.html",
+      "html": "<!doctype html><html lang=\"en\"><head><title>Why Pain001: Deterministic ISO 20022 Validation</title><meta name=\"description\" content=\"Why payment files are rejected by banks, how deterministic local XSD and rulebook checks stop defects early, and what evidence auditors receive.\"><link rel=\"alternate\" hreflang=\"en\" href=\"https://pain001.com/why/\"><link rel=\"alternate\" hreflang=\"fr\" href=\"https://pain001.com/fr/why/\"></head><body><h1>Why</h1></body></html>",
+      "expect_problems": 0
+    },
+    {
+      "name": "regression-duplicate-hreflang-en",
+      "kind": "seo",
+      "rel": "fr/why/index.html",
+      "html": "<html><head><title>Why Pain001 (French Alternate Duplicate)</title><meta name=\"description\" content=\"Why banks reject payment files and how Pain001 checks every ISO 20022 message locally against the official schema before submission.\"><link rel=\"alternate\" hreflang=\"en\" href=\"https://pain001.com/fr/why/\"><link rel=\"alternate\" hreflang=\"en\" href=\"https://pain001.com/why/\"></head></html>",
+      "expect_problems": 1
+    },
+    {
+      "name": "regression-oversized-title-and-short-description",
+      "kind": "seo",
+      "rel": "bad/index.html",
+      "html": "<html><head><title>This Title Exceeds Sixty Five Characters After Entity Decoding &amp; More Text Here</title><meta name=\"description\" content=\"Too short.\"></head></html>",
+      "expect_problems": 2
+    },
+    {
+      "name": "noindex-and-malformed-unclosed-head",
+      "kind": "seo",
+      "rel": "404.html",
+      "html": "<html><head><meta name=\"robots\" content=\"noindex, follow\"><title>404",
+      "expect_problems": 0
+    }
+  ]
+}

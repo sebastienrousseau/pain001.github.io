@@ -30,7 +30,7 @@ node_modules
 dist/
 
 # Local virtualenv for `make pytest`, built from requirements/test.txt.
-.venv-test/
+.venv/
 
 # Local agent worktrees
 .claude/

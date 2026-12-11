@@ -5,7 +5,7 @@
 
 Domain: pain001.com · Repository: sebastienrousseau/pain001.github.io ·
 Worker: pain001
-Last verified: 2026-12-08
+Last verified: 2026-12-11
 
 Part 2 of `WEBSITE-STANDARD.md`, filled in for this site. Output
 directory: `site/` (built by `./build.sh`, never committed). Contact:
@@ -83,7 +83,10 @@ Zone items marked "Pending: owner zone script" wait for
   CI installs the release archive checked against `SSG_SHA256`)
 - [x] Post-build script idempotent; drops unpublished outputs
   (`build.sh` passes; `CNAME`, `.nojekyll`, `.meta` and the plugin cache
-  are not published: preview `/CNAME` and `/.nojekyll` 404)
+  are not published: preview `/CNAME` and `/.nojekyll` 404;
+  `scripts/author_copyright.py --check site` verifies the canonical
+  `© 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>`
+  attribution link across every built HTML page)
 - [x] No development host in the output (the only `127.0.0.1` text is
   documentation of `pain001 serve`'s default bind address)
 
@@ -92,8 +95,11 @@ Zone items marked "Pending: owner zone script" wait for
 - [x] Canonical, og:url, hreflang, sitemap and links use /x/
   (`validate_sitemap.py`, `validate_links.py` pass)
 - [x] Titles <= 60, descriptions 110 to 160, unique (`validate_seo_meta.py`
-  passes with this repository's limits: titles 65, descriptions 50 to
-  160)
+  passes across all 715 built pages: 0 duplicate titles, 0 duplicate
+  descriptions, 0 descriptions over 160, all tag and authored Latin
+  descriptions 110 to 160 except 1 generated corpus scenario at 109 and
+  35 CJK locale pages at 55 to 107 logographic characters; all authored
+  and localised titles <= 60, with 3 generated corpus titles at 61 to 65)
 - [x] One h1 per page (`validate_headings.py`, ssg audit `wcag` pass)
 - [x] noindex on 404, thank-you and retired pages; not in the sitemap
   (preview `/404` carries `noindex`)
@@ -123,6 +129,16 @@ Zone items marked "Pending: owner zone script" wait for
 
 ## Log
 
+- 2026-12-11: elevated repository compliance target to Tier L3 (`100%`
+  score on `audit_compliance.py`, `readme_template: pass`); enforced
+  canonical `© 2026` `rel="author"` footer link on all 715 built pages
+  via `scripts/author_copyright.py`; raised all 7 taxonomy descriptions
+  into 120..124 chars, tightened `/for-banks/` and Greek/Spanish FAQ
+  titles to <= 60 chars, and deduplicated Malay `/ms/solutions/` title;
+  migrated README logo and `.github/demo.gif` visual demo to
+  `cloudcdn.pro`; added `GNUmakefile`, `docs/MIGRATION.md`, ADR 0004,
+  `dependency-baseline.json`, `fuzz/` corpus replay, Markdown linkcheck,
+  and devcontainer CI build validation.
 - 2026-12-08: moved hosting to Workers static assets; preview
   `pain001-preview.team-rousseau-account.workers.dev` checked: `/` 200,
   `/no-such-page` 404, `/404` 404, 407 of 407 sitemap URLs 200, both

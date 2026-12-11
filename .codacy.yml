@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2023-2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# Codacy configuration for pain001.github.io.
+# Markdown style is enforced by markdownlint-cli2 (.markdownlint-cli2.jsonc)
+# in CI; exclude Markdown files from Codacy default MD002/MD013 rules.
+---
+exclude_paths:
+  - ".github/**"
+  - "docs/**"
+  - "fuzz/*.md"
+  - "*.md"
+  - "**/*.md"
+  - "site/**"
+  - "node_modules/**"

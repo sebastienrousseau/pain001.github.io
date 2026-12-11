@@ -8,7 +8,7 @@ cdn: "https://pain001.com"
 changefreq: weekly
 charset: utf-8
 cname: pain001.com
-copyright: "© 2023 - 2026 Sebastien Rousseau. Dual Apache-2.0 / MIT."
+copyright: "© 2026 Sebastien Rousseau. Dual Apache-2.0 / MIT."
 date: "2026-07-26T08:00:00+00:00"
 description: "Generate and validate ISO 20022 pain.001 and pain.008 XML against the official XSD, from CSV, Excel or MT101. Free, open source, runs on your machine."
 download: "https://pypi.org/project/pain001/"
@@ -107,7 +107,7 @@ mt101_url: "/pain001-loader-mt101/"
 xlsx_url: "/pain001-loader-xlsx/"
 repo_url: "https://github.com/sebastienrousseau/pain001"
 repo_label: "GitHub"
-footer_note: "© 2023–2026 <a href=\"https://sebastienrousseau.com/\" rel=\"external author\">Sebastien Rousseau</a>. Core dual-licensed Apache-2.0 / MIT; companion packages Apache-2.0."
+footer_note: "© 2026 <a href=\"https://sebastienrousseau.com/\" rel=\"author\">Sebastien Rousseau</a>. Core dual-licensed Apache-2.0 / MIT; companion packages Apache-2.0."
 footer_independence: "Pain001 is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
 footer_origin: "Made in London."
 ribbon_html: "Swift has deferred its structured-address deadline and will set a new date by December 2026. <a class=\"text-link\" href=\"/2026-iso20022-migration-trends/\">See what changed</a>"

@@ -3,7 +3,7 @@
 <!-- markdownlint-disable MD033 MD041 -->
 
 <p align="center">
-  <img src="https://pain001.com/img/pain001.svg" alt="Pain001 logo" width="128" />
+  <img src="https://cloudcdn.pro/pain001/v1/logos/pain001.svg" alt="Pain001 logo" width="128" />
 </p>
 
 <h1 align="center">Pain001</h1>
@@ -21,10 +21,9 @@
   <a href="DEVELOPMENT.md"><img src="https://img.shields.io/badge/ssg-0.0.77-93450a.svg?style=for-the-badge&logo=rust" alt="Toolchain: ssg 0.0.77" height="28" /></a>
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://pain001.com/img/readme/pain001-home-dark.webp" />
-  <img src="https://pain001.com/img/readme/pain001-home-light.webp" alt="The pain001.com homepage: the deferred-deadline ribbon, a photograph of the City of London, and the headline 'Deterministic ISO 20022 validation. Inside your perimeter.'" width="100%" />
-</picture>
+<p align="center">
+  <img src="https://cloudcdn.pro/pain001/v1/images/site-demo-0.0.97.gif" alt="The pain001.com homepage in light and dark themes: the deferred-deadline ribbon, a photograph of the City of London, and the headline 'Deterministic ISO 20022 validation. Inside your perimeter.'" width="100%" />
+</p>
 
 <!-- markdownlint-enable MD033 MD041 -->
 
@@ -87,11 +86,14 @@ built tree is never committed.
 
 ### As a library
 
-Not applicable: this repository produces a website, not an installable
-binary or library, and there is intentionally no system-wide
-`make install` for a Pages site. To install the payment library, see
-[pain001](https://github.com/sebastienrousseau/pain001). To build the
-site, clone it and pin the generator:
+Not applicable: this repository produces a static website deployed to
+Cloudflare Workers static assets, not a command-line binary (no `musl` static
+binary deliverable) or a library package tracked by Repology. CI builds the
+site using the `x86_64-unknown-linux-musl` static binary of `ssg`, and
+`GNUmakefile` provides a staged `DESTDIR`/`PREFIX` target for inspecting or
+archiving the built `site/` tree. To install the payment library itself, see
+[pain001](https://github.com/sebastienrousseau/pain001). To build the site
+from source, clone it and pin the generator:
 
 ```shell
 git clone https://github.com/sebastienrousseau/pain001.github.io.git
@@ -115,10 +117,11 @@ for review or static hosting.
 | Python | 3.12 | `python-version` in `ci.yml`; generators, post-build passes and validators |
 | Chrome or Chromium | any current | layout, print, accessibility and Lighthouse gates |
 
-The minimum may rise only in a patch release when a security fix, a parser
-correctness fix, or a required generator feature demands it; the reason must
-appear in `CHANGELOG.md` and a migration guide. No distro LTS compatibility is
-claimed beyond those explicit floors.
+**Minimum toolchain policy.** The minimum toolchain floor may rise only in a
+patch release when a security fix, a parser correctness fix, or a required
+generator feature demands it; the reason must appear in `CHANGELOG.md` and a
+migration guide (`docs/MIGRATION.md`). No distro LTS compatibility is claimed
+beyond those explicit floors.
 
 ---
 
@@ -448,12 +451,14 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 - [User manual and compliance hub](https://pain001.com/documentation/)
 - [Library API reference](https://docs.pain001.com/)
+- [Implementation plan](https://github.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN.md)
 - [Developer documentation](DEVELOPMENT.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Pain001 ecosystem map](docs/ECOSYSTEM.md)
 - [Release process](docs/RELEASES.md)
 - [Architecture decision records](docs/adr/)
-- [Migration guides](docs/migrations/)
+- [Migration guide](docs/MIGRATION.md)
+- [Website runbook](docs/WEBSITE-RUNBOOK.md)
 - [Cloudflare audit](docs/cloudflare-audit.md)
 
 ---
