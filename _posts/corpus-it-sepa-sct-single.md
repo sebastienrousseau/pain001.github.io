@@ -8,8 +8,8 @@ cdn: "https://pain001.com"
 changefreq: "monthly"
 charset: utf-8
 cname: pain001.com
-copyright: "© 2023 - 2026 Sebastien Rousseau. Dual Apache-2.0 / MIT."
-date: "2026-12-08T08:00:00+00:00"
+copyright: "© 2026 Sebastien Rousseau. Dual Apache-2.0 / MIT."
+date: "2026-12-11T08:00:00+00:00"
 description: "SEPA credit transfer, single supplier payment. Validated pain.001 sample for Italy (sepa-credit-transfer), with its ISO 20022 JSON twin and provenance record."
 download: "https://pypi.org/project/pain001/"
 format-detection: telephone=no
@@ -49,11 +49,11 @@ generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "SEPA credit transfer, single supplier payment. Validated pain.001 sample for Italy (sepa-credit-transfer), with its ISO 20022 JSON twin and provenance record."
 item_guid: "https://pain001.com/corpus-it-sepa-sct-single/"
 item_link: "https://pain001.com/corpus-it-sepa-sct-single/"
-item_pub_date: "Tue, 08 Dec 2026 08:00:00 +0000"
+item_pub_date: "Fri, 11 Dec 2026 08:00:00 +0000"
 item_title: "pain.001 example: it.sepa.sct-single (Italy)"
-last_build_date: "Tue, 08 Dec 2026 08:00:00 +0000"
+last_build_date: "Fri, 11 Dec 2026 08:00:00 +0000"
 managing_editor: "contact@pain001.com (Sebastien Rousseau)"
-pub_date: "Tue, 08 Dec 2026 08:00:00 +0000"
+pub_date: "Fri, 11 Dec 2026 08:00:00 +0000"
 ttl: 60
 type: website
 webmaster: contact@pain001.com
@@ -85,7 +85,6 @@ eyebrow: "Example corpus"
 excerpt: "SEPA credit transfer, single supplier payment. Validated pain.001 sample for Italy (sepa-credit-transfer), with its ISO 20022 JSON twin and provenance record."
 last_reviewed: "2026-11-07"
 
-
 brand_name: "Pain001"
 brand_url: "https://pain001.com/"
 og_image: "https://pain001.com/og/pain001-card.jpg"
@@ -108,14 +107,15 @@ mt101_url: "/pain001-loader-mt101/"
 xlsx_url: "/pain001-loader-xlsx/"
 repo_url: "https://github.com/sebastienrousseau/pain001"
 repo_label: "GitHub"
-footer_note: "© 2023–2026 <a href=\"https://sebastienrousseau.com/\" rel=\"external author\">Sebastien Rousseau</a>. Core dual-licensed Apache-2.0 / MIT; companion packages Apache-2.0."
+footer_note: "© 2026 <a href=\"https://sebastienrousseau.com/\" rel=\"author\">Sebastien Rousseau</a>. Core dual-licensed Apache-2.0 / MIT; companion packages Apache-2.0."
 footer_independence: "Pain001 is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
 footer_origin: "Made in London."
+
 ---
 
 SEPA credit transfer, single supplier payment.
 
-A payment initiation file for **Italy** on the **sepa-credit-transfer** rail, shipped in `pain.001.001.03`, `pain.001.001.09`, generated and checked by pain001 0.0.96. It is a synthetic example built from the public scheme rulebooks: no real party, account or bank guideline behind it.
+A payment initiation file for **Italy** on the **sepa-credit-transfer** rail, shipped in `pain.001.001.03`, `pain.001.001.09`, generated and checked by pain001 0.0.97. It is a synthetic example built from the public scheme rulebooks: no real party, account or bank guideline behind it.
 
 ## Files
 

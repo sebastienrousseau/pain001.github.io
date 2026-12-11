@@ -8,8 +8,8 @@ cdn: "https://pain001.com"
 changefreq: "monthly"
 charset: utf-8
 cname: pain001.com
-copyright: "© 2023 - 2026 Sebastien Rousseau. Dual Apache-2.0 / MIT."
-date: "2026-12-08T08:00:00+00:00"
+copyright: "© 2026 Sebastien Rousseau. Dual Apache-2.0 / MIT."
+date: "2026-12-11T08:00:00+00:00"
 description: "SEPA Instant credit transfer, single, INST at PmtInf. Exemple pain.001 validé (Allemagne, rail sepa-instant)."
 download: "https://pypi.org/project/pain001/"
 format-detection: telephone=no
@@ -49,11 +49,11 @@ generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "SEPA Instant credit transfer, single, INST at PmtInf. Exemple pain.001 validé (Allemagne, rail sepa-instant)."
 item_guid: "https://pain001.com/fr/corpus-de-sepa-sct-inst/"
 item_link: "https://pain001.com/fr/corpus-de-sepa-sct-inst/"
-item_pub_date: "Tue, 08 Dec 2026 08:00:00 +0000"
+item_pub_date: "Fri, 11 Dec 2026 08:00:00 +0000"
 item_title: "Exemple pain.001 : de.sepa.sct-inst (Allemagne)"
-last_build_date: "Tue, 08 Dec 2026 08:00:00 +0000"
+last_build_date: "Fri, 11 Dec 2026 08:00:00 +0000"
 managing_editor: "contact@pain001.com (Sebastien Rousseau)"
-pub_date: "Tue, 08 Dec 2026 08:00:00 +0000"
+pub_date: "Fri, 11 Dec 2026 08:00:00 +0000"
 ttl: 60
 type: website
 webmaster: contact@pain001.com
@@ -85,7 +85,6 @@ eyebrow: "Corpus d'exemples"
 excerpt: "SEPA Instant credit transfer, single, INST at PmtInf. Exemple pain.001 validé (Allemagne, rail sepa-instant)."
 last_reviewed: "2026-11-07"
 
-
 brand_name: "Pain001"
 brand_url: "https://pain001.com/"
 og_image: "https://pain001.com/og/pain001-card.jpg"
@@ -108,16 +107,17 @@ mt101_url: "/pain001-loader-mt101/"
 xlsx_url: "/pain001-loader-xlsx/"
 repo_url: "https://github.com/sebastienrousseau/pain001"
 repo_label: "GitHub"
-footer_note: "© 2023–2026 <a href=\"https://sebastienrousseau.com/\" rel=\"external author\">Sebastien Rousseau</a>. Core dual-licensed Apache-2.0 / MIT; companion packages Apache-2.0."
+footer_note: "© 2026 <a href=\"https://sebastienrousseau.com/\" rel=\"author\">Sebastien Rousseau</a>. Core dual-licensed Apache-2.0 / MIT; companion packages Apache-2.0."
 footer_independence: "Pain001 is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
 footer_origin: "Made in London."
+
 ---
 
 Description du scénario, citée depuis la fiche de provenance (texte original en anglais) :
 
 > SEPA Instant credit transfer, single, INST at PmtInf.
 
-Un fichier d'initiation de paiement (**Allemagne**, rail **sepa-instant**), livré en `pain.001.001.09`, généré et vérifié par pain001 0.0.96. C'est un exemple synthétique construit à partir des règles publiques des schémas de paiement : aucune partie réelle, aucun compte réel, aucune directive bancaire derrière lui.
+Un fichier d'initiation de paiement (**Allemagne**, rail **sepa-instant**), livré en `pain.001.001.09`, généré et vérifié par pain001 0.0.97. C'est un exemple synthétique construit à partir des règles publiques des schémas de paiement : aucune partie réelle, aucun compte réel, aucune directive bancaire derrière lui.
 
 ## Fichiers
 

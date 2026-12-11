@@ -8,8 +8,8 @@ cdn: "https://pain001.com"
 changefreq: "monthly"
 charset: utf-8
 cname: pain001.com
-copyright: "© 2023 - 2026 Sebastien Rousseau. Dual Apache-2.0 / MIT."
-date: "2026-12-08T08:00:00+00:00"
+copyright: "© 2026 Sebastien Rousseau. Dual Apache-2.0 / MIT."
+date: "2026-12-11T08:00:00+00:00"
 description: "Generated pain.001 and pain.008 files that together use every element path and choice branch of each supported schema edition, with a zip per edition."
 download: "https://pypi.org/project/pain001/"
 format-detection: telephone=no
@@ -49,11 +49,11 @@ generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "Generated pain.001 and pain.008 files that together use every element path and choice branch of each supported schema edition, with a zip per edition."
 item_guid: "https://pain001.com/example-corpus-coverage/"
 item_link: "https://pain001.com/example-corpus-coverage/"
-item_pub_date: "Tue, 08 Dec 2026 08:00:00 +0000"
+item_pub_date: "Fri, 11 Dec 2026 08:00:00 +0000"
 item_title: "ISO 20022 schema coverage files: every element of every edition"
-last_build_date: "Tue, 08 Dec 2026 08:00:00 +0000"
+last_build_date: "Fri, 11 Dec 2026 08:00:00 +0000"
 managing_editor: "contact@pain001.com (Sebastien Rousseau)"
-pub_date: "Tue, 08 Dec 2026 08:00:00 +0000"
+pub_date: "Fri, 11 Dec 2026 08:00:00 +0000"
 ttl: 60
 type: website
 webmaster: contact@pain001.com
@@ -85,7 +85,6 @@ eyebrow: "Example corpus"
 excerpt: "Generated pain.001 and pain.008 files that together use every element path and choice branch of each supported schema edition, with a zip per edition."
 last_reviewed: "2026-11-07"
 
-
 brand_name: "Pain001"
 brand_url: "https://pain001.com/"
 og_image: "https://pain001.com/og/pain001-card.jpg"
@@ -108,9 +107,10 @@ mt101_url: "/pain001-loader-mt101/"
 xlsx_url: "/pain001-loader-xlsx/"
 repo_url: "https://github.com/sebastienrousseau/pain001"
 repo_label: "GitHub"
-footer_note: "© 2023–2026 <a href=\"https://sebastienrousseau.com/\" rel=\"external author\">Sebastien Rousseau</a>. Core dual-licensed Apache-2.0 / MIT; companion packages Apache-2.0."
+footer_note: "© 2026 <a href=\"https://sebastienrousseau.com/\" rel=\"author\">Sebastien Rousseau</a>. Core dual-licensed Apache-2.0 / MIT; companion packages Apache-2.0."
 footer_independence: "Pain001 is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
 footer_origin: "Made in London."
+
 ---
 
 Schema coverage files are not realistic payments. Each set is generated from the schema itself so that the element paths and choice branches of one edition each appear in at least one of its files, and every file is valid against the schema and the ISO message definition report rules. Use them to smoke-test a parser, a mapping or a validator against the whole schema.
@@ -123,7 +123,7 @@ The [example corpus](/example-corpus/) page has the realistic payment files and 
 
 ## pain.001.001.03
 
-10 files. [Download the set](/corpus/pain001-coverage-pain.001.001.03-0.0.96.zip) (10 KB).
+10 files. [Download the set](/corpus/pain001-coverage-pain.001.001.03-0.0.97.zip) (10 KB).
 
 | File | What it is for |
 | :--- | :--- |
@@ -140,7 +140,7 @@ The [example corpus](/example-corpus/) page has the realistic payment files and 
 
 ## pain.001.001.04
 
-10 files. [Download the set](/corpus/pain001-coverage-pain.001.001.04-0.0.96.zip) (10 KB).
+10 files. [Download the set](/corpus/pain001-coverage-pain.001.001.04-0.0.97.zip) (10 KB).
 
 | File | What it is for |
 | :--- | :--- |
@@ -157,7 +157,7 @@ The [example corpus](/example-corpus/) page has the realistic payment files and 
 
 ## pain.001.001.05
 
-10 files. [Download the set](/corpus/pain001-coverage-pain.001.001.05-0.0.96.zip) (10 KB).
+10 files. [Download the set](/corpus/pain001-coverage-pain.001.001.05-0.0.97.zip) (10 KB).
 
 | File | What it is for |
 | :--- | :--- |
@@ -174,7 +174,7 @@ The [example corpus](/example-corpus/) page has the realistic payment files and 
 
 ## pain.001.001.06
 
-10 files. [Download the set](/corpus/pain001-coverage-pain.001.001.06-0.0.96.zip) (11 KB).
+10 files. [Download the set](/corpus/pain001-coverage-pain.001.001.06-0.0.97.zip) (11 KB).
 
 | File | What it is for |
 | :--- | :--- |
@@ -191,7 +191,7 @@ The [example corpus](/example-corpus/) page has the realistic payment files and 
 
 ## pain.001.001.07
 
-10 files. [Download the set](/corpus/pain001-coverage-pain.001.001.07-0.0.96.zip) (11 KB).
+10 files. [Download the set](/corpus/pain001-coverage-pain.001.001.07-0.0.97.zip) (11 KB).
 
 | File | What it is for |
 | :--- | :--- |
@@ -208,7 +208,7 @@ The [example corpus](/example-corpus/) page has the realistic payment files and 
 
 ## pain.001.001.08
 
-10 files. [Download the set](/corpus/pain001-coverage-pain.001.001.08-0.0.96.zip) (11 KB).
+10 files. [Download the set](/corpus/pain001-coverage-pain.001.001.08-0.0.97.zip) (11 KB).
 
 | File | What it is for |
 | :--- | :--- |
@@ -225,7 +225,7 @@ The [example corpus](/example-corpus/) page has the realistic payment files and 
 
 ## pain.001.001.09
 
-11 files. [Download the set](/corpus/pain001-coverage-pain.001.001.09-0.0.96.zip) (13 KB).
+11 files. [Download the set](/corpus/pain001-coverage-pain.001.001.09-0.0.97.zip) (13 KB).
 
 | File | What it is for |
 | :--- | :--- |
@@ -243,7 +243,7 @@ The [example corpus](/example-corpus/) page has the realistic payment files and 
 
 ## pain.001.001.10
 
-11 files. [Download the set](/corpus/pain001-coverage-pain.001.001.10-0.0.96.zip) (13 KB).
+11 files. [Download the set](/corpus/pain001-coverage-pain.001.001.10-0.0.97.zip) (13 KB).
 
 | File | What it is for |
 | :--- | :--- |
@@ -261,7 +261,7 @@ The [example corpus](/example-corpus/) page has the realistic payment files and 
 
 ## pain.001.001.11
 
-11 files. [Download the set](/corpus/pain001-coverage-pain.001.001.11-0.0.96.zip) (13 KB).
+11 files. [Download the set](/corpus/pain001-coverage-pain.001.001.11-0.0.97.zip) (13 KB).
 
 | File | What it is for |
 | :--- | :--- |
@@ -279,7 +279,7 @@ The [example corpus](/example-corpus/) page has the realistic payment files and 
 
 ## pain.001.001.12
 
-11 files. [Download the set](/corpus/pain001-coverage-pain.001.001.12-0.0.96.zip) (13 KB).
+11 files. [Download the set](/corpus/pain001-coverage-pain.001.001.12-0.0.97.zip) (13 KB).
 
 | File | What it is for |
 | :--- | :--- |
@@ -297,7 +297,7 @@ The [example corpus](/example-corpus/) page has the realistic payment files and 
 
 ## pain.001.001.13
 
-11 files. [Download the set](/corpus/pain001-coverage-pain.001.001.13-0.0.96.zip) (14 KB).
+11 files. [Download the set](/corpus/pain001-coverage-pain.001.001.13-0.0.97.zip) (14 KB).
 
 | File | What it is for |
 | :--- | :--- |
@@ -315,7 +315,7 @@ The [example corpus](/example-corpus/) page has the realistic payment files and 
 
 ## pain.008.001.02
 
-8 files. [Download the set](/corpus/pain001-coverage-pain.008.001.02-0.0.96.zip) (10 KB).
+8 files. [Download the set](/corpus/pain001-coverage-pain.008.001.02-0.0.97.zip) (10 KB).
 
 | File | What it is for |
 | :--- | :--- |
@@ -330,7 +330,7 @@ The [example corpus](/example-corpus/) page has the realistic payment files and 
 
 ## pain.008.001.08
 
-8 files. [Download the set](/corpus/pain001-coverage-pain.008.001.08-0.0.96.zip) (12 KB).
+8 files. [Download the set](/corpus/pain001-coverage-pain.008.001.08-0.0.97.zip) (12 KB).
 
 | File | What it is for |
 | :--- | :--- |

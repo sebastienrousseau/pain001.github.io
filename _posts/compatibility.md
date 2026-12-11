@@ -113,7 +113,7 @@ footer_independence: "Pain001 is an independent open-source project maintained i
 footer_origin: "Made in London."
 ---
 
-Everything on this page is verified against the shipped code of **pain001 v0.0.96** and its companions, held to the same discipline as the [technical reference](/documentation/). If a cell says no, that is a statement, not an omission.
+Everything on this page is verified against the shipped code of **pain001 v0.0.97** and its companions, held to the same discipline as the [technical reference](/documentation/). If a cell says no, that is a statement, not an omission.
 
 ## 01. Message definitions
 
