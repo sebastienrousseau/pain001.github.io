@@ -1,16 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2023-2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""Enforce a non-increasing third-party dependency baseline (AGENTS.md 11.4).
-
-Counts resolved third-party packages in every committed npm and pip lockfile
-against ``dependency-baseline.json``. Fails when any lockfile gains packages,
-when a new lockfile is unrecorded, or when a count shrank without ``--update``.
-
-Usage:
-    python3 scripts/check_dependency_baseline.py
-    python3 scripts/check_dependency_baseline.py --update
-"""
+"""Enforce a non-increasing third-party dependency baseline (AGENTS.md 11.4)."""
 from __future__ import annotations
 
 import json

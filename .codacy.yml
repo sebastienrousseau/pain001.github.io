@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# Codacy configuration for pain001.github.io.
+# Markdown style is enforced by markdownlint-cli2 (.markdownlint-cli2.jsonc)
+# in CI; Codacy's wrapper triggers MD002/MD041 on SPDX header comments.
+---
+engines:
+  markdownlint:
+    enabled: false
+  remark-lint:
+    enabled: false
+exclude_paths:
+  - ".github/**"
+  - "site/**"
+  - "node_modules/**"

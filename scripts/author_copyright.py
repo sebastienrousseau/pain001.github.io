@@ -1,18 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2023-2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""Enforce and verify the canonical author copyright link across built pages.
-
-AGENTS.md section 7.1.2 requires every website page to link the copyright
-line that names Sebastien Rousseau to https://sebastienrousseau.com/ with
-``rel="author"`` on the name alone:
-
-    © 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>
-
-Usage:
-    python3 scripts/author_copyright.py <site-dir>          # normalise built pages
-    python3 scripts/author_copyright.py --check <site-dir>  # validate built pages
-"""
+"""Enforce and verify the canonical author copyright link across built pages."""
 from __future__ import annotations
 
 import re

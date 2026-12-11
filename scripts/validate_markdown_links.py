@@ -1,15 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2023-2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""Check local relative links across repository Markdown documentation (C2.L3).
-
-Scans primary documentation files (root ``*.md`` and ``docs/**/*.md``) and
-verifies that every relative Markdown target resolves to an existing file or
-directory inside the repository. Fenced code blocks are ignored.
-
-Usage:
-    python3 scripts/validate_markdown_links.py [repo-root]
-"""
+"""Check local relative links across repository Markdown documentation (C2.L3)."""
 from __future__ import annotations
 
 import re

@@ -1,11 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2023-2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""Replay committed fuzz and regression corpus inputs against site validators.
-
-Runs every JSON corpus fixture in ``fuzz/corpus/`` through the HTML/SEO and
-post-build repair modules, asserting expected invariants and idempotency.
-"""
+"""Replay committed fuzz and regression corpus inputs against site validators."""
 from __future__ import annotations
 
 import json
