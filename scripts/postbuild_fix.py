@@ -38,7 +38,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from css_minify import minify_bundle, strip_js_comments  # sibling module; scripts/ is on sys.path
+from css_minify import TRY_LAZY_MONO_CSS, minify_bundle, strip_js_comments  # sibling module; scripts/ is on sys.path
 from import_photos import band_path, insert_preload  # band URLs and preload placement
 
 BASE_URL = "https://pain001.com"
@@ -404,6 +404,19 @@ _ALIGN_ATTR_RE = re.compile(r"(<t[dhr]\b[^>]*?)\s+align=\"?[a-z]+\"?")
 
 def strip_align_attrs(html: str) -> str:
     return _ALIGN_ATTR_RE.sub(r"\1", html)
+
+
+_MONO_PRELOAD_RE = re.compile(r'\s*<link\b[^>]*href="/fonts/jetbrains-mono-var-latin\.woff2"[^>]*>')
+_INTER_PRELOAD_RE = re.compile(r'(<link\b[^>]*href="/fonts/inter-var-latin\.woff2"[^>]*?)\s*/>')
+_TRY_MODULE_RE = re.compile(r'<script type="module" src="(/js/try-page\.js)"></script>')
+
+
+def strip_mono_preload(html: str) -> str:
+    """Keep /try/'s font preloads and module script off the cross-origin LCP band's bandwidth path."""
+    if "/js/try-page.js" not in html:
+        return html
+    html = _INTER_PRELOAD_RE.sub(r'\1 fetchpriority="low" />', _MONO_PRELOAD_RE.sub("", html), count=1)
+    return _TRY_MODULE_RE.sub(r'<script type="module" fetchpriority="low" src="\1"></script>', html)
 
 
 _BODY_LINK_RE = re.compile(r"<link rel=\"stylesheet\"[^>]*>")
@@ -1247,18 +1260,16 @@ def bundle_stylesheets(site: Path) -> None:
                 paths[index] = candidates[0]
         if not all(path.is_file() for path in paths):
             continue
-        if hrefs not in bundles:
-            payload = (minify_bundle(zip(hrefs, paths, strict=True)) + "\n").encode()
+        key = (hrefs, "/js/try-page.js" in html)
+        if key not in bundles:
+            payload = (minify_bundle(zip(hrefs, paths, strict=True), TRY_LAZY_MONO_CSS * key[1]) + "\n").encode()
             digest = hashlib.sha256(payload).hexdigest()[:16]
             sri = base64.b64encode(hashlib.sha384(payload).digest()).decode()
             name = f"site-{digest}.css"
             (output / name).write_bytes(payload)
-            bundles[hrefs] = (f"/css/{name}", sri)
-        href, sri = bundles[hrefs]
-        replacement = (
-            f'<link rel="stylesheet" href="{href}" integrity="sha384-{sri}" '
-            'crossorigin="anonymous" />'
-        )
+            bundles[key] = (f"/css/{name}", sri)
+        href, sri = bundles[key]
+        replacement = f'<link rel="stylesheet" href="{href}" integrity="sha384-{sri}" crossorigin="anonymous" />'
         # Stylesheet links are interleaved with metadata in SSG's generated
         # head. Replace links individually; replacing the whole first-to-last
         # span would silently delete canonical, Open Graph, and feed tags.
@@ -2106,7 +2117,7 @@ def add_page_photos(site: Path) -> None:
             unmapped.add(key)
             continue
         base = band_path(photos[key])
-        sizes = "(min-width: 78rem) 76rem, calc(100vw - 2rem)"
+        sizes = "(min-width: 78rem) 76rem, (min-width: 48rem) 58vw, 85vw"
         widths = (640, 768, 960, 1280, 1600)
         def srcset(ext: str, base: str = base, widths: tuple[int, ...] = widths) -> str:
             return ", ".join(f"{base}-{w}.{ext} {w}w" for w in widths)
@@ -2197,23 +2208,10 @@ def main() -> None:
         # stop at the inner </pre>, after which the outer <code> delimiter is
         # escaped and the browser treats the remainder of the article as one
         # enormous code block.
-        fixed = relocate_body_stylesheets(
-            strip_align_attrs(
-                stamp_table_labels(
-                    wrap_tables(
-                        add_article_furniture(
-                            escape_inline_code(
-                                restore_encoded_code(
-                                    fix_code_blocks(
-                                        fix_body(dedupe_head_metas(fix_head(html)))
-                                    )
-                                )
-                            )
-                        )
-                    )
-                )
-            )
-        )
+        fixed = strip_mono_preload(relocate_body_stylesheets(strip_align_attrs(
+            stamp_table_labels(wrap_tables(add_article_furniture(
+                escape_inline_code(restore_encoded_code(fix_code_blocks(
+                    fix_body(dedupe_head_metas(fix_head(html))))))))))))
         if fixed != html:
             page.write_text(fixed, encoding="utf-8")
             repaired += 1

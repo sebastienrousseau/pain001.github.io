@@ -122,11 +122,17 @@ def absolute_css_urls(css: str, href: str) -> str:
     return _CSS_URL_RE.sub(resolve, css)
 
 
-def minify_bundle(sources) -> str:
+TRY_LAZY_MONO_CSS = (
+    ".step-num{font-family:var(--font-sans)}"
+    'code,pre,.content-note article code{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}'
+)
+
+
+def minify_bundle(sources, extra: str = "") -> str:
     """Join ``(href, path)`` stylesheets into one minified bundle, each
     with its relative URLs resolved against the URL it was served at."""
     return minify_css("\n".join(absolute_css_urls(path.read_text(encoding="utf-8"), href)
-                                for href, path in sources))
+                                for href, path in sources)) + extra
 
 
 if __name__ == "__main__":

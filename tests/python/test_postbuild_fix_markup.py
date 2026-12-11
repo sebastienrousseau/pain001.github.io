@@ -155,6 +155,22 @@ def test_strip_align_attrs():
     assert pb.strip_align_attrs(html) == '<tr><th>a</th><td class="n">1</td><p align="x">'
 
 
+def test_strip_mono_preload():
+    inter = '<link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />'
+    inter_low = (
+        '<link rel="preload" href="/fonts/inter-var-latin.woff2" '
+        'as="font" type="font/woff2" crossorigin fetchpriority="low" />'
+    )
+    mono = (
+        '\n    <link rel="preload" href="/fonts/jetbrains-mono-var-latin.woff2" as="font"\n'
+        '          type="font/woff2" crossorigin />'
+    )
+    mod = '<script type="module" src="/js/try-page.js"></script>'
+    low = '<script type="module" fetchpriority="low" src="/js/try-page.js"></script>'
+    assert pb.strip_mono_preload(f"<head>{inter}{mono}</head>{mod}") == f"<head>{inter_low}</head>{low}"
+    assert pb.strip_mono_preload(f"<head>{inter}</head>") == f"<head>{inter}</head>"
+
+
 def test_relocate_body_stylesheets_moves_links_into_head():
     assert pb.relocate_body_stylesheets("<body></body>") == "<body></body>"
     plain = "<head></head><body><p>x</p></body>"

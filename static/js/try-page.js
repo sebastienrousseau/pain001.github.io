@@ -16,7 +16,6 @@ import {
   parseCsv, errorReportCsv, decodeBuffer,
   DELIMITER_NAMES, SAMPLES, SCENARIOS, fillTemplate,
 } from "./try-demo.js";
-import { loadEngine, runEngine, MESSAGE_TYPE } from "./try-engine.js";
 
 /* ==== Runtime i18n ====
  * Locale demo pages carry a non-executable JSON table keyed by the
@@ -242,7 +241,10 @@ function ensureEngine() {
       s.onerror = () => reject(new Error("runtime script failed to load"));
       document.head.appendChild(s);
     });
+    const { loadEngine, runEngine, MESSAGE_TYPE } = await import("./try-engine.js");
     const engine = await loadEngine({ base: "", loadPyodide: window.loadPyodide, onProgress: reportProgress });
+    engine.run = (rows, opts) => runEngine(engine, rows, opts);
+    engine.messageType = MESSAGE_TYPE;
     state.engine = "ready";
     state.version = engine.version;
     setRunProgress(null);
@@ -324,7 +326,7 @@ async function runValidation() {
   const started = performance.now();
   let out;
   try {
-    out = runEngine(engine, parsed.rows, { scheme: els.schemeSelect ? els.schemeSelect.value : "" });
+    out = engine.run(parsed.rows, { scheme: els.schemeSelect ? els.schemeSelect.value : "" });
   } catch (err) {
     state.phase = "invalid";
     els.status.className = "status fail";
@@ -417,7 +419,7 @@ function linkedSample() {
 
 async function loadCorpusSamples() {
   try {
-    const data = await fetch("/corpus/try-samples.json").then((r) => (r.ok ? r.json() : null));
+    const data = await fetch("/corpus/try-samples.json", { priority: "low" }).then((r) => (r.ok ? r.json() : null));
     if (!data || !Array.isArray(data.samples) || !data.samples.length) return;
     const group = document.createElement("optgroup");
     group.label = t("From the example corpus ({n} scenarios)", { n: data.samples.length });
@@ -438,7 +440,8 @@ async function loadCorpusSamples() {
     }
   } catch { /* the built-in samples remain */ }
 }
-void loadCorpusSamples();
+if (linkedSample()) void loadCorpusSamples();
+else window.addEventListener("load", loadCorpusSamples, { once: true });
 
 els.sampleSelect.addEventListener("change", () => {
   const key = els.sampleSelect.value;
@@ -585,7 +588,7 @@ els.xsdBtn.addEventListener("click", async () => {
   try {
     const engine = await ensureEngine();
     engine.py.globals.set("_xml_text", state.xml);
-    const errs = JSON.parse(engine.py.runPython(`xsd_errors(_xml_text, ${JSON.stringify(MESSAGE_TYPE)})`));
+    const errs = JSON.parse(engine.py.runPython(`xsd_errors(_xml_text, ${JSON.stringify(engine.messageType)})`));
     showXsd(errs, ((performance.now() - started) / 1000).toFixed(1));
     updateLayerSummary(state.findings);
   } catch (err) {
