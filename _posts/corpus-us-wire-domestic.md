@@ -9,7 +9,7 @@ changefreq: "monthly"
 charset: utf-8
 cname: pain001.com
 copyright: "© 2026 Sebastien Rousseau. Dual Apache-2.0 / MIT."
-date: "2026-12-11T08:00:00+00:00"
+date: "2026-12-12T08:00:00+00:00"
 description: "Fedwire domestic funds transfer, urgent. Validated pain.001 sample for United States (priority-payment), with its ISO 20022 JSON twin and provenance record."
 download: "https://pypi.org/project/pain001/"
 format-detection: telephone=no
@@ -49,11 +49,11 @@ generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "Fedwire domestic funds transfer, urgent. Validated pain.001 sample for United States (priority-payment), with its ISO 20022 JSON twin and provenance record."
 item_guid: "https://pain001.com/corpus-us-wire-domestic/"
 item_link: "https://pain001.com/corpus-us-wire-domestic/"
-item_pub_date: "Fri, 11 Dec 2026 08:00:00 +0000"
+item_pub_date: "Sat, 12 Dec 2026 08:00:00 +0000"
 item_title: "pain.001 example: us.wire.domestic (United States)"
-last_build_date: "Fri, 11 Dec 2026 08:00:00 +0000"
+last_build_date: "Sat, 12 Dec 2026 08:00:00 +0000"
 managing_editor: "contact@pain001.com (Sebastien Rousseau)"
-pub_date: "Fri, 11 Dec 2026 08:00:00 +0000"
+pub_date: "Sat, 12 Dec 2026 08:00:00 +0000"
 ttl: 60
 type: website
 webmaster: contact@pain001.com
@@ -115,7 +115,7 @@ footer_origin: "Made in London."
 
 Fedwire domestic funds transfer, urgent.
 
-A payment initiation file for **United States** on the **priority-payment** rail, shipped in `pain.001.001.03`, `pain.001.001.09`, generated and checked by pain001 0.0.97. It is a synthetic example built from the public scheme rulebooks: no real party, account or bank guideline behind it.
+A payment initiation file for **United States** on the **priority-payment** rail, shipped in `pain.001.001.03`, `pain.001.001.09`, generated and checked by pain001 0.0.98. It is a synthetic example built from the public scheme rulebooks: no real party, account or bank guideline behind it.
 
 ## Files
 

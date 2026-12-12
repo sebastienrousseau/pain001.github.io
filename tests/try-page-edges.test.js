@@ -52,6 +52,7 @@ test("try-page: the less travelled paths", async (t) => {
   const change = (el) => el.dispatchEvent(new win.Event("change"));
 
   await import(PAGE_URL);
+  win.dispatchEvent(new win.Event("load"));
   await settle();
 
   await t.test("a corpus index that throws leaves the built-in samples", () => {

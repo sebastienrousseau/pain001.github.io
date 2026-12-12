@@ -112,7 +112,7 @@ footer_independence: "Pain001 is an independent open-source project maintained i
 footer_origin: "Made in London."
 ---
 
-**`pain001-lsp` v0.0.97** is a Language Server Protocol implementation for payment-data authoring. It validates payment JSON against ISO 20022 message schemas as you type in VS Code, Neovim, Helix, Emacs, or any LSP-compliant editor.
+**`pain001-lsp` v0.0.98** is a Language Server Protocol implementation for payment-data authoring. It validates payment JSON against ISO 20022 message schemas as you type in VS Code, Neovim, Helix, Emacs, or any LSP-compliant editor.
 
 A malformed batch discovered at the bank gateway costs a repair cycle, a cut-off time, and sometimes a settlement day. The same error discovered as a red squiggle while typing costs nothing. That is the entire premise.
 

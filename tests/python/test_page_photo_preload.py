@@ -69,3 +69,5 @@ def test_preload_follows_the_viewport_meta(tmp_path, monkeypatch):
     parser.feed(page.read_text())
     order = [(t, a.get("name") or a.get("rel")) for t, a in parser.tags]
     assert order.index(("meta", "viewport")) < order.index(("link", "preload")) < order.index(("link", "stylesheet"))
+    preload = next(a for t, a in parser.tags if t == "link" and a.get("rel") == "preload")
+    assert preload["imagesizes"] == "(min-width: 78rem) 76rem, (min-width: 64rem) 58vw, (min-width: 48rem) 46vw, 85vw"
