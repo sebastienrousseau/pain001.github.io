@@ -9,7 +9,7 @@ changefreq: "monthly"
 charset: utf-8
 cname: pain001.com
 copyright: "© 2026 Sebastien Rousseau. Dual Apache-2.0 / MIT."
-date: "2026-12-11T08:00:00+00:00"
+date: "2026-12-12T08:00:00+00:00"
 description: "SEPA credit transfer, single supplier payment. Validated pain.001 sample for Luxembourg (sepa-credit-transfer)."
 download: "https://pypi.org/project/pain001/"
 format-detection: telephone=no
@@ -49,11 +49,11 @@ generator: "Static Site Generator (SSG) (version 0.0.77)"
 item_description: "SEPA credit transfer, single supplier payment. Validated pain.001 sample for Luxembourg (sepa-credit-transfer)."
 item_guid: "https://pain001.com/corpus-lu-sepa-sct-single/"
 item_link: "https://pain001.com/corpus-lu-sepa-sct-single/"
-item_pub_date: "Fri, 11 Dec 2026 08:00:00 +0000"
+item_pub_date: "Sat, 12 Dec 2026 08:00:00 +0000"
 item_title: "pain.001 example: lu.sepa.sct-single (Luxembourg)"
-last_build_date: "Fri, 11 Dec 2026 08:00:00 +0000"
+last_build_date: "Sat, 12 Dec 2026 08:00:00 +0000"
 managing_editor: "contact@pain001.com (Sebastien Rousseau)"
-pub_date: "Fri, 11 Dec 2026 08:00:00 +0000"
+pub_date: "Sat, 12 Dec 2026 08:00:00 +0000"
 ttl: 60
 type: website
 webmaster: contact@pain001.com
@@ -115,7 +115,7 @@ footer_origin: "Made in London."
 
 SEPA credit transfer, single supplier payment.
 
-A payment initiation file for **Luxembourg** on the **sepa-credit-transfer** rail, shipped in `pain.001.001.03`, `pain.001.001.09`, generated and checked by pain001 0.0.97. It is a synthetic example built from the public scheme rulebooks: no real party, account or bank guideline behind it.
+A payment initiation file for **Luxembourg** on the **sepa-credit-transfer** rail, shipped in `pain.001.001.03`, `pain.001.001.09`, generated and checked by pain001 0.0.98. It is a synthetic example built from the public scheme rulebooks: no real party, account or bank guideline behind it.
 
 ## Files
 
