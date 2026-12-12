@@ -161,13 +161,15 @@ def test_strip_mono_preload():
         '<link rel="preload" href="/fonts/inter-var-latin.woff2" '
         'as="font" type="font/woff2" crossorigin fetchpriority="low" />'
     )
+    css = '<link rel="stylesheet" href="/s.css">'
     mono = (
         '\n    <link rel="preload" href="/fonts/jetbrains-mono-var-latin.woff2" as="font"\n'
         '          type="font/woff2" crossorigin />'
     )
     mod = '<script type="module" src="/js/try-page.js"></script>'
     low = '<script type="module" fetchpriority="low" src="/js/try-page.js"></script>'
-    assert pb.strip_mono_preload(f"<head>{inter}{mono}</head>{mod}") == f"<head>{inter_low}</head>{low}"
+    assert pb.strip_mono_preload(f"<head>{inter}{mono}{css}</head>{mod}") == f"<head>{css}{inter_low}</head>{low}"
+    assert pb.strip_mono_preload(f"<head>{mono}</head>{mod}") == f"<head></head>{low}"
     assert pb.strip_mono_preload(f"<head>{inter}</head>") == f"<head>{inter}</head>"
 
 

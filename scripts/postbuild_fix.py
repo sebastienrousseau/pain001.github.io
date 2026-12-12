@@ -415,7 +415,10 @@ def strip_mono_preload(html: str) -> str:
     """Keep /try/'s font preloads and module script off the cross-origin LCP band's bandwidth path."""
     if "/js/try-page.js" not in html:
         return html
-    html = _INTER_PRELOAD_RE.sub(r'\1 fetchpriority="low" />', _MONO_PRELOAD_RE.sub("", html), count=1)
+    html = _MONO_PRELOAD_RE.sub("", html)
+    if (m := _INTER_PRELOAD_RE.search(html)) and (css := list(_STYLESHEET_RE.finditer(html))):
+        end = css[-1].end()
+        html = f'{html[:m.start()]}{html[m.end():end]}{m.group(1)} fetchpriority="low" />{html[end:]}'
     return _TRY_MODULE_RE.sub(r'<script type="module" fetchpriority="low" src="\1"></script>', html)
 
 
@@ -1223,18 +1226,11 @@ def fix_manifest(site: Path) -> None:
     print("[postbuild] manifest.json theme_color fixed")
 
 
-_STYLESHEET_RE = re.compile(
-    r'<link\b(?=[^>]*\brel="stylesheet")(?=[^>]*\bhref="([^"]+)")[^>]*>'
-)
+_STYLESHEET_RE = re.compile(r'<link\b(?=[^>]*\brel="stylesheet")(?=[^>]*\bhref="([^"]+)")[^>]*>')
 
 
 def bundle_stylesheets(site: Path) -> None:
-    """Collapse each page's local CSS chain into one immutable SRI asset.
-
-    The authored PRISM, adapter, and layout styles remain separate
-    in the repository.  The published bundle removes four render-blocking
-    round trips on mobile without weakening the CSP or changing the cascade.
-    """
+    """Collapse each page's local CSS chain into one immutable SRI asset."""
     output = site / "css"
     output.mkdir(exist_ok=True)
     bundles: dict[tuple[str, ...], tuple[str, str]] = {}
@@ -2117,7 +2113,7 @@ def add_page_photos(site: Path) -> None:
             unmapped.add(key)
             continue
         base = band_path(photos[key])
-        sizes = "(min-width: 78rem) 76rem, (min-width: 48rem) 58vw, 85vw"
+        sizes = "(min-width: 78rem) 76rem, (min-width: 64rem) 58vw, (min-width: 48rem) 46vw, 85vw"
         widths = (640, 768, 960, 1280, 1600)
         def srcset(ext: str, base: str = base, widths: tuple[int, ...] = widths) -> str:
             return ", ".join(f"{base}-{w}.{ext} {w}w" for w in widths)
