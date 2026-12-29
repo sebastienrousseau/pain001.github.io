@@ -37,7 +37,7 @@ particular bank; the demo's own page states its layers and limits.
 ## 3. Trust boundaries
 
 ```text
-Visitor's browser ── HTTPS ──> Cloudflare Worker `pain001` (static files)
+Visitor's browser ── HTTPS ──> Cloudflare Worker `pain001-site` (static files)
    │  demo: CSV/XML stays in the tab; Pyodide runs locally
    ├── RUM beacon ──> cloudflareinsights.com (page views, no content)
    ├── event beacon ──> pain001.com/e (Worker) ──> Workers Analytics Engine

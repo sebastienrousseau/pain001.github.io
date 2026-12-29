@@ -6,7 +6,7 @@
 # - called from ci.yml once build-and-audit has passed, with the built
 #   site/ as the run's "site" artifact:
 #   - from a feat/** branch (or a manual run off main): deploy the
-#     preview to pain001-preview.team-rousseau-account.workers.dev only;
+#     preview to pain001-site-preview.team-rousseau-account.workers.dev only;
 #   - from main: deploy production, serving pain001.com.
 # ci.yml builds and gates the site, so nothing reaches either Worker
 # without passing every gate; this workflow never builds.

@@ -6,6 +6,12 @@ All notable changes to this website are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The Cloudflare Workers say what they are: `pain001` is now `pain001-site` and
+  `pain001-preview` is now `pain001-site-preview`. The route and the site are
+  unchanged.
+
 ## [0.0.98] - 2026-12-11
 
 ### Changed
