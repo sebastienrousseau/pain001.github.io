@@ -4,7 +4,7 @@
 # pain001.com redirects (Cloudflare)
 
 Permanent redirects for pain001.com are Cloudflare Redirect Rules on
-the zone, evaluated before the `pain001` Worker that serves the site. They are applied by hand; nothing here is automated.
+the zone, evaluated before the `pain001-site` Worker that serves the site. They are applied by hand; nothing here is automated.
 
 ## /enterprise/ to /for-banks/ (decision D2)
 

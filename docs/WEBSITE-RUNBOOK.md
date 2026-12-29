@@ -18,6 +18,9 @@ Zone items marked "Pending: owner zone script" wait for
 
 ## 1. Hosting and deploy
 
+- [x] Workers named by product and type
+  (2026-12-29: `pain001` is now `pain001-site` and `pain001-preview` is now
+  `pain001-site-preview`; earlier entries use the old names.)
 - [x] wrangler config: preview and env.production, route pain001.com/*
   (`wrangler.jsonc`; 2026-12-08 the preview served `/` 200 at
   `pain001-preview.team-rousseau-account.workers.dev`)

@@ -22,9 +22,9 @@ during site deploys.
 
 1. Serve `pain001.com` from Cloudflare Workers static assets (`wrangler.jsonc`),
    with two environments:
-   - Default preview Worker `pain001-preview` on `workers.dev`, deployed
+   - Default preview Worker `pain001-site-preview` on `workers.dev`, deployed
      automatically from gated `feat/**` branch runs.
-   - Production Worker `pain001` under `env.production`, bound to
+   - Production Worker `pain001-site` under `env.production`, bound to
      `pain001.com/*` and deployed only from gated `main` runs.
 2. Set `assets.not_found_handling` to `"404-page"` and `assets.html_handling`
    to `"auto-trailing-slash"`, backed by `worker/notFound.js` so `/404` and
